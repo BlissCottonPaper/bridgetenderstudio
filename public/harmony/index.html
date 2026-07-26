@@ -56,7 +56,7 @@
   .set.locked:hover .cards .card:first-child{margin-left:0;}
   /* Every dimension inside a card is a fraction of --cardH, so overriding
      --cardW/--cardH (e.g. on .mini) rescales the whole card automatically. */
-  .card{width:var(--cardW);height:var(--cardH);border-radius:8px;background:#d8cdb4;color:#2a2418;
+  .card{width:var(--cardW);height:var(--cardH);border-radius:12px;background:#d8cdb4;color:#2a2418;
     position:relative;overflow:hidden;box-shadow:0 2px 6px rgba(0,0,0,.4);
     flex:0 0 auto;border:1px solid #00000030;user-select:none;transition:transform .1s,box-shadow .1s;}
   .card.mini{--cardW:62px;--cardH:90px;}
@@ -78,7 +78,7 @@
   .card.back .enso{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:calc(var(--cardH)*0.24);color:#5a4e33;}
   .card.fogged::after{content:'FOG';position:absolute;inset:0;background:#c9d3dd99;
     display:flex;align-items:center;justify-content:center;font-weight:bold;color:#33475a;font-size:calc(var(--cardH)*0.09);letter-spacing:2px;}
-  .pile{width:var(--cardW);height:var(--cardH);border-radius:8px;border:2px dashed #5a6650;
+  .pile{width:var(--cardW);height:var(--cardH);border-radius:12px;border:2px dashed #5a6650;
     display:flex;align-items:center;justify-content:center;text-align:center;
     font-size:12px;color:#9aa88e;cursor:pointer;background:#28312a;}
   .pile:hover{border-color:var(--gold);color:var(--gold);}
@@ -163,10 +163,16 @@
    Cards are words+emoji for now. To use real art: drop images into an art/ folder
    (Title_Case names — see artFile()) and set USE_ART=true.
    ============================================================ */
-const ART_BASE="art/"; const USE_ART=false;
-/* When USE_ART is on, each card shows the image art/<Name>.jpg full-bleed (art IS the card face).
+const ART_BASE="art/"; const ART_EXT=".png"; const USE_ART=true;
+/* Card art lives in this folder next to index.html: public/harmony/art/ (served at /harmony/art/).
+   Each card shows art/<Name>.png full-bleed — the art IS the card face.
    File names are Title_Case with underscores — see artFile() for the exact name of every card.
-   Optional card back: art/Back.jpg. */
+   Card back: art/Back.png.
+
+   Art is drop-in and incremental: at boot the game probes for every image and only
+   uses the ones that actually exist. Any card whose PNG isn't in the folder yet keeps
+   the built-in word+emoji face, so a half-finished art set is always playable. Add a
+   PNG, reload, and that card starts showing its art — no code change needed. */
 function artFile(c){
   if(!c)return null;
   if(c.kind==="terrain")return c.direction+"_"+c.terrain;      // e.g. North_River
@@ -174,6 +180,30 @@ function artFile(c){
   if(c.kind==="season")return c.season;                        // e.g. Autumn
   if(c.special)return c.special;                               // e.g. Mountain, Fog, Wind, Storm, Sun, Moon
   return null;
+}
+function artURL(name){return ART_BASE+encodeURIComponent(name)+ART_EXT;}
+/* Every art file the game will ever look for — 31 in all:
+   16 terrain (Direction_Terrain), 4 seasons, 4 celestial, 6 specials, 1 back. */
+function allArtNames(){
+  const n=[];
+  for(const d of DIRECTIONS)for(const t of TERRAINS)n.push(d+"_"+t);
+  for(const s of SEASONS)n.push(s);
+  for(const c of Object.keys(CELESTIAL))n.push(c.replace(/ /g,"_"));
+  for(const s of Object.keys(SPECIAL))n.push(s);
+  n.push("Back");
+  return n;
+}
+const ART_OK={}; // name -> true once that PNG is confirmed present and decodable
+function preloadArt(done){
+  if(!USE_ART){done&&done();return;}
+  const names=allArtNames();let left=names.length;
+  const tick=()=>{if(--left<=0)done&&done();};
+  names.forEach(name=>{
+    const img=new Image();
+    img.onload=()=>{ART_OK[name]=true;tick();};
+    img.onerror=tick;               // missing file — that card just keeps its emoji face
+    img.src=artURL(name);
+  });
 }
 /* Card glow (gold = layable set, green = completable Mountain) is a training aid for the
    solo teaser. In real 1-on-1 human play it must be OFF — no coaching your opponent's eye.
@@ -364,11 +394,12 @@ function cardEl(c,{mini=false,playable=false,faceDown=false,hint=false,stealable
   d.className="card"+(mini?" mini":"")+(playable?" playable":"")+(c&&G.sel.has(c.id)?" sel":"")
     +(c&&c.fog?" fogged":"")+(hint?" hint":"")+(stealable?" stealable":"");
   if(faceDown){d.classList.add("back");
-    if(USE_ART){d.style.backgroundImage=`url(${ART_BASE}Back.jpg)`;d.style.backgroundSize="cover";d.style.backgroundPosition="center";}
+    if(USE_ART&&ART_OK["Back"]){d.style.backgroundImage=`url(${artURL("Back")})`;d.style.backgroundSize="cover";d.style.backgroundPosition="center";}
     else d.innerHTML='<div class="enso">◯</div>';return d;}
-  const art=USE_ART?artFile(c):null;
+  const artName=USE_ART?artFile(c):null;
+  const art=artName&&ART_OK[artName]?artName:null; // only use art that's actually in the folder
   if(art){ // art IS the card face — show it full-bleed; keep only gameplay states (fog/select/hint via classes)
-    d.style.backgroundImage=`url(${ART_BASE}${art}.jpg)`;d.style.backgroundSize="cover";d.style.backgroundPosition="center";
+    d.style.backgroundImage=`url(${artURL(art)})`;d.style.backgroundSize="cover";d.style.backgroundPosition="center";
     if(playable)d.onclick=()=>toggleSel(c.id);
     return d;
   }
@@ -852,6 +883,9 @@ function titleScreen(){const m=document.getElementById("modal");
     +"<p style='max-width:400px;margin:16px auto;font-size:14px;line-height:1.55;'>A meditative game of nature, balance, and change. Complete four Harmony Sets — each a full direction or a full terrain — and cap each with the four seasons before your opponent finds the way.</p>"
     +"<button class='primary' onclick='hideOverlay();newGame();'>Start Game</button>";
   showOverlay(true);}
+/* Probe the art folder first so the very first render already knows which cards
+   have images — then show the title screen. Missing art is not an error. */
+preloadArt(()=>{if(typeof G!=="undefined"&&G)render();});
 titleScreen();
 </script>
 </body>
