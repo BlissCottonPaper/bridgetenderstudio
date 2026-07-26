@@ -33,6 +33,11 @@
   header .ruleslink{color:var(--gold);text-decoration:none;font-size:13px;border:1px solid var(--gold);
     padding:3px 10px;border-radius:6px;margin-left:14px;white-space:nowrap;}
   header .ruleslink:hover{background:#4a3f26;}
+  header .soundbtn{font-family:inherit;color:var(--gold);background:transparent;font-size:13px;
+    border:1px solid var(--gold);padding:3px 10px;border-radius:6px;margin-left:14px;
+    white-space:nowrap;cursor:pointer;}
+  header .soundbtn:hover{background:#4a3f26;}
+  header .soundbtn.off{opacity:.45;}
   #log{background:#1c231c;border-top:1px solid #3d4a3d;font-size:12.5px;
     max-height:74px;overflow-y:auto;padding:6px 18px;color:#c9c2ae;}
   #log div{padding:1px 0;}
@@ -115,6 +120,7 @@
   <h1>HARMONY</h1><span class="tag">A Game of Balance</span><span class="turnc" id="turnCount" style="display:none;">Turn 1</span>
   <span class="score">You <b id="pScore">0</b> / <span id="target">4</span> &nbsp;·&nbsp;
     Opponent <b id="aScore">0</b> / <span id="target2">4</span></span>
+  <button id="btnMute" class="soundbtn" onclick="toggleMute()" title="Turn card sounds on or off">🔊 Sound</button>
   <a href="rules.html" target="harmonyRules" class="ruleslink"
      onclick="window.open('rules.html','harmonyRules','width=880,height=940,scrollbars=yes,resizable=yes');return false;">📖 Rules</a>
 </header>
@@ -205,6 +211,50 @@ function preloadArt(done){
     img.src=artURL(name);
   });
 }
+
+/* ---------- SOUND ----------
+   Drop-in, exactly like the art. Audio lives in public/harmony/sfx/ (served at /harmony/sfx/).
+   Each cue tries <name>.ogg first, then <name>.mp3, and uses whichever is actually there.
+   A cue with no file is simply silent — a half-filled sfx/ folder never breaks the game,
+   and with the folder empty the game plays exactly as it does today.
+
+   Kenney's CC0 "Casino Audio" pack (kenney.nl/assets/casino-audio) has card handling
+   sounds in OGG that map straight onto these eight names — rename and drop in. */
+const SFX_BASE="sfx/"; const SFX_EXTS=[".ogg",".mp3"]; const USE_SFX=true;
+const SFX_NAMES=["shuffle","draw","select","place","cap","discard","win","lose"];
+/* Per-cue level. Card handling should sit under the reading, never on top of it. */
+const SFX_VOL={shuffle:.55,draw:.5,select:.3,place:.6,cap:.6,discard:.45,win:.6,lose:.5};
+let AC=null; const SFX_BUF={}; let SFX_MUTED=false;
+try{SFX_MUTED=localStorage.getItem("harmony.muted")==="1";}catch(e){} // private mode: just don't remember
+/* Browsers block audio until the player interacts — the Start Game click unlocks it. */
+function initAudio(){
+  if(!USE_SFX||AC)return;
+  try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){return;}
+  SFX_NAMES.forEach(name=>loadSfx(name,0));
+}
+function loadSfx(name,i){
+  if(i>=SFX_EXTS.length)return;                    // no file in any format — this cue stays silent
+  fetch(SFX_BASE+name+SFX_EXTS[i])
+    .then(r=>r.ok?r.arrayBuffer():Promise.reject(new Error("404")))
+    .then(b=>AC.decodeAudioData(b))
+    .then(buf=>{SFX_BUF[name]=buf;})
+    .catch(()=>loadSfx(name,i+1));                 // fall through to the next extension
+}
+function sfx(name){
+  if(SFX_MUTED||!AC||!SFX_BUF[name])return;
+  if(AC.state==="suspended")AC.resume();
+  const src=AC.createBufferSource();src.buffer=SFX_BUF[name];
+  const gain=AC.createGain();gain.gain.value=SFX_VOL[name]||.5;
+  src.connect(gain);gain.connect(AC.destination);src.start(0);
+}
+function paintMute(){const b=document.getElementById("btnMute");
+  if(b){b.textContent=SFX_MUTED?"🔇 Sound":"🔊 Sound";b.classList.toggle("off",SFX_MUTED);}}
+function toggleMute(){
+  SFX_MUTED=!SFX_MUTED;
+  try{localStorage.setItem("harmony.muted",SFX_MUTED?"1":"0");}catch(e){}
+  paintMute();
+  if(!SFX_MUTED){initAudio();sfx("select");}       // click to unmute doubles as the unlock gesture
+}
 /* Card glow (gold = layable set, green = completable Mountain) is a training aid for the
    solo teaser. In real 1-on-1 human play it must be OFF — no coaching your opponent's eye.
    Flip to false for the head-to-head build. */
@@ -265,6 +315,7 @@ function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random
 
 let G;
 function newGame(){
+  sfx("shuffle");
   const deck=shuffle(buildDeck());
   G={draw:deck,discard:[],player:{hand:[],sets:[],reserves:[]},ai:{hand:[],sets:[],reserves:[]},
      turn:"player",drewThisTurn:false,sel:new Set(),over:false,msg:[],eventQueue:[],eventSpent:[],eventNext:null,turnCount:1};
@@ -463,7 +514,7 @@ function render(){
   updateControls();
 }
 /* ---------- SELECTION / CONTROLS ---------- */
-function toggleSel(id){if(G.sel.has(id))G.sel.delete(id);else G.sel.add(id);render();}
+function toggleSel(id){if(G.sel.has(id))G.sel.delete(id);else G.sel.add(id);sfx("select");render();}
 function clearSel(){G.sel.clear();render();}
 function selCards(){return G.player.hand.filter(c=>G.sel.has(c.id));}
 function updateControls(){
@@ -505,6 +556,7 @@ function updateControls(){
 /* ---------- DRAW ---------- */
 function drawFrom(pile){
   if(G.over||G.turn!=="player"||G.drewThisTurn)return;
+  sfx("draw");
   if(pile==="draw"){const c=popDeck();if(!c)return;
     if(c.special==="Sun"){return playerSunDraw(c);} // Sun: keep the best of three, then finish your turn (may lay a set)
     if(isImmediate(c)){G.drewThisTurn=true;logMsg("You drew the "+c.special+"…");G.eventQueue.push(c);
@@ -698,7 +750,7 @@ function capSet(){
   else if(G.player.reserves.length&&sel.length===0){source=G.player.reserves[0];fromReserve=true;} // any waiting season set works; use the first
   else return;
   const apply=(s)=>{
-    s.seasonCards=source;s.locked=true;
+    s.seasonCards=source;s.locked=true;sfx("cap");
     const label=evaluateSet(s.cards).label||"set";
     if(fromHandSel){removeFromHand(G.player,fromHandSel);G.sel.clear();
       logMsg("🔒 You capped the "+label+" with four seasons from your hand — locked forever!");
@@ -728,7 +780,7 @@ function capTargetModal(cappable,apply){
   });
   showOverlay();
 }
-function afterLay(){G.sel.clear();drawUpTo(G.player);flushEvents(()=>{if(checkWin())return;endTurn();});}
+function afterLay(){sfx("place");G.sel.clear();drawUpTo(G.player);flushEvents(()=>{if(checkWin())return;endTurn();});}
 
 /* ---------- STEAL MOUNTAIN ---------- */
 function stealMountain(){
@@ -757,6 +809,7 @@ function doSwap(tc,o){
 function playSpecial(){const sel=selCards();if(sel.length!==1)return;const c=sel[0];
   removeFromHand(G.player,[c]);G.sel.clear();resolveSpecial(c,"player");}
 function discardSelected(){const sel=selCards();if(sel.length!==1)return;const c=sel[0];
+  sfx("discard");
   removeFromHand(G.player,[c]);G.discard.push(c);logMsg("You discarded the "+cardName(c)+".");G.sel.clear();endTurn();}
 function returnToDraw(cards){G.draw.push(...cards);shuffle(G.draw);}
 /* Only the targeted family — Fog and Wind — is ever *played* from a hand.
@@ -819,7 +872,7 @@ function endTurn(){if(checkWin())return;G.turnCount=(G.turnCount||1)+1;render();
   if(G.turn==="player"){G.turn="ai";G.drewThisTurn=false;render();setTimeout(aiTurn,700);}
   else{G.turn="player";G.drewThisTurn=false;logMsg("— Your turn —");render();}}
 function checkWin(){const p=G.player.sets.filter(s=>s.locked).length,a=G.ai.sets.filter(s=>s.locked).length;
-  if(p>=TARGET||a>=TARGET){G.over=true;const m=document.getElementById("modal");
+  if(p>=TARGET||a>=TARGET){G.over=true;sfx(p>=TARGET?"win":"lose");const m=document.getElementById("modal");
     m.innerHTML="<h2>"+(p>=TARGET?"🌿 You found Harmony.":"The opponent found Harmony first.")+"</h2><p>Final: You "+p+" · Opponent "+a+"</p><button class='primary' onclick='hideOverlay();newGame()'>Play Again</button>";
     showOverlay(true);render();return true;}return false;}
 
@@ -881,11 +934,12 @@ function titleScreen(){const m=document.getElementById("modal");
   m.innerHTML="<h2 style='font-size:36px;letter-spacing:5px;margin:0;'>HARMONY</h2>"
     +"<p style='font-style:italic;margin:2px 0 0;color:#6a5c3a;'>A Game of Balance</p>"
     +"<p style='max-width:400px;margin:16px auto;font-size:14px;line-height:1.55;'>A meditative game of nature, balance, and change. Complete four Harmony Sets — each a full direction or a full terrain — and cap each with the four seasons before your opponent finds the way.</p>"
-    +"<button class='primary' onclick='hideOverlay();newGame();'>Start Game</button>";
+    +"<button class='primary' onclick='initAudio();hideOverlay();newGame();'>Start Game</button>";
   showOverlay(true);}
 /* Probe the art folder first so the very first render already knows which cards
    have images — then show the title screen. Missing art is not an error. */
 preloadArt(()=>{if(typeof G!=="undefined"&&G)render();});
+paintMute();
 titleScreen();
 </script>
 </body>
