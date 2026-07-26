@@ -17,7 +17,13 @@
   :root{
     --parchment:#e9e0cc; --ink:#3a3428; --north:#3b6ea5; --east:#c1662f;
     --south:#d4a017; --west:#6b4e8c; --neutral:#7d7566; --gold:#b8912f; --felt:#2f3a30;
-    --cardW:104px; --cardH:150px;   /* tune these two to resize every card at once */
+    /* Card size is fluid: clamp(smallest, scales-with-viewport, largest). The middle vw value
+       is what makes a phone, an iPad and a 27" monitor each get a sensible size from one rule;
+       the two ends stop it going unreadably small or comically large. Tune the max to taste.
+       Height is always width x1.4 — the true poker-card ratio, which is also the art's ratio,
+       so a 375x525 PNG fills the face exactly with nothing cropped off the sides. */
+    --cardW:clamp(112px, 9vw, 156px);
+    --cardH:calc(var(--cardW) * 1.4);
   }
   *{box-sizing:border-box;}
   body{margin:0;font-family:Georgia,'Times New Roman',serif;background:var(--felt);
@@ -41,7 +47,10 @@
   #log{background:#1c231c;border-top:1px solid #3d4a3d;font-size:12.5px;
     max-height:74px;overflow-y:auto;padding:6px 18px;color:#c9c2ae;}
   #log div{padding:1px 0;}
-  .board{padding:12px 18px 130px;max-width:1240px;margin:0 auto;}
+  /* Bottom padding must clear the fixed controls bar (buttons + a hint line that wraps),
+     otherwise a wrapped hand row hides underneath it. Width grows with the viewport so a
+     full seven-card hand still fits on one row on a laptop now that cards scale up. */
+  .board{padding:12px 18px 180px;max-width:min(1400px, 96vw);margin:0 auto;}
   .zone{margin-bottom:16px;}
   .zone h2{font-size:13px;text-transform:uppercase;letter-spacing:1.5px;text-align:center;
     color:#a89f88;margin:0 0 8px;border-bottom:1px solid #46523f;padding-bottom:4px;}
@@ -55,17 +64,18 @@
   /* A locked (capped) set is "closed" — its cards stack into a compact overlapping fan,
      colored tops peeking, seasons sealed on top. Much smaller footprint. */
   .set.locked .cards{gap:0;}
-  .set.locked .cards .card{margin-left:-32px;box-shadow:-3px 0 6px #0007;}
+  .set.locked .cards .card{margin-left:calc(var(--cardW) * -0.52);box-shadow:-3px 0 6px #0007;}
   .set.locked .cards .card:first-child{margin-left:0;}
   .set.locked:hover .cards .card{margin-left:2px;} /* hover a closed set to fan it back open */
   .set.locked:hover .cards .card:first-child{margin-left:0;}
   /* Every dimension inside a card is a fraction of --cardH, so overriding
      --cardW/--cardH (e.g. on .mini) rescales the whole card automatically. */
-  .card{width:var(--cardW);height:var(--cardH);border-radius:12px;background:#d8cdb4;color:#2a2418;
+  .card{--cardH:calc(var(--cardW) * 1.4); /* re-derived here so a --cardW override below resizes height too */
+    width:var(--cardW);height:var(--cardH);border-radius:12px;background:#d8cdb4;color:#2a2418;
     position:relative;overflow:hidden;box-shadow:0 2px 6px rgba(0,0,0,.4);
     flex:0 0 auto;border:1px solid #00000030;user-select:none;transition:transform .1s,box-shadow .1s;}
-  .card.mini{--cardW:62px;--cardH:90px;}
-  #pHand .card{--cardW:122px;--cardH:176px;} /* your hand cards sit a little larger */
+  .card.mini{--cardW:clamp(72px, 6.2vw, 108px);}          /* cards already laid down on the table */
+  #pHand .card{--cardW:clamp(128px, 11.5vw, 180px);}      /* your hand sits largest — it's what you read */
   .card.sel{outline:3px solid var(--gold);transform:translateY(-8px);}
   .card.hint{box-shadow:0 0 0 2px var(--gold),0 0 14px 3px #d4a01799;}
   .card.stealable{box-shadow:0 0 0 2px #4f8c4a,0 0 14px 3px #4f8c4a99;}
@@ -83,7 +93,18 @@
   .card.back .enso{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:calc(var(--cardH)*0.24);color:#5a4e33;}
   .card.fogged::after{content:'FOG';position:absolute;inset:0;background:#c9d3dd99;
     display:flex;align-items:center;justify-content:center;font-weight:bold;color:#33475a;font-size:calc(var(--cardH)*0.09);letter-spacing:2px;}
-  .pile{width:var(--cardW);height:var(--cardH);border-radius:12px;border:2px dashed #5a6650;
+  /* A pile holding real cards drops its dashed placeholder outline and just shows the card. */
+  .pile.stacked{border:none;padding:0;position:relative;}
+  .pile.stacked .card{position:relative;z-index:2;}
+  /* Two thin offset slivers behind the top card so the draw pile reads as a stack, not one card. */
+  .pile.stacked.deep::before,.pile.stacked.deep::after{content:'';position:absolute;inset:0;
+    border-radius:12px;background:#8d7f5e;border:1px solid #00000030;}
+  .pile.stacked.deep::before{transform:translate(4px,4px);z-index:0;opacity:.55;}
+  .pile.stacked.deep::after{transform:translate(2px,2px);z-index:1;opacity:.75;}
+  .pilecount{position:absolute;bottom:5px;right:5px;z-index:3;background:#000000b0;color:var(--parchment);
+    font-size:11px;line-height:1;padding:3px 7px;border-radius:9px;pointer-events:none;}
+  .pile{--cardH:calc(var(--cardW) * 1.4);
+    width:var(--cardW);height:var(--cardH);border-radius:12px;border:2px dashed #5a6650;
     display:flex;align-items:center;justify-content:center;text-align:center;
     font-size:12px;color:#9aa88e;cursor:pointer;background:#28312a;}
   .pile:hover{border-color:var(--gold);color:var(--gold);}
@@ -493,8 +514,16 @@ function render(){
   G.ai.hand.forEach(()=>aHand.appendChild(cardEl(null,{mini:true,faceDown:true})));
   const aSets=document.getElementById("aSets");aSets.innerHTML="";
   G.ai.sets.forEach(s=>aSets.appendChild(setEl(s)));G.ai.reserves.forEach(r=>aSets.appendChild(reserveEl(r)));
-  document.getElementById("drawPile").innerHTML=`<div>${G.draw.length}<br>draw</div>`;
+  /* The draw pile is a real face-down stack (card back art when it's there, enso when it isn't),
+     with the remaining count as a small badge. Empty deck falls back to the dashed outline. */
+  const dp=document.getElementById("drawPile");dp.innerHTML="";
+  dp.classList.toggle("stacked",G.draw.length>0);
+  dp.classList.toggle("deep",G.draw.length>2);   // slivers behind the top card, only while there's a stack to suggest
+  if(G.draw.length){dp.appendChild(cardEl(null,{faceDown:true}));
+    const n=document.createElement("div");n.className="pilecount";n.textContent=G.draw.length;dp.appendChild(n);}
+  else dp.innerHTML="<div>0<br>draw</div>";
   const disc=document.getElementById("discardPile");disc.innerHTML="";
+  disc.classList.toggle("stacked",G.discard.length>0);
   if(G.discard.length)disc.appendChild(cardEl(G.discard[G.discard.length-1],{}));else disc.textContent="empty";
   const pSets=document.getElementById("pSets");pSets.innerHTML="";
   G.player.sets.forEach(s=>pSets.appendChild(setEl(s)));G.player.reserves.forEach(r=>pSets.appendChild(reserveEl(r)));
