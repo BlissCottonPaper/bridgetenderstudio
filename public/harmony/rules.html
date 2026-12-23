@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Harmony — Rules</title>
+<title>Harmony — Rules Review</title>
 <!-- Site favicon (shared with the BridgeTender Studio app; absolute paths resolve from the site root). -->
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="/favicon-32x32.png?v=2" sizes="32x32" type="image/png">
@@ -49,10 +49,12 @@
     background:var(--gold);color:#241d0c;font-weight:bold;display:flex;align-items:center;justify-content:center;font-size:15px;}
   footer{text-align:center;color:#9a8d63;font-size:12px;margin-top:40px;font-style:italic;}
   ul.plain{margin:8px 0;padding-left:22px;} ul.plain li{margin:5px 0;}
+@media(max-width:600px){.sheet{padding:28px 18px 45px;}header.book h1{font-size:34px;letter-spacing:5px;}th,td{padding:6px;}table{font-size:12px;} .chip{font-size:10px;}}
 </style>
 </head>
 <body>
 <div class="sheet">
+<div class="callout"><b>PLAYTEST PREVIEW.</b> This preview implements the December 22 rules. The production public game is still older. <a href="Harmony-Rules-Review.pdf">Download the printable rulebook</a> · <a href="./">Back to Harmony</a></div>
 
 <header class="book">
   <h1>HARMONY</h1>
@@ -106,7 +108,7 @@ sets, you have found Harmony and the game is won.</p>
   </tr>
   <tr>
     <td><strong>⚡ Storm · ☀️ Sun · 🌙 Moon</strong></td>
-    <td>Sky <em>events</em>. You never hold these — they resolve for everyone the instant they are drawn.</td>
+    <td>Shared celestial <em>events</em>. They interrupt ordinary play and affect everyone; then normal play resumes.</td>
     <td class="c">1 each</td>
   </tr>
 </table>
@@ -119,27 +121,18 @@ sets, you have found Harmony and the game is won.</p>
   <li>You take the first turn.</li>
 </ul>
 
-<div class="callout rule"><b>The law of seven.</b> Your hand is <b>always exactly seven cards</b> at
-rest — never more, never less, between turns. Every turn you gain one and shed one, so you end where
-you began: at seven.</div>
+<div class="callout rule"><b>The law of seven.</b> Your hand is always exactly seven cards between turns. Draw one, take one action, and return to seven before the next player acts.</div>
 
 <h2>A Turn — One Action</h2>
-<p>A turn is a single action. You do <strong>one</strong> of the following, and then it's your
-opponent's turn:</p>
-<ol class="turn">
-  <li><strong>Draw &amp; build.</strong> Draw one card — the top of the face-down draw pile, or the
-      face-up top of the discard pile if it's an ordinary card — then either lay one set, cap a set,
-      play a Fog or Wind, or simply release one card. You end at seven.</li>
-  <li><strong>Steal a Mountain</strong> <em>instead</em> of drawing (see below). The swap is your
-      whole turn.</li>
-</ol>
-<p>You take <strong>one build action per turn</strong> — lay a set, cap a set, or play a special.
-Capping is its own action (<strong>Cap Set</strong>), separate from laying: a set goes down open, and
-you lock it later, when you choose.</p>
-
-<div class="callout"><b>What ends a turn.</b> Releasing a card ends it; so does <b>laying a set</b>
-(you refill back to seven), <b>playing a Fog or Wind</b> (the played card is itself your discard),
-and <b>stealing a Mountain</b> (the swap is your draw and discard in one).</div>
+<p>Draw one ordinary card — the top of the face-down draw pile, or the face-up top of the discard pile if it is an ordinary card. You now have eight. Then take <strong>one action</strong>:</p>
+<ul class="plain">
+<li>Lay a terrain set or a four-season reserve.</li>
+<li>Cap an open, unfogged set with the four seasons, from your hand or a reserve.</li>
+<li>Steal or reclaim a Mountain by exchanging the exact terrain it represents.</li>
+<li>Play Fog or Wind, or simply release one card.</li>
+</ul>
+<p>If a play spends several cards from your hand, replenish to seven. If it leaves eight cards (for example, after a Mountain swap or a cap from reserve), release one card to end at seven. There is no second build action.</p>
+<div class="callout"><b>Capping is deliberate.</b> Laying a terrain set always leaves it open. A separate Cap Set action is required to lock it, even if a season reserve is waiting.</div>
 
 <h2>Harmony Sets — the Heart of the Game</h2>
 <p>A Harmony Set is <strong>four terrain cards</strong> that agree in one of two ways:</p>
@@ -216,11 +209,7 @@ whoever holds the exact real terrain card it stands in for can play that card in
   <li><strong>Reclaim.</strong> Complete <em>your own</em> set with the real card and take your
       Mountain back to reuse elsewhere.</li>
 </ul>
-<div class="callout"><b>A swap is a whole turn.</b> Stealing or reclaiming is taken <em>instead of
-drawing</em>: the Mountain you take is your draw, the terrain card you leave in its slot is your
-discard, and your turn ends there. You don't also draw from the pile, and you don't also lay a set.
-Two defenses keep a Mountain safe: locking the set with the seasons (permanent), or fogging it
-(temporary).</div>
+<div class="callout"><b>A swap is your action after drawing.</b> For example, draw North Road, swap it for a Mountain representing North Road, take the Mountain into your hand, and release one card to end at seven. You cannot also lay or cap a set that turn. A locked or fogged Mountain is protected from theft.</div>
 
 <h2>Cards You Play — Fog &amp; Wind</h2>
 <h3>🌫️ Fog</h3>
@@ -235,23 +224,15 @@ to cap that set until you clear the fog yourself.</p>
 to be capped or completed again. The cleared Fog then goes to the discard pile, spent. Like Fog,
 <strong>playing the Wind is your discard</strong> — the turn ends and you are back to seven.</p>
 
-<h2>The Sky — Storm, Sun &amp; Moon</h2>
-<p>These three are never held or played, and when one is drawn it resolves <strong>for everyone</strong>
-— it is the same sky over both players. The instant it is drawn (even into an opening hand) it takes
-effect and cannot be kept.</p>
-<h3>⚡ Storm</h3>
-<p>The sky breaks. <strong>Every player throws their whole hand into the discard and draws seven
-fresh.</strong> Laid sets are untouched. Drawing the Storm is your turn.</p>
-<h3>☀️ Sun</h3>
-<p>The Sun shines on all. <strong>Each player replaces one card</strong> — draw one from the deck,
-release one of your choice — so every hand stays at seven. Drawing the Sun is your turn.</p>
-<h3>🌙 Moon</h3>
-<p>A quiet renewal. Each player may <strong>release up to three cards and draw that many anew</strong>.
-Drawing the Moon is your turn.</p>
-<div class="callout"><b>When the sky is crowded.</b> If more than one event lands in the same moment,
-they resolve in order of brightness: <b>Storm</b> first — its clouds blot out any Sun or Moon caught
-with it — then <b>Sun</b>, then <b>Moon</b>. Spent sky cards drift to the bottom of the deck and may
-come round again on a later pass.</div>
+<h2>The Sky — Shared Celestial Events</h2>
+<p>These three events are never held or played from your hand. They interrupt ordinary play and affect everyone, even if drawn during setup or replenishment. Resolve the event for each player in round order, then return to the player whose draw was interrupted and resume ordinary play.</p>
+<h3>☀️ Sun — Possible paths</h3>
+<p>The Sun illuminates a choice. Each player, in round order, sees three ordinary cards, chooses one and returns the other two to the deck as paths unwalked. Take a bonus turn using the chosen card: lay, cap, swap a Mountain, play Fog or Wind, or simply release a card. Follow the normal one-action rule and finish at seven before the next player takes their bonus. Once everyone has acted, the original drawer resumes their regular turn.</p>
+<h3>🌙 Moon — Cycles and renewal</h3>
+<p>Everyone may release up to three cards and draw the same number of ordinary replacements, returning to seven. Regular play then resumes with the interrupted player.</p>
+<h3>⚡ Storm — Surrender to chance</h3>
+<p>The best-laid plans can be undone. Every player discards their entire hand and draws seven fresh ordinary cards. Laid terrain sets and season reserves endure. Regular play then resumes with the interrupted player.</p>
+<div class="callout"><b>When the sky is crowded.</b> When several events land together, resolve Storm first (its clouds blot out any simultaneous Sun or Moon), then Sun, then Moon. Spent sky events return to the bottom of the deck.</div>
 
 <h2>Running Out of Cards</h2>
 <p>When the draw pile is spent, the discards (all but the top card) are shuffled into a fresh draw
@@ -265,19 +246,19 @@ cards in all — has found Harmony and wins.</p>
 <table>
   <tr><th>Thing</th><th>In short</th></tr>
   <tr><td><strong>Hand size</strong></td><td>Always seven at rest. Gain one, shed one, every turn.</td></tr>
-  <tr><td><strong>A turn</strong></td><td>One action: draw &amp; build, or steal a Mountain.</td></tr>
+  <tr><td><strong>A turn</strong></td><td>Draw one, take one action (including a Mountain swap), return to seven.</td></tr>
   <tr><td><strong>A set</strong></td><td>Four terrains: one direction + all terrains, or one terrain + all directions. All your sets must be the same kind.</td></tr>
   <tr><td><strong>Mountain ⛰️</strong></td><td>Terrain wild; fills a missing terrain (more than one allowed, with ≥1 real card).</td></tr>
   <tr><td><strong>Seasons</strong></td><td>All four (a celestial may be one) lock a set via <strong>Cap Set</strong> — your deliberate choice, never automatic. Or lay them as a waiting reserve.</td></tr>
   <tr><td><strong>Celestial</strong></td><td>Season-wild for one of two adjacent seasons; fills one cap slot.</td></tr>
-  <tr><td><strong>Steal / reclaim</strong></td><td>Instead of drawing: swap your terrain for a Mountain. That's your whole turn.</td></tr>
+  <tr><td><strong>Steal / reclaim</strong></td><td>After drawing, swap your exact terrain for an eligible Mountain; release one card to end at seven.</td></tr>
   <tr><td><strong>Fog 🌫️</strong></td><td>Freeze a Mountain (rests on it). Your discard; turn ends.</td></tr>
   <tr><td><strong>Wind 🍃</strong></td><td>Clear fog off your own Mountain. Your discard; turn ends.</td></tr>
-  <tr><td><strong>Storm / Sun / Moon</strong></td><td>Sky events for everyone, fired on draw: redraw seven / replace one / cycle up to three.</td></tr>
+  <tr><td><strong>Storm / Sun / Moon</strong></td><td>Shared events pause play: Storm redraws seven; Sun gives everyone a bonus turn (choose one of three); Moon cycles up to three. Resume the interrupted draw.</td></tr>
   <tr><td><strong>Win</strong></td><td>Four locked sets.</td></tr>
 </table>
 
-<footer>Harmony — A Game of Balance · Rules for build v15</footer>
+<footer>Harmony — A Game of Balance · Intended rules · December 22, 2026 · Review proof; current online build is older</footer>
 
 </div>
 </body>
