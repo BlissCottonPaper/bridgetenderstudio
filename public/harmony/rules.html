@@ -65,7 +65,15 @@ small{display:none}.intro{font-style:italic;text-align:center;font-size:1.25em;c
 section+section:before{content:"";display:block;height:clamp(140px,23vw,240px);background:var(--view) center 46%/cover;margin:calc(-1 * clamp(24px,6vw,74px)) calc(-1 * clamp(24px,6vw,74px)) 2em}
 #build{--view:url('story/field.webp')}#seal{--view:url('story/spring.webp')}#change{--view:url('story/north.webp')}#reference{--view:url('story/winter.webp')}
 @media(max-width:540px){body{font-size:16px}header{gap:.75em;font-size:.83em}nav div{font-size:13px}.paths button{font-size:15px}.intro{font-size:1.15em}.panorama{padding-top:1.2em}footer{font-size:.82em}}
-}@media print{.panorama,.paths button{display:none}}</style></head><body>
+}@media print{.panorama,.paths button{display:none}}@media screen{
+#build:before,#change:before{height:auto}
+#build:before{aspect-ratio:100/47;background-position:center 12%}
+#change:before{aspect-ratio:100/31;background-position:center 35%}
+#begin table .c{width:5em;white-space:nowrap;overflow-wrap:normal}
+#begin table tr>:first-child{width:23%}
+#begin{padding-bottom:clamp(24px,4vw,48px)}
+@media(max-width:540px){#begin table .c{width:4em}#begin table tr>:first-child{width:29%}}
+}</style></head><body>
 <nav><div><a href="./">HARMONY</a><a href="#reference">Quick reference</a><a href="Harmony-Rules-Review.pdf">Print PDF</a></div></nav>
 <header><a href="#begin">Begin</a><a href="#build">Build</a><a href="#seal">Seal</a><a href="#change">Change</a><a href="#reference">Reference</a></header><main>
 <section id="begin"><div class="panorama"><b>Harmony</b><span>A Game of Balance</span></div>
