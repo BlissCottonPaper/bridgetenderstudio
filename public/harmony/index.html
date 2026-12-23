@@ -973,8 +973,8 @@ function aiWorst(hand,n){return hand.slice().sort((a,b)=>aiValue(a,hand)-aiValue
 function titleScreen(){const m=document.getElementById("modal");
   m.innerHTML="<h2 style='font-size:36px;letter-spacing:5px;margin:0;'>HARMONY</h2>"
     +"<p style='font-style:italic;margin:2px 0 0;color:#6a5c3a;'>A Game of Balance</p>"
-    +"<p style='max-width:400px;margin:16px auto;font-size:14px;line-height:1.55;'>Play free against the computer. No account needed.<br><br>All four sets must be the same kind. Build one set for each direction, or one for each terrain. Lock each set with all four seasons.</p>"
-    +"<button class='primary' onclick='initAudio();hideOverlay();newGame();'>Start Game</button>";
+    +"<p style='max-width:400px;margin:16px auto;font-size:14px;line-height:1.55;'>Play free. Choose your mode. No account needed.<br><br>All four sets must be the same kind. Build one set for each direction, or one for each terrain. Lock each set with all four seasons.</p>"
+    +"<button class='primary' onclick='initAudio();hideOverlay();newGame();'>Two-player (vs computer)</button><button class='primary' style='margin:6px' onclick='location.href=&quot;solitaire.html&quot;'>Solitaire</button>";
   showOverlay(true);}
 /* Probe the art folder first so the very first render already knows which cards
    have images — then show the title screen. Missing art is not an error. */
