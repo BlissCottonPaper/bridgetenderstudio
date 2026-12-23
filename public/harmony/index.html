@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Harmony — A Game of Balance</title>
+<title>Harmony — A Game of Balance</title><meta property="og:image" content="https://bridgetenderstudio.com/harmony-logo.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://bridgetenderstudio.com/harmony-logo.png"><meta property="og:title" content="Harmony — A Game of Balance"><meta property="og:description" content="Play free in your browser.">
 <!-- Site favicon (shared with the BridgeTender Studio app; absolute paths resolve from the site root). -->
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="/favicon-32x32.png?v=2" sizes="32x32" type="image/png">
@@ -134,7 +134,7 @@
     background:transparent;color:var(--parchment);cursor:pointer;transition:background .1s;}
   .pill:hover{background:#4a3f26;}
   .pill.active{background:var(--gold);color:#241d0c;font-weight:bold;}
-</style>
+.studio{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 20px;padding:12px;font-size:14px}.studio a{color:#f4dfb4;text-underline-offset:3px}</style>
 </head>
 <body>
 <header>
@@ -178,10 +178,11 @@
   <button id="btnSpecial" onclick="playSpecial()" disabled>Play Special</button>
   <button id="btnDiscard" onclick="discardSelected()" disabled>Discard &amp; End Turn</button>
   <button onclick="clearSel()">Clear Selection</button>
-  <button onclick="newGame()">New Game</button>
+  <button onclick="if(!G || G.over || confirm('End this game and start a new one? Your current progress will be lost.')) newGame()">New Game</button>
   <span id="hint"></span>
 </div>
 
+<footer class="studio"><a href="mailto:hello@bridgetenderstudio.com">Tell us what you think</a><a href="/">Back to BridgeTender</a></footer>
 <div id="overlay"><div class="modal" id="modal"></div></div>
 
 <script>
@@ -190,7 +191,7 @@
    Cards are words+emoji for now. To use real art: drop images into an art/ folder
    (Title_Case names — see artFile()) and set USE_ART=true.
    ============================================================ */
-const ART_BASE="art/"; const ART_EXT=".png"; const USE_ART=true;
+const ART_BASE="art/"; const ART_EXT=".webp"; const USE_ART=true;
 /* Card art lives in this folder next to index.html: public/harmony/art/ (served at /harmony/art/).
    Each card shows art/<Name>.png full-bleed — the art IS the card face.
    File names are Title_Case with underscores — see artFile() for the exact name of every card.
@@ -282,7 +283,7 @@ function toggleMute(){
 const SHOW_HINTS=true;
 /* Testing aid — a running turn counter in the header (counts every turn, yours and the opponent's).
    Flip to false for the public build. */
-const SHOW_TURNS=true;
+const SHOW_TURNS=false;
 const TERRAINS=["Forest","Field","River","Road"];
 const DIRECTIONS=["North","East","South","West"];
 const SEASONS=["Spring","Summer","Autumn","Winter"];
@@ -884,7 +885,7 @@ function endTurn(){
 }
 function checkWin(){const p=G.player.sets.filter(s=>s.locked).length,a=G.ai.sets.filter(s=>s.locked).length;
   if(p>=TARGET||a>=TARGET){if(G.sun){G.draw.unshift(...G.sun.returned);G.sun=null;}retireEvents([...G.eventSpent,...G.eventQueue]);G.eventSpent=[];G.eventQueue=[];G.eventNext=null;G.over=true;sfx(p>=TARGET?"win":"lose");const m=document.getElementById("modal");
-    m.innerHTML="<h2>"+(p>=TARGET?"🌿 You found Harmony.":"The opponent found Harmony first.")+"</h2><p>Final: You "+p+" · Opponent "+a+"</p><button class='primary' onclick='hideOverlay();newGame()'>Play Again</button>";
+    m.innerHTML="<h2>"+(p>=TARGET?"🌿 You have achieved Harmony.":"The opponent achieved Harmony first.")+"</h2><p>Final: You "+p+" · Opponent "+a+"</p><button class='primary' onclick='hideOverlay();newGame()'>Play Again</button>";
     showOverlay(true);render();return true;}return false;}
 
 /* ---------- SIMPLE AI ---------- */
@@ -972,7 +973,7 @@ function aiWorst(hand,n){return hand.slice().sort((a,b)=>aiValue(a,hand)-aiValue
 function titleScreen(){const m=document.getElementById("modal");
   m.innerHTML="<h2 style='font-size:36px;letter-spacing:5px;margin:0;'>HARMONY</h2>"
     +"<p style='font-style:italic;margin:2px 0 0;color:#6a5c3a;'>A Game of Balance</p>"
-    +"<p style='max-width:400px;margin:16px auto;font-size:14px;line-height:1.55;'>A meditative game of nature, balance, and change. Complete four Harmony Sets — each a full direction or a full terrain — and cap each with the four seasons before your opponent finds the way.</p>"
+    +"<p style='max-width:400px;margin:16px auto;font-size:14px;line-height:1.55;'>Play free against the computer. No account needed.<br><br>All four sets must be the same kind. Build one set for each direction, or one for each terrain. Lock each set with all four seasons.</p>"
     +"<button class='primary' onclick='initAudio();hideOverlay();newGame();'>Start Game</button>";
   showOverlay(true);}
 /* Probe the art folder first so the very first render already knows which cards

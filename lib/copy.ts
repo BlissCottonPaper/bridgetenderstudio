@@ -27,8 +27,8 @@ export const HOME = {
     eyebrow: 'Featured Platform',
     name: PLATFORM_NAME,
     subtitle: 'A digital makerspace for playable ideas.',
-    body: 'Describe what you want to make in plain language, and begin prototyping it right away. No code, no setup — Lantern helps light the way, beginning with tabletop games and growing from there.',
-    cta: { label: `Step into ${PLATFORM_NAME}`, href: ROUTES.lantern },
+    body: 'Lantern is coming. Join the waitlist.',
+    cta: { label: 'Join the Waitlist', href: ROUTES.getStarted },
   },
 
   whatWeBuild: {
@@ -53,7 +53,7 @@ export const HOME = {
     title: 'Every idea deserves a way across.',
     ctas: [
       { label: 'Explore Projects', href: ROUTES.ourWork, variant: 'primary' as const },
-      { label: `Join the ${PLATFORM_NAME} Beta`, href: ROUTES.getStarted, variant: 'secondary' as const },
+      { label: `Join the Waitlist`, href: ROUTES.getStarted, variant: 'secondary' as const },
       { label: 'Work With BridgeTender', href: ROUTES.workWithUs, variant: 'ghost' as const },
     ],
   },
@@ -152,7 +152,7 @@ export const LANTERN = {
     'A design companion stays with you the whole way — asking the right questions, and turning your answers into something you can hold and play.',
   ageNote: 'Lantern is made for creators 13 and older.',
   signup: {
-    heading: 'Join the Beta',
+    heading: 'Join the Waitlist',
     blurb:
       "Leave your email and we'll light the way in. We'll only write when there's something real to share.",
     nameLabel: 'What should we call you?',
@@ -161,7 +161,7 @@ export const LANTERN = {
     emailPlaceholder: 'you@example.com',
     consent:
       'By joining, you agree to receive occasional email about the Lantern beta. No spam, and you can leave the list anytime.',
-    submit: 'Join the Beta',
+    submit: 'Join the Waitlist',
     submitting: 'Lighting the way…',
     privacyPrefix: 'We keep your address private — see our',
     privacyLinkText: 'Privacy Policy',

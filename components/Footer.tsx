@@ -29,6 +29,7 @@ export function Footer() {
                 {item.label}
               </Link>
             ))}
+            <Link href="/privacy/" className="font-display text-xs uppercase tracking-widest text-parchment/80 hover:text-ember">Privacy</Link>
           </nav>
 
           <div className="flex flex-col gap-2.5">

@@ -46,7 +46,7 @@ export default function PlayPage() {
             {game.hook}
           </p>
           <span className="mt-7 inline-flex items-center gap-2 font-display text-[0.75rem] uppercase tracking-[0.2em] text-amber transition-colors group-hover:text-ember">
-            Enter {game.name} →
+            Play {game.name} →
           </span>
         </div>
       </Link>

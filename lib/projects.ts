@@ -28,7 +28,7 @@ export const PROJECTS: Record<string, Project> = {
     imageFit: 'cover',
     href: '/play/harmony',
     status: 'Playable Now',
-    cta: 'Meet Harmony',
+    cta: 'Play Harmony',
   },
   soulcraft: {
     slug: 'soulcraft',
@@ -48,7 +48,7 @@ export const PROJECTS: Record<string, Project> = {
     name: 'Bliss Cotton Paper',
     tag: 'Paper & Print',
     blurb:
-      'Handmade cotton paper and letterpress printing — deckled-edge stationery, wedding goods, and keepsakes, made in small batches and printed beautifully.',
+      'Handmade cotton paper and custom printing — deckled-edge stationery, wedding goods, and keepsakes, made in small batches and printed beautifully.',
     image: '/bliss-site.jpg',
     imageFit: 'cover',
     href: 'https://blisscottonpaper.com',
