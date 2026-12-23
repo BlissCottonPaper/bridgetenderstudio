@@ -96,12 +96,6 @@ export function Nav() {
 
         {/* Desktop CTAs */}
         <div className="hidden items-center gap-3 lg:flex">
-          <Link
-            href={NAV_CTAS.signIn.href}
-            className="font-display text-[0.82rem] uppercase tracking-[0.16em] text-parchment/85 transition-colors hover:text-ember"
-          >
-            {NAV_CTAS.signIn.label}
-          </Link>
           <CTAButton href={NAV_CTAS.getStarted.href} variant="primary" className="px-5 py-2.5">
             {NAV_CTAS.getStarted.label}
           </CTAButton>
@@ -150,9 +144,6 @@ export function Nav() {
         <div className="mt-6 flex flex-col gap-3">
           <CTAButton href={NAV_CTAS.getStarted.href} variant="primary">
             {NAV_CTAS.getStarted.label}
-          </CTAButton>
-          <CTAButton href={NAV_CTAS.signIn.href} variant="secondary">
-            {NAV_CTAS.signIn.label}
           </CTAButton>
         </div>
       </div>
