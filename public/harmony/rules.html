@@ -47,10 +47,33 @@ li{margin:.5em 0}
 footer{flex-wrap:wrap;justify-content:center;padding-block:1em 3em;font-size:.88em}
 @media(max-width:640px){main{padding:0}body{font-size:16px}table{font-size:.84em}td,th{padding:.55em .25em}nav div{font-size:12px}h2{font-size:1.65em}}
 @media print{@page{margin:16mm}nav,header,footer{display:none}body{background:white;font-size:10pt}main,section{margin:0;padding:0}section+section{break-before:page}section{border:none}h1,.title{font-size:28pt}h2,h3{font-size:16pt;break-after:avoid}tr,.cards,.callout{break-inside:avoid}.cards{max-width:145mm}.special{width:14mm}}
-</style></head><body>
+@media screen{
+body{background:#191e21;color:#341e14;font:18px/1.6 Georgia,serif}
+nav,header,footer{background:#171b21;color:#ffedc5}
+nav div{font:15px Georgia,serif}
+header{justify-content:center;gap:1.5rem}
+main{padding:0;max-width:940px}
+section{background:linear-gradient(#faebce22,#faebce 100%) center top/100% 100% no-repeat,#faebce url('story/paper.webp') center top/cover no-repeat;border:0;margin:0;padding:clamp(24px,6vw,74px);box-shadow:inset 0 0 52px #85491024}
+h2,h3{color:#773315}h1,.title{color:#331b14;text-align:center}
+small{display:none}.intro{font-style:italic;text-align:center;font-size:1.25em;color:#492619;border-color:#b77a33}
+.callout{background:#ffffff50;border-color:#ae6c21}
+#begin{padding-top:0}.panorama{margin:0 calc(-1 * clamp(24px,6vw,74px)) 2em;height:clamp(240px,39vw,420px);background:linear-gradient(#0f1422bf,transparent 56%),url('story/bridge.webp') center 52%/cover;text-align:center;color:#ffeecb;padding-top:2em;box-sizing:border-box}
+.panorama b{display:block;font:clamp(44px,6vw,74px)/1 Georgia;letter-spacing:.03em;text-shadow:0 2px 12px #211512}
+.panorama span{font:13px Georgia;letter-spacing:.2em;text-transform:uppercase;text-shadow:0 1px 4px black}
+.paths{text-align:center}.paths button{color:#542911;background:transparent;border:1px solid #915424;border-radius:22px;padding:.6em 1em;margin:4px;font:inherit;cursor:pointer}.paths [aria-pressed=true]{color:#fff4d5;background:#572f1e}
+.cards img{border-radius:6%;box-shadow:0 4px 10px #31190735}
+section+section:before{content:"";display:block;height:clamp(140px,23vw,240px);background:var(--view) center 46%/cover;margin:calc(-1 * clamp(24px,6vw,74px)) calc(-1 * clamp(24px,6vw,74px)) 2em}
+#build{--view:url('story/field.webp')}#seal{--view:url('story/spring.webp')}#change{--view:url('story/north.webp')}#reference{--view:url('story/winter.webp')}
+@media(max-width:540px){body{font-size:16px}header{gap:.75em;font-size:.83em}nav div{font-size:13px}.paths button{font-size:15px}.intro{font-size:1.15em}.panorama{padding-top:1.2em}footer{font-size:.82em}}
+}@media print{.panorama,.paths button{display:none}}</style></head><body>
 <nav><div><a href="./">HARMONY</a><a href="#reference">Quick reference</a><a href="Harmony-Rules-Review.pdf">Print PDF</a></div></nav>
 <header><a href="#begin">Begin</a><a href="#build">Build</a><a href="#seal">Seal</a><a href="#change">Change</a><a href="#reference">Reference</a></header><main>
-<section id="begin"><small>01 / begin</small><h1 class="title">Achieve Harmony</h1><p class="intro">A meditative two-player game of nature, balance and change. Gather the land into harmony and seal it with the turning of the seasons.</p><div class="cards"><img src="art/West_Road.webp" alt="West Road" width="375" height="525"><img src="art/North_Forest.webp" alt="North Forest" width="375" height="525"><img src="art/Spring_Equinox.webp" alt="Spring Equinox" width="375" height="525"><img src="art/Back.webp" alt="Back" width="375" height="525"></div><h2>The Goal</h2>
+<section id="begin"><div class="panorama"><b>Harmony</b><span>A Game of Balance</span></div>
+<h1 class="title">Achieve Harmony</h1><p class="intro">East River lies in your hand. Which way will you go?</p>
+<div class="paths"><button aria-pressed="true" data-route="East">Stay in the East</button><button aria-pressed="false" data-route="River">Follow the river</button><p aria-live="polite" id="lesson">Gather the forest, field and road of the East alongside East River.</p>
+<div class="cards"><img src="art/East_River.webp" alt="East River" width="375" height="525"><img src="art/East_Forest.webp" alt="East Forest" width="375" height="525"><img src="art/East_Field.webp" alt="East Field" width="375" height="525"><img src="art/East_Road.webp" alt="East Road" width="375" height="525"></div></div>
+<p>Your first set decides how you’ll build the other three. Every set must follow the same pattern. When you have all four seasons, spend a later action to lock a set.</p>
+<h2>The goal</h2>
 <p>Be the first to complete and <strong>lock four Harmony Sets</strong>. A set is locked when it has
 been capped with the four seasons; a locked set is yours forever. The moment you hold four locked
 sets, you have achieved Harmony and the game is won.</p>
@@ -247,4 +270,15 @@ cards in all — has achieved Harmony and wins.</p>
 </table>
 
 </section>
-<footer><a href="./">Play Harmony</a><a href="#begin">Back to top</a><a href="mailto:hello@bridgetenderstudio.com">Tell us what you think</a><a href="/">Back to BridgeTender</a></footer></main></body></html>
+<footer><a href="./">Play Harmony</a><a href="#begin">Back to top</a><a href="mailto:hello@bridgetenderstudio.com">Tell us what you think</a><a href="/">Back to BridgeTender</a></footer></main><script>
+const choices=document.querySelectorAll('[data-route]');
+choices.forEach(b=>b.addEventListener('click',()=>{
+ const east=b.dataset.route==='East';
+ choices.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+ document.querySelector('#lesson').textContent=east?'Gather the forest, field and road of the East alongside East River.':'Keep East River. Add a river from the North, South and West.';
+ document.querySelectorAll('.paths img').forEach((img,i)=>{
+ const name=(east?['East_River','East_Forest','East_Field','East_Road']:['East_River','North_River','South_River','West_River'])[i];
+ img.src='art/'+name+'.webp';img.alt=name.replace('_',' ');
+ });
+}));
+</script></body></html>
