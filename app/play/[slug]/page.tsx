@@ -17,6 +17,12 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   return {
     title: `${game.name} — ${game.tagline}`,
     description: game.hook,
+    openGraph: {
+      title: game.name + ' - ' + game.tagline,
+      description: game.hook,
+      images: [{ url: game.image, alt: game.name }],
+    },
+    twitter: { card: 'summary_large_image', images: [game.image] },
   };
 }
 
@@ -67,7 +73,12 @@ export default function GameHomePage({ params }: { params: { slug: string } }) {
           {game.description}
         </p>
 
-        <div className="mt-11 flex flex-col items-center justify-center gap-4 sm:flex-row">
+        {game.slug === 'harmony' && (
+          <p className="mt-6 font-body text-xl text-ember">
+            Play free against the computer. No account needed.
+          </p>
+        )}
+        <div className="mt-6 flex flex-col items-center justify-center gap-4 sm:flex-row">
           <CTAButton
             href={game.playHref}
             variant="primary"

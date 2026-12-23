@@ -27,9 +27,11 @@ export const metadata: Metadata = {
     'BridgeTender Studio is an independent creative workshop that helps ideas find form.',
   openGraph: {
     title: STUDIO_NAME,
-    description: 'An independent creative workshop that helps ideas find form.',
+    description: 'Handmade paper, tabletop games and digital tools for self-reflection.',
     type: 'website',
+    images: [{ url: '/hero.png', alt: 'A lantern lights the bridge at BridgeTender Studio' }],
   },
+  twitter: { card: 'summary_large_image' },
   icons: {
     // ?v=2 cache-busts the browser's separate (sticky) favicon store — bump on any icon change.
     icon: [

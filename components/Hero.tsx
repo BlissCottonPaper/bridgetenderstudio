@@ -43,6 +43,9 @@ export function Hero() {
         <h1 className="mt-6 animate-fade-up font-body text-3xl font-medium leading-[1.2] tracking-wide text-parchment sm:text-4xl md:text-5xl">
           BridgeTender Studio helps ideas <span className="text-ember">find form.</span>
         </h1>
+        <p className="mx-auto mt-5 max-w-xl font-body text-xl leading-snug text-parchment sm:text-2xl">
+          We make handmade paper, tabletop games and digital tools for self-reflection.
+        </p>
 
         <div className="mt-11 flex animate-fade-up items-center justify-center">
           <CTAButton href={cta.href} variant="primary" className="px-8 py-3.5 text-[0.95rem]">

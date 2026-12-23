@@ -46,5 +46,5 @@ export const NAV_CTAS = {
   // Authentication placeholder now; Lantern login when available.
   signIn: { label: 'Sign In', href: ROUTES.signIn },
   // Lantern beta signup.
-  getStarted: { label: 'Get Started', href: ROUTES.getStarted },
+  getStarted: { label: 'Join the Lantern Beta', href: ROUTES.getStarted },
 } as const;

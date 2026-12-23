@@ -23,7 +23,7 @@ export const PROJECTS: Record<string, Project> = {
     name: 'Harmony',
     tag: 'Tabletop Game',
     blurb:
-      'A meditative game of balance, nature, seasons, and change — gather the four terrains across the four directions, complete patterns of harmony, and seal them with the turning of the year.',
+      'Play free against the computer without an account. Gather the four terrains across the four directions, complete patterns of harmony, and seal them with the turning of the year.',
     image: '/harmony-logo.png',
     imageFit: 'cover',
     href: '/play/harmony',
