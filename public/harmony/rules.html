@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Harmony — Rules Review</title>
+<title>Harmony — Playtest Rules</title>
 <!-- Site favicon (shared with the BridgeTender Studio app; absolute paths resolve from the site root). -->
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="/favicon-32x32.png?v=2" sizes="32x32" type="image/png">
@@ -11,62 +11,46 @@
 <link rel="shortcut icon" href="/favicon.ico?v=2">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#0a0806">
+<meta name="theme-color" content="#25372f">
 <!-- Player-facing rulebook for Harmony build v15. Served at /harmony/rules; opened from the in-game 📖 Rules link. -->
 <style>
-  :root{
-    --parchment:#e9e0cc; --paper:#f3ecd9; --ink:#3a3428; --north:#3b6ea5; --east:#c1662f;
-    --south:#d4a017; --west:#6b4e8c; --neutral:#7d7566; --gold:#b8912f; --felt:#2f3a30; --cel:#7a5ca8;
-  }
-  *{box-sizing:border-box;}
-  body{margin:0;background:var(--felt);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.62;}
-  .sheet{max-width:780px;margin:0 auto;background:radial-gradient(circle at 20% 0%, #f6f0df, var(--paper) 60%);
-    padding:54px 60px 80px;box-shadow:0 0 40px #0009;min-height:100vh;}
-  header.book{text-align:center;border-bottom:2px solid var(--gold);padding-bottom:22px;margin-bottom:8px;}
-  header.book h1{font-size:44px;letter-spacing:8px;margin:0;color:#4a3f22;}
-  header.book .tag{font-style:italic;color:#8a7c52;font-size:17px;letter-spacing:1px;}
-  header.book .sub{font-size:13px;color:#9a8d63;margin-top:10px;letter-spacing:2px;text-transform:uppercase;}
-  h2{font-size:22px;color:#5a4a22;border-bottom:1px solid #cbbd94;padding-bottom:6px;margin-top:38px;letter-spacing:.5px;}
-  h3{font-size:16px;color:#6b5a2c;margin-bottom:4px;letter-spacing:.3px;}
-  p{margin:10px 0;}
-  .lead{font-size:16px;font-style:italic;color:#5f5335;text-align:center;max-width:600px;margin:18px auto 6px;}
-  strong{color:#4a3f22;}
-  .chip{display:inline-block;font-size:12px;font-weight:bold;color:#fff;border-radius:5px;padding:1px 8px;letter-spacing:.5px;vertical-align:middle;}
-  .n{background:var(--north);} .e{background:var(--east);} .s{background:var(--south);}
-  .w{background:var(--west);} .sea{background:#9a5a86;} .cel{background:var(--cel);}
-  table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px;background:#fdfaf0;}
-  th,td{border:1px solid #d3c69c;padding:7px 10px;text-align:left;vertical-align:top;}
-  th{background:#e7dcbb;color:#5a4a22;font-size:13px;letter-spacing:.5px;}
-  td.c{text-align:center;white-space:nowrap;}
-  .callout{background:#efe7cf;border-left:4px solid var(--gold);border-radius:0 8px 8px 0;padding:12px 18px;margin:18px 0;font-size:14.5px;}
-  .callout.rule{border-left-color:#7a8a5f;background:#e9eddc;}
-  .callout.cel{border-left-color:var(--cel);background:#efe9f4;}
-  .callout b{color:#4a3f22;}
-  .turn{counter-reset:step;margin:16px 0;padding:0;list-style:none;}
-  .turn li{position:relative;padding:8px 0 8px 44px;border-bottom:1px dashed #d8cba0;}
-  .turn li:last-child{border-bottom:none;}
-  .turn li::before{counter-increment:step;content:counter(step);position:absolute;left:0;top:8px;width:30px;height:30px;border-radius:50%;
-    background:var(--gold);color:#241d0c;font-weight:bold;display:flex;align-items:center;justify-content:center;font-size:15px;}
-  footer{text-align:center;color:#9a8d63;font-size:12px;margin-top:40px;font-style:italic;}
-  ul.plain{margin:8px 0;padding-left:22px;} ul.plain li{margin:5px 0;}
-@media(max-width:600px){.sheet{padding:28px 18px 45px;}header.book h1{font-size:34px;letter-spacing:5px;}th,td{padding:6px;}table{font-size:12px;} .chip{font-size:10px;}}
-</style>
-</head>
-<body>
-<div class="sheet">
-<div class="callout"><b>LIVE PLAYTEST.</b> The game uses the December 22 rules. <a href="Harmony-Rules-Review.pdf">Download the printable rulebook</a> · <a href="./">Back to Harmony</a></div>
-
-<header class="book">
-  <h1>HARMONY</h1>
-  <div class="tag">A Game of Balance</div>
-  <div class="sub">Rules</div>
-</header>
-
-<p class="lead">A meditative two-player game of nature, balance, and change. Gather the land into
-harmony — a full direction or a full terrain — seal each with the turning of the four seasons,
-and find the way before your opponent does.</p>
-
-<h2>The Goal</h2>
+*{box-sizing:border-box}
+html{scroll-padding-top:5rem}
+body{margin:0;background:#f2f0e9;color:#25372f;font:17px/1.58 system-ui,sans-serif}
+nav{position:sticky;top:0;background:#25372f;color:white;z-index:1}
+nav div,header,main,footer{max-width:920px;margin:auto;padding:0 5%}
+nav div,header,footer{display:flex;align-items:center;justify-content:space-between;gap:1em}
+nav div{padding-block:14px;font:600 14px system-ui;letter-spacing:.04em}
+nav a{text-decoration:none}
+a{color:inherit;text-underline-offset:4px}
+a:hover{text-decoration:underline;color:#b28231}
+header{padding-block:18px;font-size:.88rem;flex-wrap:wrap;gap:.5em}
+section{background:white;padding:clamp(20px,5vw,62px);margin-bottom:26px;border-top:3px solid #be903e}
+small{color:#895e16;text-transform:uppercase;letter-spacing:.12em;font:bold 13px system-ui}
+h1,h2,h3{font:normal 2rem/1.12 Georgia,serif;margin:1.1em 0 .45em}
+h1,.title{font-size:clamp(36px,5vw,56px);margin:.16em 0 .3em}
+h3{font-size:1.6rem}
+p{margin:.7em 0}
+.intro{border-bottom:1px solid #d9d4bf;padding-bottom:1.3em;margin-bottom:1.45em}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4%;margin:18px 0}
+img{width:100%;height:auto;display:block}
+.special{float:left;width:clamp(56px,12%,90px);margin:0 1em .6em 0}
+h2,h3,table,.callout,section{clear:both}
+section{display:flow-root}
+.callout{border-left:4px solid #bd903b;background:#f7f5ef;padding:1em;margin:1.3em 0}
+table{width:100%;border-collapse:collapse;font-size:.91em;overflow-wrap:anywhere}
+td,th{text-align:left;vertical-align:top;padding:.65em .5em;border-bottom:1px solid #d9d4bf}
+th{background:#f7f5ef}
+.c{text-align:center}
+ul,ol{padding-left:1.3em}
+li{margin:.5em 0}
+footer{padding-block:1em 3em;font-size:.88em}
+@media(max-width:640px){main{padding:0}body{font-size:16px}table{font-size:.84em}td,th{padding:.55em .25em}nav div{font-size:12px}h2{font-size:1.65em}}
+@media print{@page{margin:16mm}nav,header,footer{display:none}body{background:white;font-size:10pt}main,section{margin:0;padding:0}section+section{break-before:page}section{border:none}h1,.title{font-size:28pt}h2,h3{font-size:16pt;break-after:avoid}tr,.cards,.callout{break-inside:avoid}.cards{max-width:145mm}.special{width:14mm}}
+</style></head><body>
+<nav><div><a href="./">HARMONY</a><a href="#reference">Quick reference</a><a href="Harmony-Rules-Review.pdf">Print PDF</a></div></nav>
+<header><a href="#begin">Begin</a><a href="#build">Build</a><a href="#seal">Seal</a><a href="#change">Change</a><a href="#reference">Reference</a></header><main>
+<section id="begin"><small>01 / begin</small><h1 class="title">Find Harmony</h1><p class="intro">A meditative two-player game of nature, balance and change. Gather the land into harmony and seal it with the turning of the seasons.</p><div class="cards"><img src="art/West_Road.png" alt="West Road" width="375" height="525"><img src="art/North_Forest.png" alt="North Forest" width="375" height="525"><img src="art/Spring_Equinox.png" alt="Spring Equinox" width="375" height="525"><img src="art/Back.png" alt="Back" width="375" height="525"></div><h2>The Goal</h2>
 <p>Be the first to complete and <strong>lock four Harmony Sets</strong>. A set is locked when it has
 been capped with the four seasons; a locked set is yours forever. The moment you hold four locked
 sets, you have found Harmony and the game is won.</p>
@@ -123,7 +107,8 @@ sets, you have found Harmony and the game is won.</p>
 
 <div class="callout rule"><b>The law of seven.</b> Your hand is always exactly seven cards between turns. Draw one, take one action, and return to seven before the next player acts.</div>
 
-<h2>A Turn — One Action</h2>
+</section>
+<section id="build"><small>02 / build</small><h2 class="title">One action, one turn</h2><p class="intro">Gather terrain, bank a season reserve, lock a set, swap a Mountain, or use a sky card.</p><h2>A Turn — One Action</h2>
 <p>Draw one ordinary card — the top of the face-down draw pile, or the face-up top of the discard pile if it is an ordinary card. You now have eight. Then take <strong>one action</strong>:</p>
 <ul class="plain">
 <li>Lay a terrain set or a four-season reserve.</li>
@@ -158,7 +143,8 @@ Mountain never turns a row into a column.)</div>
 a set is missing, so you can lay a set before you've drawn every piece — even more than one Mountain
 in a set, so long as at least one real terrain card is present to give the set its identity.</div>
 
-<h2>Locking a Set — the Four Seasons</h2>
+</section>
+<section id="seal"><small>03 / seal</small><h2 class="title">The turning of the seasons</h2><p class="intro">An unlocked terrain set remains exposed. Only a locked set counts toward victory.</p><div class="cards"><img src="art/Spring.png" alt="Spring" width="375" height="525"><img src="art/Summer.png" alt="Summer" width="375" height="525"><img src="art/Autumn.png" alt="Autumn" width="375" height="525"><img src="art/Winter.png" alt="Winter" width="375" height="525"></div><h2>Locking a Set — the Four Seasons</h2>
 <p>An unlocked set counts for nothing yet, and any Mountain inside it is exposed. To make a set
 permanent, <strong>cap it with the four seasons</strong> — one <span class="chip sea">Spring</span>,
 one <span class="chip sea">Summer</span>, one <span class="chip sea">Autumn</span>, one
@@ -183,7 +169,7 @@ the <strong>Cap Set</strong> action.</div>
 <em>for good</em> — safe from theft, but you can never reuse it. Sometimes you'd rather leave the set
 open and cap it only when you're ready. The choice is always yours.</div>
 
-<h2>Solstice &amp; Equinox — the Celestial Wilds</h2>
+<h2>Solstice &amp; Equinox — the Celestial Wilds</h2><div class="cards"><img src="art/Spring_Equinox.png" alt="Spring Equinox" width="375" height="525"><img src="art/Summer_Solstice.png" alt="Summer Solstice" width="375" height="525"><img src="art/Autumn_Equinox.png" alt="Autumn Equinox" width="375" height="525"><img src="art/Winter_Solstice.png" alt="Winter Solstice" width="375" height="525"></div>
 <p>Four special season cards mark the turning points of the year. Each is a <strong>season-wild, but
 either/or</strong>: unlike a Mountain, which can be any terrain, a celestial card may be played as
 <em>one of two</em> adjacent seasons — never both at once. There is one of each in the deck.</p>
@@ -199,7 +185,8 @@ whichever of its two seasons you still need — so a <span class="chip cel">Summ
 be the Spring or the Summer of your four-season cap, but it fills only one of the four slots. It's a
 flexible bridge when you're one season short, not a second wildcard for every slot.</div>
 
-<h2>The Mountain — Steal &amp; Reclaim</h2>
+</section>
+<section id="change"><small>04 / change</small><h2 class="title">Mountains and the sky</h2><p class="intro">Mountains are exposed until secured. The shared sky reminds us that the world does not belong to any one player.</p><h2><img class="special" src="art/Mountain.png" alt="">Mountain — Steal &amp; Reclaim</h2>
 <p>A Mountain is powerful but exposed. While it sits in an <strong>unlocked, unfogged</strong> set,
 whoever holds the exact real terrain card it stands in for can play that card into the slot and
 <strong>take the Mountain</strong> into their own hand.</p>
@@ -212,25 +199,25 @@ whoever holds the exact real terrain card it stands in for can play that card in
 <div class="callout"><b>A swap is your action after drawing.</b> For example, draw North Road, swap it for a Mountain representing North Road, take the Mountain into your hand, and release one card to end at seven. You cannot also lay or cap a set that turn. A locked or fogged Mountain is protected from theft.</div>
 
 <h2>Cards You Play — Fog &amp; Wind</h2>
-<h3>🌫️ Fog</h3>
+<h3><img class="special" src="art/Fog.png" alt="">Fog</h3>
 <p>Play Fog onto any unlocked, unfogged Mountain — your opponent's or your own — to
 <strong>freeze</strong> it. A frozen Mountain's set cannot be stolen from, and cannot be capped or
 locked, until the fog is cleared. <strong>Laying the Fog is your discard</strong> — the Fog rests on
 the Mountain (not on the discard pile, not buried in the deck) and your turn ends. Fogging your own
 Mountain is a legal defensive play: it shields the Mountain from theft, at the cost of not being able
 to cap that set until you clear the fog yourself.</p>
-<h3>🍃 Wind</h3>
+<h3><img class="special" src="art/Wind.png" alt="">Wind</h3>
 <p>Play Wind to blow the fog off one of <strong>your own</strong> frozen Mountains, freeing that set
 to be capped or completed again. The cleared Fog then goes to the discard pile, spent. Like Fog,
 <strong>playing the Wind is your discard</strong> — the turn ends and you are back to seven.</p>
 
 <h2>The Sky — Shared Celestial Events</h2>
 <p>These three events are never held or played from your hand. They interrupt ordinary play and affect everyone, even if drawn during setup or replenishment. Resolve the event for each player in round order, then return to the player whose draw was interrupted and resume ordinary play.</p>
-<h3>☀️ Sun — Possible paths</h3>
+<h3><img class="special" src="art/Sun.png" alt="">Sun — Possible paths</h3>
 <p>The Sun illuminates a choice. Each player, in round order, sees three ordinary cards, chooses one and returns the other two to the deck as paths unwalked. Take a bonus turn using the chosen card: lay, cap, swap a Mountain, play Fog or Wind, or simply release a card. Follow the normal one-action rule and finish at seven before the next player takes their bonus. Once everyone has acted, the original drawer resumes their regular turn.</p>
-<h3>🌙 Moon — Cycles and renewal</h3>
+<h3><img class="special" src="art/Moon.png" alt="">Moon — Cycles and renewal</h3>
 <p>Everyone may release up to three cards and draw the same number of ordinary replacements, returning to seven. Regular play then resumes with the interrupted player.</p>
-<h3>⚡ Storm — Surrender to chance</h3>
+<h3><img class="special" src="art/Storm.png" alt="">Storm — Surrender to chance</h3>
 <p>The best-laid plans can be undone. Every player discards their entire hand and draws seven fresh ordinary cards. Laid terrain sets and season reserves endure. Regular play then resumes with the interrupted player.</p>
 <div class="callout"><b>When the sky is crowded.</b> When several events land together, resolve Storm first (its clouds blot out any simultaneous Sun or Moon), then Sun, then Moon. Spent sky events return to the bottom of the deck.</div>
 
@@ -242,7 +229,8 @@ pile, and play continues.</p>
 <p>The first player to hold <strong>four locked sets</strong> — all of the same kind, sixteen distinct
 cards in all — has found Harmony and wins.</p>
 
-<h2>Quick Reference</h2>
+</section>
+<section id="reference"><small>05 / reference</small><h2 class="title">At a glance</h2><p class="intro">Keep this page beside you during play.</p><h2>Quick Reference</h2>
 <table>
   <tr><th>Thing</th><th>In short</th></tr>
   <tr><td><strong>Hand size</strong></td><td>Always seven at rest. Gain one, shed one, every turn.</td></tr>
@@ -258,8 +246,5 @@ cards in all — has found Harmony and wins.</p>
   <tr><td><strong>Win</strong></td><td>Four locked sets.</td></tr>
 </table>
 
-<footer>Harmony — A Game of Balance · Playtest rules · December 22, 2026 · Live playtest</footer>
-
-</div>
-</body>
-</html>
+</section>
+<footer><a href="./">Play Harmony</a><a href="#begin">Back to top</a></footer></main></body></html>

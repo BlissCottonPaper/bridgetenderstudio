@@ -71,7 +71,7 @@
   /* Every dimension inside a card is a fraction of --cardH, so overriding
      --cardW/--cardH (e.g. on .mini) rescales the whole card automatically. */
   .card{--cardH:calc(var(--cardW) * 1.4); /* re-derived here so a --cardW override below resizes height too */
-    width:var(--cardW);height:var(--cardH);border-radius:12px;background:#d8cdb4;color:#2a2418;
+    width:var(--cardW);height:var(--cardH);border-radius:12px;background:#d8cdb4 center / cover no-repeat border-box;color:#2a2418;
     position:relative;overflow:hidden;box-shadow:0 2px 6px rgba(0,0,0,.4);
     flex:0 0 auto;border:1px solid #00000030;user-select:none;transition:transform .1s,box-shadow .1s;}
   .card.mini{--cardW:clamp(72px, 6.2vw, 108px);}          /* cards already laid down on the table */
