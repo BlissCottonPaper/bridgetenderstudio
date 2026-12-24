@@ -1,4 +1,4 @@
-// Cloudflare Worker "harmony-notify": emails the studio about each new Harmony note or signup.
+// Cloudflare Worker "harmony-notify": emails the studio about each new Harmony note, Harmony signup or Lantern waitlist signup.
 // Only the site's own functions can reach it (service binding NOTIFY). It has no public address.
 // Settings live in Cloudflare: EMAIL (send_email binding), NOTIFY_TO, NOTIFY_FROM, NOTIFY_LABEL.
 import {EmailMessage} from 'cloudflare:email'
@@ -12,6 +12,9 @@ export function compose(x){
  if(x.kind==='feedback'){
   subject='New Harmony feedback: '+x.mode
   lines.push('Mode: '+x.mode,'Time: '+when(),'',x.note)
+ }else if(x.kind==='lantern'){
+  subject='New Lantern waitlist signup'
+  lines.push('Email: '+x.email,'Name: '+(x.name||'not given'),'Time: '+when())
  }else{
   const p=x.profile||{}
   subject='New Harmony signup'+(x.test?' (playtester)':'')

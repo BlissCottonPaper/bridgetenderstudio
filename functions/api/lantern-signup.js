@@ -28,6 +28,8 @@
 // friendly success without storing anything.
 // ============================================================
 
+import { notify } from '../../lib/harmony-notify';
+
 const TURNSTILE_ACTION = 'lantern_beta_signup';
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
@@ -54,7 +56,8 @@ async function verifyTurnstile(secret, token, ip) {
   }
 }
 
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost(context) {
+  const { request, env } = context;
   try {
     const isProd = env.SITE_ENV === 'production';
 
@@ -112,6 +115,8 @@ export async function onRequestPost({ request, env }) {
       .run();
 
     const added = result?.meta?.changes === 1;
+    // Emails the studio after the row is saved; a failure there never reaches the visitor.
+    if (added) notify(context, isProd ? 'harmony' : 'preview', { kind: 'lantern', email, name });
     // Warm duplicate: already on the list is a welcome, not a failure.
     return json(added ? { ok: true } : { duplicate: true });
   } catch (err) {
