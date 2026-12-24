@@ -24,7 +24,12 @@ function TableCard({ table }: { table: Table }) {
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={`/harmony/menu/${art}.webp`} alt="" />
       <div className={s.words}>
-        <h3>{mode}</h3>
+        <h3>
+          {/* The dots repeat what the words below say, so screen readers skip them. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className={s.mark} src={`/harmony/marks/${mode.toLowerCase()}.svg`} alt="" />
+          {mode}
+        </h3>
         <p className={s.kind}>{kind}</p>
         <p className={s.players}>{players}</p>
         <p className={s.links}>

@@ -25,15 +25,19 @@ function celebrateHarmony(title){
   }
 }
 
-// Clears the glow so the next game can earn its own.
+// Clears the glow or the snow so the next game can earn its own.
 function dimHarmony(title){
   document.getElementById('lantern-light')?.remove()
+  document.getElementById('river-snow')?.remove()
   if(!title||!title.dataset.lit)return
   delete title.dataset.lit
   title.removeAttribute('style')
 }
 
+// Quiet snow when the game ends without your win. Plays once per game.
 function snowfall(title){
+ if(!title||title.dataset.lit)return
+ title.dataset.lit='true'
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
  title.style.cssText='border-block:1px solid #aac7ce77;padding:12px 0;font-size:clamp(20px,3vw,30px);color:#e2f2f6'
  title.scrollIntoView({block:'nearest',behavior:reduced?'instant':'smooth'})

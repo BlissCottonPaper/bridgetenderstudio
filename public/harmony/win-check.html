@@ -14,7 +14,7 @@ fetch('/harmony/table.html').then(r=>r.text()).then(h=>{
    while(!['win','end'].includes(g.state.phase)&&k<3000){lastActor=g.state.actor;g.playBot();k++}
    let ph=g.state.phase,ok=who==='dry'?ph==='end':ph==='win'&&(who==='partner'?lastActor===1:lastActor===0)
    if(!ok)continue
-   Math.random=prng(seed);start(m);for(let i=0;i<k-1;i++)riverGame.playBot();Math.random=real
+   Math.random=prng(seed);start(m);dlg.onclose=null;if(dlg.open)dlg.close();dlg.className='';for(let i=0;i<k-1;i++)riverGame.playBot();Math.random=real
    document.title='seed '+seed+' steps '+k;render()
    if(!riverGame.state.actor&&!sky.includes(riverGame.state.phase))setTimeout(()=>flowMove(()=>riverGame.playBot()),1500)
    return}
@@ -22,7 +22,7 @@ fetch('/harmony/table.html').then(r=>r.text()).then(h=>{
    const mk=()=>game(m===2,h=>hand=h,m===0?2:4),pick=v=>v.choices.length?v.choices.indexOf(bot(v)):undefined
    Math.random=prng(seed);let g=mk(),r=g.next(),k=0;while(!r.done&&k<20000){r=g.next(pick(r.value));k++}
    if(!r.done||!want(r.value.win))continue
-   start(m);clear();Math.random=prng(seed);G=mk();r=G.next();let last
+   start(m);clear();dlg.onclose=null;dlg.oncancel=null;if(dlg.open)dlg.close();dlg.className='';Math.random=prng(seed);G=mk();r=G.next();let last
    for(let i=0;i<k-1;i++)r=G.next(pick(r.value))
    v=r.value;last=pick(v);Math.random=real;document.title='seed '+seed+' steps '+k;paused=1;render();paused=0
    setTimeout(()=>step(last),1500);return}

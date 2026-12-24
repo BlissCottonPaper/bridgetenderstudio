@@ -20,6 +20,7 @@
 .core img{aspect-ratio:1.5;object-position:center 62%}
 .more img{aspect-ratio:1.15}
 .card h3{font:italic 400 40px/1.1 Georgia,serif;color:#412715}
+.card h3 .mark{display:inline-block;width:1em;height:1em;aspect-ratio:1;vertical-align:-.12em;margin-right:.28em}
 .words{padding:12px 10px 16px}
 .kind{font-size:23px;line-height:1.2;margin-top:6px}
 .players{font-size:16px;line-height:1.35;margin-top:3px;color:#5b3a22}
