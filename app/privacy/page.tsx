@@ -10,6 +10,10 @@ export const metadata: Metadata = {
 
 const sections: { h: string; p: string[] }[] = [
   {
+    h: 'Harmony updates and playtesting',
+    p: ["We store your email and optional first name separately from Lantern and Bliss for Harmony updates. Adult playtest volunteers also share their country, time zone, play preferences, age confirmation, quote permission and any optional profile details. We use these to choose playtesters. We only quote feedback with permission. No mailing address is collected here. To unsubscribe or request deletion, write to hello@bridgetenderstudio.com."],
+  },
+  {
     h: 'What we collect',
     p: [
       'When you join the Lantern beta, we collect your email address and, if you choose to give it, a name or handle. When you contact us, we collect your email and the message you send.',

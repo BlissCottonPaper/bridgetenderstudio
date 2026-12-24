@@ -47,7 +47,7 @@ export function Nav() {
               {item.beta ? <>{PLATFORM_NAME}<span>Waitlist</span></> : item.label}
             </Link>
           ))}
-          <Link className="bt-action" href={NAV_CTAS.getStarted.href}>{NAV_CTAS.getStarted.label}</Link>
+          {pathname.startsWith("/play/harmony") ? <a className="bt-action" href="#harmony-signup">Join the Harmony list</a> : <Link className="bt-action" href={NAV_CTAS.getStarted.href}>{NAV_CTAS.getStarted.label}</Link>}
         </div>
       </nav>
     </header>

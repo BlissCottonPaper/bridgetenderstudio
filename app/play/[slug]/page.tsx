@@ -1,3 +1,4 @@
+import Script from 'next/script';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -116,6 +117,7 @@ export default function GameHomePage({ params }: { params: { slug: string } }) {
           )}
         </div>
         )}
+        {game.slug === 'harmony' && <><div style={{scrollMarginTop:100}} id="harmony-signup" /><Script src="/harmony/signup.js" /></>}
       </Section>
     </>
   );
