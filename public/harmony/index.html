@@ -121,10 +121,10 @@
   /* Modals float near the TOP (with a lighter backdrop) so your hand stays readable underneath —
      you can weigh the Sun's three offerings against the cards you're already holding. */
   #overlay{position:fixed;inset:0;background:#00000059;display:none;align-items:flex-start;justify-content:center;
-    padding-top:26px;z-index:50;overflow-y:auto;}
-  #overlay.center{align-items:center;padding-top:0;} /* title & win screens sit centered; in-game choice popups stay up top */
+    padding:clamp(12px,4vh,26px) 10px;z-index:11000;overflow:auto;overscroll-behavior:contain;}
+  #overlay.center{align-items:safe center;} /* title & win screens sit centered; in-game choice popups stay up top */
   #overlay .modal{background:var(--parchment);color:var(--ink);border-radius:12px;
-    padding:24px 28px;max-width:560px;text-align:center;box-shadow:0 8px 30px #000;}
+    padding:clamp(14px,4vw,24px) clamp(14px,4vw,28px);max-width:min(560px,100%);text-align:center;box-shadow:0 8px 30px #000;}
   #overlay .modal h2{margin-top:0;color:#5a4a22;}
   #overlay .modal .picks{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0;}
   .badge{display:inline-block;font-size:10px;padding:1px 6px;border-radius:9px;background:#00000030;margin-left:6px;}
@@ -874,7 +874,7 @@ function fogPlayerModal(fogCard){
     m.querySelector("#fp").appendChild(e);});
   showOverlay();
 }
-function showOverlay(centered){const o=document.getElementById("overlay");o.classList.toggle("center",!!centered);o.style.display="flex";}
+function showOverlay(centered){const o=document.getElementById("overlay");o.classList.toggle("center",!!centered);o.style.display="flex";o.scrollTop=0;}
 function hideOverlay(){document.getElementById("overlay").style.display="none";}
 
 /* ---------- TURN FLOW ---------- */

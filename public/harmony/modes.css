@@ -12,4 +12,10 @@ header .mode-line{font:italic 600 clamp(18px,2vw,22px)/1.14 HarmonyItalic,Georgi
 .mode-option .mode-name{display:block;font-size:clamp(20px,5vw,28px)}
 .mode-option small{font-size:12px;margin:4px 0}
 @media(max-width:380px){#modal .mode-option{font-size:14px}.mode-option .mode-name{font-size:18px}}
-@media(max-width:1499px){header:has(.mode-line){min-height:clamp(230px,22vw,350px);background-position:center 40%;justify-content:flex-end}}
+header:has(.mode-line){
+ min-height:max(230px,calc(14vw + 145px));
+ background-image:linear-gradient(#101e2044,rgba(16,30,32,.12) 38%,#132a28da 78%,#132a28),url(story/north.webp);
+ background-position:center,center calc(14px - 42vw);
+ align-items:center;padding-left:0;justify-content:flex-end
+}
+header:has(.mode-line) .mode-line{margin:0 auto;text-align:center;max-width:33em;padding:0 12px}
