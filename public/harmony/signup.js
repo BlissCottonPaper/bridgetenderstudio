@@ -13,7 +13,7 @@ root.innerHTML=`<style>
 <fieldset id="details" disabled hidden><legend>About your playtest</legend>
 <label>Country<input name="country" autocomplete="country-name" required maxlength="80"></label>
 <label>Time zone<input name="zone" required maxlength="80"></label>
-<fieldset><legend>How would you play? Choose all that apply.</legend>${options('players',['Solo','With 2','With 3','With 4 or more'])}</fieldset>
+<fieldset><legend>How would you play? Choose all that apply.</legend>${options('players',['Solo','With 2','With 3','With 4'])}</fieldset>
 <fieldset><legend>Preferred format</legend>${options('format',['Online','Printed copy','Both'],'radio')}</fieldset>
 <fieldset><legend>Which modes interest you?</legend>${options('modes',['Within','Between','Beside','Across','Among'])}</fieldset>
 <label>How often do you play card or board games?<select name="frequency" required><option value="">Choose one</option><option>Daily</option><option>Weekly</option><option>Monthly</option><option>Less often</option><option>New to games</option></select></label>
