@@ -143,7 +143,7 @@
 #studio-menu button{display:none;background:none;border:0;margin:0}
 @media(max-width:1030px){#studio-menu button{display:block}#studio-links{display:none;width:100%}#studio-menu button[aria-expanded=true]+#studio-links{display:block}}
 @media print{#studio-menu{display:none}}
-</style>
+@media screen{#studio-menu,#studio-menu button{font-size:15px}#studio-menu .brand{font-size:19px}#studio-links{gap:clamp(1px,calc(5vw - 51px),16px)}@media(max-width:1110px){#studio-links a{letter-spacing:.04em;padding-inline:4px}}header .ruleslink,header .soundbtn{font-size:15px}}</style>
 </head>
 <body><script src="studio.js"></script>
 <header><a class="ruleslink" href="solitaire.html" onclick="return confirm('Leave this game for Solitaire?')">Solitaire</a>
