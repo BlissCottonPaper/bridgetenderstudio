@@ -52,6 +52,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
+      <head><link rel="stylesheet" href="/studio-nav.css?v=1" /></head>
       <body>
         {/* Keyboard users can jump straight to content. */}
         <a

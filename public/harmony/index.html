@@ -135,17 +135,10 @@
   .pill:hover{background:#4a3f26;}
   .pill.active{background:var(--gold);color:#241d0c;font-weight:bold;}
 .studio{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 20px;padding:12px;font-size:14px}.studio a{color:#f4dfb4;text-underline-offset:3px}
-#studio-menu{position:relative;z-index:10000;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:0 3%;background:#100e0a;border-bottom:1px solid #87653a;text-transform:uppercase;letter-spacing:.1em;font:13px Georgia}
-#studio-menu a,#studio-menu button{display:block;padding:15px 7px;color:#efd5a1;text-decoration:none;letter-spacing:.1em}
-#studio-menu .brand{font-size:17px;color:#f8bf54;font-weight:bold}
-#studio-menu a:hover,#studio-menu a[aria-current]{color:#ffbf4a;text-decoration:underline}
-#studio-links{display:flex;align-items:center;gap:1vw}
-#studio-menu button{display:none;background:none;border:0;margin:0}
-@media(max-width:1030px){#studio-menu button{display:block}#studio-links{display:none;width:100%}#studio-menu button[aria-expanded=true]+#studio-links{display:block}}
-@media print{#studio-menu{display:none}}
-@media screen{#studio-menu,#studio-menu button{font-size:15px}#studio-menu .brand{font-size:19px}#studio-links{gap:clamp(1px,calc(5vw - 51px),16px)}@media(max-width:1110px){#studio-links a{letter-spacing:.04em;padding-inline:4px}}header .ruleslink,header .soundbtn{font-size:15px}}</style>
+
+@media screen{header .ruleslink,header .soundbtn{font-size:15px}}</style>
 </head>
-<body><script src="studio.js"></script><script src="victory.js"></script>
+<link rel="stylesheet" href="/studio-nav.css?v=1"><body><script src="studio.js?v=2"></script><script src="victory.js"></script>
 <header><a class="ruleslink" href="solitaire.html" onclick="return confirm('Leave this game for Solitaire?')">Solitaire</a>
   <h1>HARMONY</h1><span class="tag">A Game of Balance</span><span class="turnc" id="turnCount" style="display:none;">Turn 1</span>
   <span class="score">You <b id="pScore">0</b> / <span id="target">4</span> &nbsp;·&nbsp;

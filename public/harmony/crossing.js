@@ -1,21 +1,13 @@
 const dirs=['North','East','South','West'],lands=['Forest','Field','River','Road'],seasons=['Spring','Summer','Autumn','Winter'],wild=['Spring_Equinox','Summer_Solstice','Autumn_Equinox','Winter_Solstice'],sky=['Sun','Moon','Storm'],M='Mountain'
 const repeat=(n,a)=>Array.from({length:n},()=>a).flat()
-const params=new URLSearchParams(location.search)
-const level=['still','current','rapids'].includes(params.get('level'))?params.get('level'):'current'
-const mountains={still:5,current:3,rapids:0}[level]
-function fresh(){return crypto.getRandomValues(new Uint32Array(1))[0]||1}
-const deal=(Number(params.get('deal'))>>>0)||fresh()
-let state=deal,started=false,windNote=''
-function random(){state=(Math.imul(1664525,state)+1013904223)>>>0;return state/4294967296}
-function restart(next,replay=false){
+const mountains=3
+let started=false,windNote=''
+function restart(){
  if(started&&!['end','win'].includes(phase)&&!confirm('Leave this crossing?'))return
- location.search='?level='+next+'&deal='+(replay?deal:fresh())
+ if(location.search)location.replace(location.pathname)
+ else location.reload()
 }
-if(typeof document!=='undefined'){
- document.getElementById(level).setAttribute('aria-pressed','true')
- document.getElementById('replay').textContent='Replay deal '+deal
-}
-function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 let deck=shuffle([...repeat(3,dirs.flatMap(x=>lands.map(y=>x+'_'+y))),...repeat(10,seasons),...wild,...repeat(mountains,M),...repeat(3,['Fog','Wind'])])
 let hand=deck.splice(0,7),river=deck.splice(0,3),sets=[],reserve=0,bundles=[],events=[],phase='pick',sel=[],drift=null,tookRiver=false,last='',sunResult='',moves=[]
 deck.push(...sky)
@@ -153,7 +145,7 @@ function render(){
  return '<div class="space '+(s.lock?'locked':'open')+'"><strong>'+name+' · '+(s.lock?'Locked':'Open')+'</strong>'+strip(s.all.map(c=>s.gaps.includes(c)?M:c))+(s.gaps.length?'<div>Mountain for '+s.gaps.map(pretty).join(', ')+'</div>':'')+(s.cap?strip(s.cap):'<i>Needs four seasons</i>')+'</div>'
  }).join('')+'</div>'+(bundles.length?'<div class="map">'+bundles.map((a,i)=>'<div class="space">Season reserve '+(i+1)+strip(a)+'</div>').join('')+'</div>':'')+(!sets.length?'<p class="note">Gather four terrains in one direction or one terrain in all four directions.</p>':'')+'</section>'
  }
- document.querySelector('#game').innerHTML='<h2>Upstream　 →　 Downstream</h2>'+row(river,'river')+'<small>Release upstream · rightmost falls</small><div id="prompt" aria-live="polite">'+(sky.includes(phase)?'<div class="row">'+card(phase)+'</div>':'')+'<p>'+msg+'</p>'+(windNote?'<p class="note">'+windNote+'</p>':'')+(last?'<p class="'+(phase==='Sun'?'sun-result':'note')+'">'+last+'</p>':'')+actionBar()+(['end','win'].includes(phase)?'<button onclick="restart(level)">Cross again</button>':'')+'</div>'+row(hand,'hand')+board()+(sunResult&&phase!=='Sun'?'<details><summary>What did Sun do?</summary><p>'+sunResult+'</p></details>':'')
+ document.querySelector('#game').innerHTML='<h2>Upstream　 →　 Downstream</h2>'+row(river,'river')+'<small>Release upstream · rightmost falls</small><div id="prompt" aria-live="polite">'+(sky.includes(phase)?'<div class="row">'+card(phase)+'</div>':'')+'<p>'+msg+'</p>'+(windNote?'<p class="note">'+windNote+'</p>':'')+(last?'<p class="'+(phase==='Sun'?'sun-result':'note')+'">'+last+'</p>':'')+actionBar()+(['end','win'].includes(phase)?'<button onclick="restart()">Cross again</button>':'')+'</div>'+row(hand,'hand')+board()+(sunResult&&phase!=='Sun'?'<details><summary>What did Sun do?</summary><p>'+sunResult+'</p></details>':'')
  if(phase==='win')celebrateHarmony(document.querySelector('#prompt p'))
  const shift=drift
  drift=null

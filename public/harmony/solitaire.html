@@ -32,14 +32,7 @@ header{background-size:cover;background-position:center 36%;min-height:clamp(170
 .river+small{display:block;margin:-24px 0 9px 25%;position:relative}
 @media(max-width:500px){.stock small,.river+small{font-size:11px;letter-spacing:.06em}}
 
-#studio-menu{position:relative;z-index:10000;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:0 3%;background:#100e0a;border-bottom:1px solid #87653a;text-transform:uppercase;letter-spacing:.1em;font:13px Georgia}
-#studio-menu a,#studio-menu button{display:block;padding:15px 7px;color:#efd5a1;text-decoration:none;letter-spacing:.1em}
-#studio-menu .brand{font-size:17px;color:#f8bf54;font-weight:bold}
-#studio-menu a:hover,#studio-menu a[aria-current]{color:#ffbf4a;text-decoration:underline}
-#studio-links{display:flex;align-items:center;gap:1vw}
-#studio-menu button{display:none;background:none;border:0;margin:0}
-@media(max-width:1030px){#studio-menu button{display:block}#studio-links{display:none;width:100%}#studio-menu button[aria-expanded=true]+#studio-links{display:block}}
-@media print{#studio-menu{display:none}}
+
 
 .orders{display:flex;flex-wrap:wrap;justify-content:center;margin:6px auto;gap:4px}
 .orders button{font-size:15px;padding:7px 12px;margin:0}
@@ -51,10 +44,10 @@ header{background-size:cover;background-position:center 36%;min-height:clamp(170
 .strip{display:flex;justify-content:center;gap:2%;margin:8px 0}
 .strip img{width:22%;aspect-ratio:5/7;border-radius:6%;object-fit:cover}
 @media(max-width:800px){.map{grid-template-columns:repeat(2,minmax(0,1fr))}.orders button{font-size:13px;padding:7px 8px}.space{font-size:13px}}
-.sun-result{background:#fff0c9;color:#432716;padding:12px 16px;border-radius:8px;max-width:32em}@media screen{#studio-menu,#studio-menu button{font-size:15px}#studio-menu .brand{font-size:19px}#studio-links{gap:clamp(1px,calc(5vw - 51px),16px)}@media(max-width:1110px){#studio-links a{letter-spacing:.04em;padding-inline:4px}}nav{font-size:19px;flex-wrap:wrap}nav button{font-size:16px}@media(max-width:550px){nav,nav button{font-size:15px}nav{justify-content:space-evenly;gap:5px}}}.levels{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:10px auto 4px}.levels button,#replay{font:15px Georgia;color:#ffe6b3;background:transparent;border:1px solid #a68a51;border-radius:24px;padding:8px 12px}.levels [aria-pressed=true]{background:#ffe3ad;color:#23382f}#replay{font-size:14px;border:0;text-decoration:underline;text-underline-offset:3px}@media(max-width:480px){.levels button{font-size:13px;padding:7px}}</style><body><script src="studio.js"></script><script src="victory.js"></script><nav><a href="/play/harmony">Harmony</a><a href="./" onclick="return confirm('Leave this crossing to choose another mode?')">Two-player</a><a href="One-Crossing.pdf?v=river9">Print rules</a><button onclick="restart(level)">New game</button></nav><header><h1>One Crossing</h1><i>Solitaire · Gathering Fog</i></header>
-<main><div class="levels" role="group" aria-label="Difficulty"><button id="still" onclick="restart(this.id)">Still Water · 5</button><button id="current" onclick="restart(this.id)">Current · 3</button><button id="rapids" onclick="restart(this.id)">Rapids · 0</button></div><small>Mountains · fixed once played</small><button id="replay" onclick="restart(level,true)">Replay deal</button><div id="game"></div><details><summary>How to play · Boons and banes</summary><article id="guide">
+.sun-result{background:#fff0c9;color:#432716;padding:12px 16px;border-radius:8px;max-width:32em}@media screen{nav{font-size:19px;flex-wrap:wrap}nav button{font-size:16px}@media(max-width:550px){nav,nav button{font-size:15px}nav{justify-content:space-evenly;gap:5px}}}</style><link rel="stylesheet" href="/studio-nav.css?v=1"><body><script src="studio.js?v=2"></script><script src="victory.js"></script><nav><a href="/play/harmony">Harmony</a><a href="./" onclick="return confirm('Leave this crossing to choose another mode?')">Two-player</a><a href="One-Crossing.pdf?v=swift10">Print rules</a><button onclick="restart()">New game</button></nav><header><h1>One Crossing</h1><i>Solitaire · Swift Current · 3 fixed Mountains</i></header>
+<main><div id="game"></div><details><summary>How to play · Boons and banes</summary><article id="guide">
 <p><b>Achieve Harmony.</b> Lock four different sets before the river runs dry. Gather all four terrains in each direction, or all four directions in each terrain. Your first set decides the pattern.</p>
-<p><b>Prepare.</b> Keep five Mountains for Still Water, three for Current or none for Rapids. Shuffle the chosen deck. Deal seven and lay three face up. The oldest is on the right. Set aside any sky events revealed during setup and shuffle them back into the deck.</p>
+<p><b>Prepare.</b> For Swift Current, set aside two of the five Mountains. Shuffle the remaining 104 cards. Deal seven and lay three face up. The oldest is on the right. Set aside any sky events revealed during setup and shuffle them back into the deck.</p>
 <p><b>Choose.</b> Take a river card. Immediately slide the cards to its left one space right and deal a new card on the left. If you draw blind, a fresh card enters upstream after your action unless you release a card there instead.</p>
 <p><b>Release.</b> Place one card from your hand upstream. Shift the River right, even if you just filled a gap. The oldest goes over the falls, out of play. You may take your release next turn. When no playable cards remain in the deck, releases go straight over the falls and the River drains. Spent events, Wind with Fog and Moon exchanges go directly out of play.</p>
 <p><b>Act once.</b> Select four cards to lay terrain or reserve four seasons. A Mountain fills a gap alongside at least one real terrain. Once placed, each Mountain stays in its set. Or release a card to pass.</p>
@@ -62,4 +55,4 @@ header{background-size:cover;background-position:center 36%;min-height:clamp(170
 <p><b>Gathering Fog.</b> Fog can drift past. Every Fog you take or draw occupies one space in your hand. You cannot release it freely. Select a Wind and a Fog to release both as your action, then refill to seven. From eight cards, drop to six and draw one if available.</p>
 <p><b>Boons and banes.</b> Resolve sky events between turns in draw order. Sun immediately clears all Fog from your hand and river. Refill your hand. Close the river to the right and refill from the left. Moon lets you exchange up to three cards, including Fog. Storm washes away hand and river. Deal seven and a fresh river of three. Sets and reserves endure.</p>
 <p><b>At dusk.</b> Keep seven in hand between turns and three in the river while cards last. Never reshuffle. Finish pending sky events and the final action. Four locked sets win immediately.</p>
-</article><a href="rules.html">Illustrated guide to sets</a></details></main><script src="crossing.js?v=river9"></script></html>
+</article><a href="rules.html">Illustrated guide to sets</a></details></main><script src="crossing.js?v=swift10"></script></html>
