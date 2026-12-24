@@ -1,5 +1,7 @@
 import {scope,throttle} from '../../lib/harmony-guard'
-export async function onRequestPost({request,env}){
+import {notify} from '../../lib/harmony-notify'
+export async function onRequestPost(context){
+ const {request,env}=context
  const prefix=scope(request),table=prefix+'_signups'
  if(!prefix)return new Response(null,{status:403})
  const bad=()=>Response.json({ok:false},{status:400})
@@ -22,7 +24,9 @@ export async function onRequestPost({request,env}){
  if(!env.DB)return Response.json({ok:false,error:'missing binding'},{status:503})
  if(!await throttle(env.DB,request,prefix))return new Response(null,{status:429})
  await env.DB.prepare('CREATE TABLE IF NOT EXISTS '+table+' (email TEXT PRIMARY KEY, first_name TEXT, playtest INTEGER, profile TEXT, created_at TEXT DEFAULT CURRENT_TIMESTAMP)').run()
- await env.DB.prepare('INSERT OR IGNORE INTO '+table+'(email,first_name,playtest,profile) VALUES(?,?,?,?)').bind(x.email.trim().toLowerCase(),x.first.trim(),+test,JSON.stringify(profile)).run()
+ const saved=await env.DB.prepare('INSERT OR IGNORE INTO '+table+'(email,first_name,playtest,profile) VALUES(?,?,?,?)').bind(x.email.trim().toLowerCase(),x.first.trim(),+test,JSON.stringify(profile)).run()
  const stored=await env.DB.prepare('SELECT 1 AS present FROM '+table+' WHERE email=?').bind(x.email.trim().toLowerCase()).first()
+ const added=saved.meta?.changes===1
+ if(stored&&(added||test))notify(context,prefix,{kind:'signup',email:x.email.trim().toLowerCase(),first:x.first.trim(),test,profile,repeat:!added})
  return Response.json({ok:!!stored})
 }
