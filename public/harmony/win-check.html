@@ -1,0 +1,34 @@
+<!doctype html><meta charset=utf-8><title>check</title><body style="margin:0"><script>
+// Temporary: replays a full game to one move before its end, then plays the last move through the real page.
+const q=new URLSearchParams(location.search),at=+q.get('at')||0,rm=q.get('rm'),again=q.get('again'),m=+q.get('m'),who=q.get('who')||'you'
+fetch('/harmony/table.html').then(r=>r.text()).then(h=>{
+ h=h.replace("if(!['within','between','beside','across','among'].includes",'if(false&&![].includes')
+ h=h.replace('</html>',`<script>
+ (function(){
+ seats=${+q.get('n')||4};window.onerror=e=>document.title='ERR '+e;const m=${m},who='${who}',real=Math.random,hide=document.body.setAttribute('aria-hidden','true'),wait=Math.max(1500,${at}-Date.now())
+ if('${rm}'==='1'){const mm=window.matchMedia.bind(window);window.matchMedia=q=>q.includes('reduced-motion')?{matches:true}:mm(q)}
+ if('${again}'==='1')setTimeout(()=>document.querySelector('#again').click(),wait+2500)
+ const prng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}
+ const want=w=>who==='stall'?w===null:who==='you'?w===0:who==='partner'?w===2:w!==null&&side(w,m===2)!==0
+ if(m>=3){
+  for(let seed=1;seed<4000;seed++){
+   Math.random=prng(seed);let g=crossing(m===4),k=0,lastActor=0
+   while(!['win','end'].includes(g.state.phase)&&k<3000){lastActor=g.state.actor;g.playBot();k++}
+   let ph=g.state.phase,ok=who==='dry'?ph==='end':ph==='win'&&(who==='partner'?lastActor===1:lastActor===0)
+   if(!ok)continue
+   Math.random=prng(seed);start(m);dlg.onclose=null;if(dlg.open)dlg.close();dlg.className='';for(let i=0;i<k-1;i++)riverGame.playBot();Math.random=real
+   setTimeout(()=>{render();if(!riverGame.state.actor&&!sky.includes(riverGame.state.phase))flowMove(()=>riverGame.playBot())},wait-(riverGame.state.actor?650:0))
+   return}
+ }else for(let seed=1;seed<4000;seed++){
+   const mk=()=>game(m===2,h=>hand=h,m===0?2:m===1?seats:4),pick=v=>v.choices.length?v.choices.indexOf(bot(v)):undefined
+   Math.random=prng(seed);let g=mk(),r=g.next(),k=0;while(!r.done&&k<20000){r=g.next(pick(r.value));k++}
+   if(!r.done||!want(r.value.win)||(${+q.get("storm")||0}&&!r.value.storms))continue
+   start(m);clear();dlg.onclose=null;dlg.oncancel=null;if(dlg.open)dlg.close();dlg.className='';Math.random=prng(seed);G=mk();r=G.next();let last
+   for(let i=0;i<k-${+q.get("back")||1};i++)r=G.next(pick(r.value))
+   v=r.value;last=pick(v);Math.random=real;document.title='seed '+seed+' steps '+k;paused=1;render();paused=0
+   setTimeout(()=>{step(last);if(${+q.get("back")||1}>1)setInterval(()=>{if($("#resolve"))$("#resolve").click();else if(dlg.open&&dlg.className==="skyPick")[...dlg.querySelectorAll("[data-pick]")].pop().click();else if(!done&&!v.p&&!v.cue&&v.choices.length&&!paused)step(v.choices.indexOf(bot(v)))},400)},wait);return}
+ document.title='no seed'
+ })()
+ <\/script></html>`)
+ document.open();document.write(h);document.close()})
+</script>
