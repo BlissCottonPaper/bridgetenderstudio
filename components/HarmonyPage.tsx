@@ -4,21 +4,21 @@ import type { Game } from '@/lib/games';
 import { HARMONY_ART_NOTE } from '@/lib/copy';
 import s from './HarmonyPage.module.css';
 
-type Table = { mode: string; art: string; kind: string; players: string; journey: string; rules?: string };
+type Table = { mode: string; art: string; kind: string; players: string; rules?: string };
 
 // Within and Between are the core games. The other three grow from them.
 const CORE: Table[] = [
-  { mode: 'Within', art: 'moon', kind: 'Solo', players: 'One player', journey: 'A quiet journey inward.', rules: '/harmony/within.pdf' },
-  { mode: 'Between', art: 'lantern', kind: '1v1', players: 'Two players, competitive', journey: 'Two travelers, one sky.', rules: '/harmony/between.pdf' },
+  { mode: 'Within', art: 'moon', kind: 'Solo', players: 'One player', rules: '/harmony/within.pdf' },
+  { mode: 'Between', art: 'lantern', kind: '1v1', players: 'Two players, competitive', rules: '/harmony/between.pdf' },
 ];
 const VARIATIONS: Table[] = [
-  { mode: 'Beside', art: 'cairn', kind: 'Co-op', players: 'Two players, together', journey: 'Two travelers, helping each other home.' },
-  { mode: 'Across', art: 'bridge', kind: '2v2', players: 'Four players, partners', journey: 'Partners reach across the table and travel as one.' },
-  { mode: 'Among', art: 'field', kind: 'Free for all', players: 'Four players, competitive', journey: 'Many paths cross. Each traveler finds their own way.' },
+  { mode: 'Beside', art: 'cairn', kind: 'Co-op', players: 'Two players, together' },
+  { mode: 'Across', art: 'bridge', kind: '2v2', players: 'Four players, partners' },
+  { mode: 'Among', art: 'field', kind: 'Free for all', players: 'Four players, competitive' },
 ];
 
 function TableCard({ table }: { table: Table }) {
-  const { mode, art, kind, players, journey, rules } = table;
+  const { mode, art, kind, players, rules } = table;
   return (
     <article className={s.card}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -32,7 +32,6 @@ function TableCard({ table }: { table: Table }) {
         </h3>
         <p className={s.kind}>{kind}</p>
         <p className={s.players}>{players}</p>
-        <p className={s.journey}>{journey}</p>
         <p className={s.links}>
           {/* This link covers the whole card, so a tap anywhere opens the table. */}
           <a className={s.play} href={`/harmony/table?mode=${mode.toLowerCase()}`}>
@@ -64,7 +63,7 @@ export function HarmonyPage({ game }: { game: Game }) {
             {game.name} <small>Working title</small>
           </h1>
           <p className={s.lead}>A quiet card game of landscapes, seasons and balance.</p>
-          <p className={s.walk}>Life’s about the journey. Walk this one alone, side by side, or in good company.</p>
+          <p className={s.walk}>Life’s about the journey.</p>
           <p className={s.free}>Play free in your browser. The computer fills the other seats.</p>
         </header>
 
