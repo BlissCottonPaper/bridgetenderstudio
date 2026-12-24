@@ -76,24 +76,26 @@ export const WORK_WITH_US = {
   title: 'Build something with BridgeTender',
   intro:
     "We partner with people and teams to shape ideas into things worth playing, learning from, and keeping. Tell us what you're making — we'll help it find its way across.",
+  // Order set by Marc, Dec 24. To rename the first card, change its name here only.
   services: [
     {
+      name: 'Creative Partnerships',
+      body: 'Websites, online shops and brands, designed and built with you.',
+      example: { lead: 'See', label: 'Bliss Cotton Paper', href: 'https://blisscottonpaper.com' },
+    },
+    {
       name: 'Game Design',
-      body: 'From first spark to playable rules — tabletop and digital games built to be felt, not just finished.',
+      body: 'From first spark to playable rules. Tabletop and digital games, built to be felt.',
+    },
+    {
+      name: 'AI-Assisted Prototyping',
+      body: 'Describe your idea and get a working version you can click, test and share.',
     },
     {
       name: 'Educational Systems',
       body: 'Learning that plays. Experiences that teach by doing, designed for real understanding.',
     },
-    {
-      name: 'AI-Assisted Prototyping',
-      body: 'Turn a described idea into a working prototype quickly — the machinery kept behind the curtain.',
-    },
-    {
-      name: 'Creative Partnerships',
-      body: 'Ongoing collaboration for studios, makers, and organizations with a world to build.',
-    },
-  ],
+  ] as { name: string; body: string; example?: { lead: string; label: string; href: string } }[],
   contact: {
     title: 'Have something in mind?',
     body: 'Tell us what you want to make. We read every note, and we answer.',

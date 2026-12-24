@@ -9,7 +9,7 @@ import { CONTACT_EMAIL } from '@/lib/constants';
 export const metadata: Metadata = {
   title: 'Work With Us',
   description:
-    'Collaborate with BridgeTender Studio — game design, educational systems, AI-assisted prototyping, and creative partnerships.',
+    'Work with BridgeTender Studio on website design, online shops, game design, AI-assisted prototyping and educational systems.',
 };
 
 export default function WorkWithUsPage() {
@@ -31,7 +31,24 @@ export default function WorkWithUsPage() {
               className="mb-4 block h-2.5 w-2.5 rounded-full bg-amber shadow-lantern"
             />
             <h2 className="font-display text-xl font-semibold tracking-wide text-ember">{s.name}</h2>
-            <p className="mt-3 font-body text-lg leading-relaxed text-parchment/85">{s.body}</p>
+            <p className="mt-3 font-body text-lg leading-relaxed text-parchment/85">
+              {s.body}
+              {s.example && (
+                <>
+                  {' '}
+                  {s.example.lead}{' '}
+                  <a
+                    href={s.example.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-amber underline underline-offset-4 hover:text-ember"
+                  >
+                    {s.example.label}
+                  </a>
+                  .
+                </>
+              )}
+            </p>
           </div>
         ))}
       </div>
