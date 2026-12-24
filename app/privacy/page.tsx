@@ -14,6 +14,11 @@ const sections: { h: string; p: string[] }[] = [
     p: ["We store your email and optional first name separately from Lantern and Bliss for Harmony updates. Adult playtest volunteers also share their country, time zone, play preferences, age confirmation, quote permission and any optional profile details. We use these to choose playtesters. We only quote feedback with permission. No mailing address is collected here. To unsubscribe or request deletion, write to hello@bridgetenderstudio.com."],
   },
   {
+    h: 'Harmony play and feedback',
+    p: ["We count daily browser visits overall and for each mode, plus deals started and games finished, including stalled games. The browser stores a date for each count in local storage to avoid counting repeat visits that UTC day. Different devices, cleared storage, blocked storage and shared browsers can affect accuracy. Our counter stores only totals by day, mode and event. It uses no fingerprint or player ID and is separate from email and feedback.",
+    "Feedback is stored with the game mode and date. Please omit personal details. Harmony signup and feedback use a hidden spam check and a separate hourly limit based on a hash of the network address. Older limit records are cleared on later submissions. Cloudflare handles network requests. Signup dates and optional playtest details stay on the Harmony list. Messages about Harmony will come from hello@bridgetenderstudio.com."],
+  },
+  {
     h: 'What we collect',
     p: [
       'When you join the Lantern beta, we collect your email address and, if you choose to give it, a name or handle. When you contact us, we collect your email and the message you send.',
@@ -30,7 +35,7 @@ const sections: { h: string; p: string[] }[] = [
     h: 'How it is stored',
     p: [
       'Your information is stored privately with our hosting provider, Cloudflare. Email addresses are never shown publicly and are never displayed to other people who sign up.',
-      'To keep signups free of spam and abuse, the beta form is protected by Cloudflare Turnstile.',
+      'To keep signups free of spam and abuse, the Lantern beta form is protected by Cloudflare Turnstile.',
     ],
   },
   {

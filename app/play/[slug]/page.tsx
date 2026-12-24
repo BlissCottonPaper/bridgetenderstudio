@@ -64,7 +64,7 @@ export default function GameHomePage({ params }: { params: { slug: string } }) {
           </span>
         </div>
         {/* The key-art carries the title visually; keep an h1 for structure/SEO. */}
-        <h1 className="sr-only">{game.name}</h1>
+        <h1 className={game.slug === 'harmony' ? 'mt-4 text-center font-display text-xl text-ember' : 'sr-only'}>{game.name}{game.slug === 'harmony' && <span className="ml-3 font-body text-lg italic text-parchment">Working title</span>}</h1>
       </section>
 
       {/* The reading, then the threshold. */}
@@ -77,8 +77,8 @@ export default function GameHomePage({ params }: { params: { slug: string } }) {
         {game.slug === 'harmony' ? (
           <div className="mt-6 font-body text-xl text-ember">
             Play free in your browser. The computer fills the other seats.
-            <p className="mt-5"><a href="/harmony/table" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">Explore all five tables</a></p>
-            <p className="mt-2 text-lg">Try Beside with a companion, Across in pairs, or Among with four players.</p>
+            <p className="mt-5"><a href="/harmony/table" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">Play Harmony · Choose a table</a></p>
+            <p className="mt-2 text-lg"><a className="underline underline-offset-4" href="/harmony/table?mode=beside">Beside</a> with a companion · <a className="underline underline-offset-4" href="/harmony/table?mode=across">Across</a> in pairs · <a className="underline underline-offset-4" href="/harmony/table?mode=among">Among</a> with four players</p>
             <div className="mt-6 grid gap-8 sm:grid-cols-2">
               <div className="flex flex-col"><a className="group" href="/harmony/table?mode=within" target="_blank" rel="noopener noreferrer">
                 <span className="font-display text-lg tracking-wider group-hover:underline">HARMONY <em className="font-body text-3xl font-semibold text-parchment">Within</em></span>

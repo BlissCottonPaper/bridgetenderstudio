@@ -1,13 +1,42 @@
 (()=>{
+const post=x=>fetch('/api/harmony-events',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,body:JSON.stringify(x)}).then(r=>{if(!r.ok)throw Error();return r.json()})
+const seen=new Set()
+function visit(mode){
+ const day=new Date().toISOString().slice(0,10),key='harmony.visit.'+mode
+ try{if(localStorage.getItem(key)===day)return;localStorage.setItem(key,day)}catch{return}
+ if(seen.has(key+day))return
+ seen.add(key+day)
+ post({mode,event:'visit'}).catch(()=>{seen.delete(key+day);try{localStorage.removeItem(key)}catch{}})
+}
+let active=''
+window.tableStart=mode=>{active=mode;visit('All');visit(mode);post({mode,event:'start'}).catch(()=>{})}
+window.tableEnd=()=>{if(active){post({mode:active,event:'finish'}).catch(()=>{});active=''}}
+function feedback(){
+ const f=document.getElementById('opinion')
+ if(!f)return
+ const button=document.getElementById('tell'),msg=f.querySelector('output')
+ button.onclick=()=>{f.hidden=!f.hidden;button.setAttribute('aria-expanded',String(!f.hidden));if(!f.hidden){f.elements.note.focus();f.scrollIntoView({block:'nearest'})}}
+ f.querySelector('[type=button]').onclick=()=>{f.hidden=true;button.setAttribute('aria-expanded','false');button.focus()}
+ f.onsubmit=async e=>{
+ e.preventDefault()
+ let submit=f.querySelector('[type=submit]');submit.disabled=true
+ try{await post({event:'feedback',mode:document.getElementById('title').textContent.trim(),note:f.elements.note.value,website:f.elements.website.value});msg.textContent='Thank you for helping us improve the game.';f.reset()}
+ catch{msg.textContent='Please check your feedback and try again later.'}
+ finally{submit.disabled=false}}
+}
+feedback()
+
+
 function mount(){
 const el=document.getElementById('harmony-signup')
 if(!el||el.shadowRoot)return
+visit('All')
 const root=el.attachShadow({mode:'open'})
 const options=(name,values,type='checkbox')=>values.map(v=>'<label class="tick"><input type="'+type+'" name="'+name+'" value="'+v+'" '+(type==='radio'?'required':'')+'>'+v+'</label>').join('')
 root.innerHTML=`<style>
 *{box-sizing:border-box}section{font:17px/1.45 Georgia,serif;text-align:left;background:#fcf1d9;color:#302514;border:1px solid #cdab64;border-radius:12px;max-width:655px;margin:30px auto;padding:clamp(16px,4vw,36px)}h2{font:normal clamp(26px,4vw,34px)/1.15 Georgia;margin:4px 0 22px;color:#293e31}label,legend{display:block;margin:12px 0 4px}input,textarea,select,button{font:16px Georgia;padding:11px;border:1px solid #9d875f;border-radius:5px;width:100%;background:#fffaf0;color:#302514}button{background:#203f36;color:#fff6df;padding:14px;margin-top:18px;cursor:pointer}fieldset{border:none;margin:0;padding:0;min-width:0}fieldset fieldset{margin-top:16px;border-top:1px solid #d6bd8d}legend{font-weight:bold}.tick{display:inline-flex;align-items:center;gap:7px;margin:6px 16px 0 0;min-height:36px}input[type=checkbox],input[type=radio]{width:19px;height:19px;accent-color:#26463b;margin:0}small{display:block;margin-top:9px}a{color:inherit}#error{color:#862c14}p{margin:0}textarea{resize:vertical}
 </style><section><h2>Be first to know when Harmony is printed</h2>
-<form><label>Email<input name="email" type="email" required maxlength="254" autocomplete="email"></label>
+<form><label style="position:absolute;left:-9999px" aria-hidden="true">Leave blank<input name="website" autocomplete="off" tabindex="-1"></label><label>Email<input name="email" type="email" required maxlength="254" autocomplete="email"></label>
 <label>First name (optional)<input name="first" autocomplete="given-name" maxlength="70"></label>
 <label class="tick"><input name="test" type="checkbox">I'd like to playtest Harmony</label>
 <fieldset id="details" disabled hidden><legend>About your playtest</legend>
@@ -32,6 +61,7 @@ f.onsubmit=async e=>{
  if(obj.test)for(let k of ['players','modes']){obj[k]=data.getAll(k);if(!obj[k].length){err.textContent='Choose at least one '+(k=='players'?'player count.':'mode.');f.querySelector('[name='+k+']').focus();return}}
  b.disabled=true;err.textContent=''
  try{let r=await fetch('/api/harmony-signup',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(obj)})
+ if(r.status===429){err.textContent='Too many requests. Please try again in an hour.';b.disabled=false;return}
  if(!r.ok||!(await r.json()).ok)throw Error()
  f.hidden=true;root.querySelector('[role=status]').textContent="Thank you. We'll write when the next playtest opens."
  }catch{err.textContent='We could not save your signup. Please check your details and try again.';b.disabled=false}

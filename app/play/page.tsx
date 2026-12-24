@@ -40,7 +40,7 @@ export default function PlayPage() {
             {game.tagline}
           </p>
           <h2 className="mt-2 font-display text-3xl font-semibold tracking-wide text-ember sm:text-4xl">
-            {game.name}
+            {game.name}{game.slug === "harmony" && <span className="text-base italic"> (working title)</span>}
           </h2>
           <p className="mt-4 font-body text-lg leading-relaxed text-parchment/85">
             {game.hook}

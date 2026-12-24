@@ -20,10 +20,10 @@ export type Project = {
 export const PROJECTS: Record<string, Project> = {
   harmony: {
     slug: 'harmony',
-    name: 'Harmony',
+    name: 'Harmony (working title)',
     tag: 'Tabletop Game',
     blurb:
-      'Play Harmony Within solo or face the computer in Harmony Between for free. No account needed. Gather the four terrains across the four directions, complete patterns of harmony, and seal them with the turning of the year.',
+      'Explore five ways to play for free, from a quiet river journey to a four-player table with computer companions. No account needed. Gather the four terrains across the four directions, complete patterns of harmony, and seal them with the turning of the year.',
     image: '/harmony-logo.png',
     imageFit: 'cover',
     href: '/play/harmony',

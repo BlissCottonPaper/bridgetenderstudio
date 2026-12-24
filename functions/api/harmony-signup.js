@@ -1,10 +1,12 @@
+import {scope,throttle} from '../../lib/harmony-guard'
 export async function onRequestPost({request,env}){
- const u=new URL(request.url)
- if(!u.hostname.endsWith('.bridgetenderstudio.pages.dev')||request.headers.get('Origin')!==u.origin)return new Response(null,{status:403})
+ const prefix=scope(request),table=prefix+'_signups'
+ if(!prefix)return new Response(null,{status:403})
  const bad=()=>Response.json({ok:false},{status:400})
  if(!request.headers.get('Content-Type')?.startsWith('application/json')||+request.headers.get('content-length')>8192)return bad()
  let x=await request.json().catch(()=>null)
  if(!x||typeof x.email!=='string'||x.email.length>254||!/^\S+@[^@\s]+\.[^@\s]+$/.test(x.email)||x.test!==undefined&&x.test!=='on')return bad()
+ if(x.website!==''||x.email.includes('..'))return bad()
  let profile={},test=x.test==='on'
  if(typeof x.first!=='string'||x.first.length>70)return bad()
  if(test){
@@ -18,8 +20,9 @@ export async function onRequestPost({request,env}){
  Object.assign(profile,{adult:true,quote:x.quote,format:x.format,frequency:x.frequency})
  }
  if(!env.DB)return Response.json({ok:false,error:'missing binding'},{status:503})
- await env.DB.prepare('CREATE TABLE IF NOT EXISTS harmony_preview_signups (email TEXT PRIMARY KEY, first_name TEXT, playtest INTEGER, profile TEXT, created_at TEXT DEFAULT CURRENT_TIMESTAMP)').run()
- await env.DB.prepare('INSERT OR IGNORE INTO harmony_preview_signups(email,first_name,playtest,profile) VALUES(?,?,?,?)').bind(x.email.trim().toLowerCase(),x.first.trim(),+test,JSON.stringify(profile)).run()
- const stored=await env.DB.prepare('SELECT 1 AS present FROM harmony_preview_signups WHERE email=?').bind(x.email.trim().toLowerCase()).first()
+ if(!await throttle(env.DB,request,prefix))return new Response(null,{status:429})
+ await env.DB.prepare('CREATE TABLE IF NOT EXISTS '+table+' (email TEXT PRIMARY KEY, first_name TEXT, playtest INTEGER, profile TEXT, created_at TEXT DEFAULT CURRENT_TIMESTAMP)').run()
+ await env.DB.prepare('INSERT OR IGNORE INTO '+table+'(email,first_name,playtest,profile) VALUES(?,?,?,?)').bind(x.email.trim().toLowerCase(),x.first.trim(),+test,JSON.stringify(profile)).run()
+ const stored=await env.DB.prepare('SELECT 1 AS present FROM '+table+' WHERE email=?').bind(x.email.trim().toLowerCase()).first()
  return Response.json({ok:!!stored})
 }
