@@ -185,7 +185,7 @@
   <button id="btnCap" onclick="capSet()" disabled>Cap Set</button>
   <button id="btnSteal" onclick="stealMountain()" disabled>Steal Mountain</button>
   <button id="btnSpecial" onclick="playSpecial()" disabled>Play Special</button>
-  <button id="btnDiscard" onclick="discardSelected()" disabled>Discard &amp; End Turn</button>
+  <button id="btnDiscard" onclick="discardSelected()" disabled>Release &amp; End Turn</button>
   <button onclick="clearSel()">Clear Selection</button>
   <button onclick="if(!G || G.over || confirm('End this game and start a new one? Your current progress will be lost.')) newGame()">New Game</button>
   <span id="hint"></span>
@@ -590,10 +590,10 @@ function updateControls(){
   if(G.over)hint.textContent="";
   else if(G.turn!=="player")hint.textContent="Opponent is thinking…";
   else if(G.eventBusy&&!(G.sun&&G.sun.action))hint.textContent="Sky event in progress…";
-  else if(G.mustRelease)hint.textContent="Choose one card to discard and end this action at seven.";
+  else if(G.mustRelease)hint.textContent="Choose one card to release and end this action at seven.";
   else if(!G.drewThisTurn)hint.textContent="Draw a card to begin your turn.";
   else if(G.sun)hint.textContent="Sun break: choose one normal action, then return to seven.";
-  else hint.textContent="Gold-glowing cards form a set you can lay · green = can complete a Mountain set (steal the opponent's, or reclaim your own). Select, act — or discard one to end your turn.";
+  else hint.textContent="Gold-glowing cards form a set you can lay · green = can complete a Mountain set (steal the opponent's, or reclaim your own). Select, act — or release one to end your turn.";
 }
 /* ---------- DRAW ---------- */
 function canAct(){return !G.over&&G.turn==="player"&&G.drewThisTurn&&(!G.eventBusy||!!(G.sun&&G.sun.action));}
@@ -848,7 +848,7 @@ function resolveSpecial(c,owner){
     if(owner==="player"){logMsg("Playing the Wind was your discard — turn over.");return finishAction("player");}
     return; // AI's turn is ended by aiPlay after this returns
   }
-  if(owner==="player"){if(checkWin())return;render();document.getElementById("hint").textContent="Special resolved. Now discard one card to end your turn.";updateControls();}
+  if(owner==="player"){if(checkWin())return;render();document.getElementById("hint").textContent="Special resolved. Now release one card to end your turn.";updateControls();}
 }
 function moonModal(){
   const m=document.getElementById("modal");
