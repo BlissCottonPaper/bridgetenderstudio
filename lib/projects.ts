@@ -51,8 +51,8 @@ export const PROJECTS: Record<string, Project> = {
     tag: 'Paper & Print',
     blurb:
       'Handmade cotton paper and custom printing — deckled-edge stationery, wedding goods, and keepsakes, made in small batches and printed beautifully.',
-    image: '/bliss-home.webp',
-    imageAlt: 'The Bliss Cotton Paper home page, showing its Heirloom and Signature papers',
+    image: '/bliss-site.jpg',
+    imageAlt: 'The Bliss Cotton Paper website, with photos of two wedding invitation suites and a painted butterfly on cotton paper',
     imageFit: 'cover',
     href: 'https://blisscottonpaper.com',
     external: true,
