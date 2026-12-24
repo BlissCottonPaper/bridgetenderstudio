@@ -26,7 +26,7 @@ fetch('/harmony/table.html').then(r=>r.text()).then(h=>{
    start(m);clear();dlg.onclose=null;dlg.oncancel=null;if(dlg.open)dlg.close();dlg.className='';Math.random=prng(seed);G=mk();r=G.next();let last
    for(let i=0;i<k-${+q.get("back")||1};i++)r=G.next(pick(r.value))
    v=r.value;last=pick(v);Math.random=real;document.title='seed '+seed+' steps '+k;paused=1;render();paused=0
-   setTimeout(()=>{step(last);if(${+q.get("back")||1}>1)setInterval(()=>{if($("#resolve"))$("#resolve").click();else if(!done&&!v.p&&!v.cue&&v.choices.length&&!paused)step(v.choices.indexOf(bot(v)))},400)},wait);return}
+   setTimeout(()=>{step(last);if(${+q.get("back")||1}>1)setInterval(()=>{if($("#resolve"))$("#resolve").click();else if(dlg.open&&dlg.className==="skyPick")[...dlg.querySelectorAll("[data-pick]")].pop().click();else if(!done&&!v.p&&!v.cue&&v.choices.length&&!paused)step(v.choices.indexOf(bot(v)))},400)},wait);return}
  document.title='no seed'
  })()
  <\/script></html>`)
