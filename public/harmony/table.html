@@ -354,7 +354,7 @@ function pause(){clear();if(!paused)paused=Date.now()}
 function resume(){if(paused)time+=Date.now()-paused;paused=0;$('#menu').hidden=true;$('main').hidden=false;render()}
 function popup(body,action){pause();pending=action;dlg.innerHTML=body+'<p><button id=close>'+(action?'Keep playing':'Close')+'</button>'+(action?'<button id=yes>Deal new hand</button>':'')+'</p>';$('#close').onclick=()=>dlg.close();if(action)$('#yes').onclick=()=>{let f=pending;dlg.onclose=null;dlg.close();f()};dlg.onclose=()=>{if($('#menu').hidden)resume()};dlg.showModal()}
 function choose(i){if(!done&&v){popup('<h2>Start '+modes[i]+'?</h2>Your current game will end.',()=>start(i))}else start(i)}
-function start(i){clear();dimHarmony($('#prompt'));$('#mark').src='/harmony/marks/'+modes[i].toLowerCase()+'.svg';window.tableStart?.(modes[i]);mode=i;time=Date.now();paused=0;done=false;seat.splice(0,4,'You',i===0?'Opponent':'West',i===2?'Partner':'North','East');$('#tool').hidden=i>=3;if(i>=3){historyRiver=[];riverGame=crossing(i===4);v={};$('#menu').hidden=true;$('main').hidden=false;$('#title').textContent=modes[i];render();return}G=game(i===2,h=>hand=h,i===0?2:4);$('#menu').hidden=true;$('main').hidden=false;$('#title').textContent=modes[i];step()}
+function start(i){clear();dimHarmony($('#prompt'));$('#mark').src='/harmony/marks/'+modes[i].toLowerCase()+'.svg';window.tableStart?.(modes[i]);mode=i;time=Date.now();paused=0;done=false;seat.splice(0,4,'You',i===0?'Opponent':'West',i===2?'Partner':'North','East');if(i>=3){historyRiver=[];riverGame=crossing(i===4);v={};$('#menu').hidden=true;$('main').hidden=false;$('#title').textContent=modes[i];render();return}G=game(i===2,h=>hand=h,i===0?2:4);$('#menu').hidden=true;$('main').hidden=false;$('#title').textContent=modes[i];step()}
 
 $('.choices').innerHTML=[3,0,4,2,1].map(i=>'<button data-mode="'+i+'">'+pic(['East_River','West_Field','North_Road','Spring','Summer'][i])+'<strong>'+modes[i]+'</strong><span>'+['Two players<br>Face a rival','Four players<br>Play for yourself','Four players<br>In pairs','One player<br>Follow the river','Two players<br>Share the river'][i]+'</span><b>Play '+modes[i]+' →</b></button>').join('')
 document.querySelectorAll('.choices button').forEach((b,i)=>b.onclick=()=>choose(+b.dataset.mode))
@@ -411,6 +411,11 @@ function skyPick(){
  })
  dlg.showModal()
 }
+function grouped(cards){
+ let a=cards.map((c,i)=>({c,i})),k=$('#sort').selectedIndex
+ if(k){let score=c=>T.includes(c)?(k==1?L.indexOf(c.split('_')[1])*4+D.indexOf(c.split('_')[0]):T.indexOf(c)):30+[...S,...W,M,'Fog','Wind'].indexOf(c);a.sort((x,y)=>score(x.c)-score(y.c))}
+ return a
+}
 function render(){clear();let form=document.getElementById('harmony-signup');if(mode>=3){renderRiver();form.hidden=!done;if(done)window.tableEnd?.();return}form.hidden=!done;if(done)window.tableEnd?.();
  let human=!done&&!v.p&&!v.cue,a=human?v.choices:[],drawing=human&&v.msg=='Choose a draw',release=human&&v.msg=='Choose a release'
  let pile=(c,label,key)=>{let i=drawing?a.findIndex(x=>x.label.startsWith(key)):-1;return '<button class=pile '+(i<0?'disabled':'data-play="'+i+'"')+'>'+ (c?pic(c):'<span>Empty</span>')+label+'</button>'}
@@ -419,8 +424,7 @@ function render(){clear();let form=document.getElementById('harmony-signup');if(
  $('#log').textContent=v.log.slice(0,2).join('   /   ')||'Four locked sets achieve Harmony.'
  $('#history').innerHTML=[...v.log,...records].join('<br>')
  $('#prompt').textContent=done?result():human?(release?'Choose a card to release':drawing?'Draw unseen or take the discard':v.msg=='One action'?'Choose one action':v.msg):seat[v.p]+' is playing…'
- let sorted=hand.concat(v.cue?.incoming||[]).map((c,i)=>({c,i})),k=$('#sort').selectedIndex
- if(k){let score=c=>T.includes(c)?(k==1?L.indexOf(c.split('_')[1])*4+D.indexOf(c.split('_')[0]):T.indexOf(c)):30+[...S,...W,M,'Fog','Wind'].indexOf(c);sorted.sort((x,y)=>score(x.c)-score(y.c))}
+ let sorted=grouped(hand.concat(v.cue?.incoming||[]))
  $('.hand').innerHTML=sorted.map(({c,i})=>'<button class="card '+(selected==i?'selected':'')+'" data-card="'+i+'">'+pic(c)+'</button>').join('')
  let html=''
 
@@ -454,7 +458,7 @@ function renderRiver(){
  $('.table').innerHTML=(s.pair?'<div class=north>'+fan(s.otherCount)+'Partner</div>':'')+'<div class=riverTable><div class=piles><button class=pile id=drawRiver '+(actor||!moves.some(x=>x.label=='Draw unseen')?'disabled':'')+'>'+pic('Back')+s.deck+' left</button>'+river.map(btn).join('')+'<span class=falls>Falls</span></div><p>Upstream   →   Downstream</p></div>'
  $('#log').textContent=(s.last||s.windNote||'')+' · Turn '+s.turn
  $('#prompt').textContent=ended?(phase=='win'?'You have achieved Harmony.':'The river ran dry.'):event?phase:actor?'Your companion is playing…':phase=='pick'?'Take from the river or draw unseen.':phase=='release'?'Release one card.':'Select cards to play or release.'
- $('.hand').innerHTML=s.hand.map((c,i)=>'<button data-h="'+i+'" class="card '+(!actor&&s.sel.includes(i)?'selected':'')+'">'+pic(c)+'</button>').join('')
+ $('.hand').innerHTML=grouped(s.hand).map(({c,i})=>'<button data-h="'+i+'" class="card '+(!actor&&s.sel.includes(i)?'selected':'')+'">'+pic(c)+'</button>').join('')
  $('#myboard').innerHTML='<p>'+sets.filter(x=>x.lock).length+'/4 locked · '+bundles.length+' saved</p><div class=sets>'+sets.map(b=>'<div class=set>'+b.name+(b.lock?' · Locked':' · Open')+'<div>'+b.all.map(c=>pic(b.gaps.includes(c)?M:c)).join('')+'</div>'+(b.lock?'<div>'+b.cap.map(pic).join('')+'</div>':'')+'</div>').join('')+bundles.map(a=>'<div class=set>Reserve<div>'+a.map(pic).join('')+'</div></div>').join('')+'</div>'
  $('#history').innerHTML=[...historyRiver.slice(0,15),...records].join('<br>')
  $('nav').innerHTML=ended?'<button id=again>'+(phase=='win'?'Play':'Try')+' again</button>':actor||event||phase=='pick'?'':moves.map((x,i)=>'<button data-do="'+i+'">'+x.label+'</button>').join('')+(s.sel.length?'<button id=unselect>Clear selection</button>':'')
@@ -464,7 +468,7 @@ function renderRiver(){
  let choose=phase==='Moon'&&!actor
  function skyRender(){
  let state=riverGame.state
- dlg.innerHTML='<h2>'+phase+'</h2>'+pic(phase)+'<p>'+(phase=='Storm'?'All hands and the river will be renewed. Your sets stay.':phase=='Sun'?state.last:actor?'Your companion can renew up to three cards.':'Choose up to three cards to renew.')+'</p>'+(choose?'<div class="picks moon">'+state.hand.map((c,i)=>'<button data-rpick="'+i+'" aria-pressed="'+state.sel.includes(i)+'">'+pic(c)+'</button>').join('')+'</div>':'')+'<button id=rgo>'+(choose?state.moves[0].label:'Continue')+'</button>'
+ dlg.innerHTML='<h2>'+phase+'</h2>'+pic(phase)+'<p>'+(phase=='Storm'?'All hands and the river will be renewed. Your sets stay.':phase=='Sun'?state.last:actor?'Your companion can renew up to three cards.':'Choose up to three cards to renew.')+'</p>'+(choose?'<div class="picks moon">'+grouped(state.hand).map(({c,i})=>'<button data-rpick="'+i+'" aria-pressed="'+state.sel.includes(i)+'">'+pic(c)+'</button>').join('')+'</div>':'')+'<button id=rgo>'+(choose?state.moves[0].label:'Continue')+'</button>'
  dlg.querySelectorAll('[data-rpick]').forEach(b=>b.onclick=()=>{let i=+b.dataset.rpick;if(state.sel.length<3||state.sel.includes(i))riverGame.select(i);skyRender()})
  $('#rgo').onclick=()=>dlg.close()
  }
