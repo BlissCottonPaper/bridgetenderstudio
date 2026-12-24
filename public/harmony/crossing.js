@@ -1,7 +1,7 @@
 const dirs=['North','East','South','West'],lands=['Forest','Field','River','Road'],seasons=['Spring','Summer','Autumn','Winter'],wild=['Spring_Equinox','Summer_Solstice','Autumn_Equinox','Winter_Solstice'],sky=['Sun','Moon','Storm'],M='Mountain'
 const repeat=(n,a)=>Array.from({length:n},()=>a).flat()
 function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-let deck=shuffle([...repeat(3,dirs.flatMap(x=>lands.map(y=>x+'_'+y))),...repeat(10,seasons),...wild,...repeat(5,M),...repeat(3,['Fog','Wind'])])
+let deck=shuffle([...repeat(3,dirs.flatMap(x=>lands.map(y=>x+'_'+y))),...repeat(10,seasons),...wild,...repeat(3,M),...repeat(3,['Fog','Wind'])])
 let hand=deck.splice(0,7),river=deck.splice(0,3),sets=[],reserve=0,bundles=[],events=[],phase='pick',sel=[],drift=null,tookRiver=false,last='',sunResult='',moves=[]
 deck.push(...sky)
 shuffle(deck)
@@ -86,7 +86,6 @@ function options(){
  for(let s of sets.filter(s=>!s.lock)){
  if(!sel.length&&reserve)action('Cap '+s.name+' from reserve',()=>{reserve--;s.cap=bundles.shift();s.lock=true})
  if(seasonal&&reserve+sets.filter(t=>t.lock).length<4)action('Cap '+s.name,()=>{s.cap=chosen;s.lock=true})
- if(chosen.length===1&&s.gaps.includes(chosen[0]))action('Reclaim Mountain · '+s.name,()=>{s.gaps.splice(s.gaps.indexOf(chosen[0]),1);hand.push(M)})
  }
  let real=chosen.filter(c=>c!==M)
  if(chosen.length===4&&real.length&&new Set(real).size===real.length)for(let axis of [0,1]){
@@ -107,10 +106,10 @@ function render(){
  const blind=moves.findIndex(m=>m.label==='Draw unseen')
  const pile='<button class="card pile" aria-label="Draw unseen, '+deck.length+' left" '+(blind<0?'disabled':'onclick="go('+blind+')"')+'></button>'
  let row=(a,k)=>'<div class="row '+k+'">'+(k==='river'?'<div class="stock">'+pile+'<small>'+deck.length+' left</small></div>':'')+a.map((c,i)=>{let n=moves.findIndex(m=>m.label===k+i);return card(c,k==='hand'&&['Moon','release','act'].includes(phase)?'select('+i+')':n<0?'':'go('+n+')',k==='hand'&&sel.includes(i))}).join('')+'</div>'
- let msg={pick:blind<0?'Choose a remaining river card.':'Choose a river card or draw from the face-down deck.',act:sel.length===1&&hand[sel[0]]==='Fog'?'Fog stays until Wind, Sun, Moon or Storm releases it.':(sel.length?sel.map(i=>pretty(hand[i])).join(' · ')+(sel.length>1&&!moves.length?' — choose a different combination.':''):'Choose four cards to build, one to discard or swap, or Wind with Fog.'),release:'Choose one card to release.',Sun:'Sun · Illumination',Moon:'Moon renews. Choose up to three cards to cycle.',Storm:'Storm · Your hand and the river wash away. Sets and reserves endure.',win:'You have achieved Harmony.',end:'The river has run dry. Your crossing is complete.'}[phase]
+ let msg={pick:blind<0?'Choose a remaining river card.':'Choose a river card or draw from the face-down deck.',act:sel.length===1&&hand[sel[0]]==='Fog'?'Fog stays until Wind, Sun, Moon or Storm releases it.':(sel.length?sel.map(i=>pretty(hand[i])).join(' · ')+(sel.length>1&&!moves.length?' — choose a different combination.':''):'Choose four cards to build, one to discard, or Wind with Fog.'),release:'Choose one card to release.',Sun:'Sun · Illumination',Moon:'Moon renews. Choose up to three cards to cycle.',Storm:'Storm · Your hand and the river wash away. Sets and reserves endure.',win:'You have achieved Harmony.',end:'The river has run dry. Your crossing is complete.'}[phase]
 
  const actionBar=()=>{
- const groups=[['Lay terrain','Lay '],['Reserve seasons','Reserve'],['Cap set','Cap '],['Reclaim Mountain','Reclaim'],['Wind + Fog','Release Fog'],['Discard','Discard ']]
+ const groups=[['Lay terrain','Lay '],['Reserve seasons','Reserve'],['Cap set','Cap '],['Wind + Fog','Release Fog'],['Discard','Discard ']]
  const key=m=>groups.findIndex(g=>m.label.startsWith(g[1]))
  const button=(m,i)=>'<button onclick="go('+i+')">'+m.label+'</button>'
  const main=moves.map((m,i)=>i===blind||/^river/.test(m.label)||key(m)>=0?'':button(m,i)).join('')
@@ -147,4 +146,3 @@ function render(){
  }
 }
 if(typeof document!=='undefined')render()
-
