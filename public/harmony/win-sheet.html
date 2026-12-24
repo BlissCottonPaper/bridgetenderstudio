@@ -1,0 +1,5 @@
+<!doctype html><meta charset=utf-8><title>sheet</title><style>body{margin:8px;background:#222;color:#fff;font:14px sans-serif}#g{display:flex;flex-wrap:wrap;gap:10px}.f{overflow:hidden;position:relative}iframe{border:0;transform-origin:0 0;position:absolute;left:0;top:18px}</style><div id=g aria-hidden=true></div><script>
+const q=new URLSearchParams(location.search),w=+q.get('w')||1280,h=+q.get('h')||900,k=+q.get('k')||.34,at=Date.now()+(+q.get('t')||14)*1000
+for(const c of q.get('c').split(',')){const [m,who,x]=c.split('.'),f=document.createElement('div');f.className='f';f.style.width=w*k+'px';f.style.height=h*k+18+'px'
+f.innerHTML=['Between','Among','Across','Within','Beside'][m]+' · '+who+(x?' · '+x:'')+'<iframe tabindex=-1 width='+w+' height='+h+' style="transform:scale('+k+')" src="/harmony/win-check?m='+m+'&who='+who+'&at='+at+(x==='rm'?'&rm=1':x==='again'?'&again=1':'')+'"></iframe>';g.append(f)}
+</script>
