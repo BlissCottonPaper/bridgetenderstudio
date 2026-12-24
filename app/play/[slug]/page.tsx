@@ -73,23 +73,31 @@ export default function GameHomePage({ params }: { params: { slug: string } }) {
           {game.description}
         </p>
 
-        {game.slug === 'harmony' && (
-          <p className="mt-6 font-body text-xl text-ember">
+        {game.slug === 'harmony' ? (
+          <div className="mt-6 font-body text-xl text-ember">
             Play free in your browser. No account needed.
-            <span className="mt-6 grid gap-6 sm:grid-cols-2">
-              <a className="group" href="/harmony/solitaire" target="_blank" rel="noopener noreferrer">
+            <div className="mt-6 grid gap-8 sm:grid-cols-2">
+              <div className="flex flex-col"><a className="group" href="/harmony/solitaire" target="_blank" rel="noopener noreferrer">
                 <span className="font-display text-lg tracking-wider group-hover:underline">HARMONY <em className="font-body text-3xl font-semibold text-parchment">Within</em></span>
                 <span className="my-2 block font-display text-sm tracking-widest">SOLO</span>
                 <span className="block italic text-parchment">A quiet journey through the changing landscape of your own decisions.</span>
               </a>
-              <a className="group" href="/harmony/" target="_blank" rel="noopener noreferrer">
+              <div className="mt-auto flex flex-wrap items-center justify-center gap-4 pt-5">
+                <a className="rounded-sm bg-amber px-4 py-3 font-display text-sm uppercase tracking-wider text-void hover:bg-ember" href="/harmony/solitaire" target="_blank" rel="noopener noreferrer">Play Within</a>
+                <a className="font-display text-sm uppercase tracking-wider underline underline-offset-4" href="/harmony/within-rules">Within Rules</a>
+              </div></div>
+              <div className="flex flex-col"><a className="group" href="/harmony/?mode=duet" target="_blank" rel="noopener noreferrer">
                 <span className="font-display text-lg tracking-wider group-hover:underline">HARMONY <em className="font-body text-3xl font-semibold text-parchment">Between</em></span>
                 <span className="my-2 block font-display text-sm tracking-widest">DUET · VS COMPUTER</span>
                 <span className="block italic text-parchment">Two paths unfold beneath the same sky.</span>
               </a>
-            </span>
-          </p>
-        )}
+              <div className="mt-auto flex flex-wrap items-center justify-center gap-4 pt-5">
+                <a className="rounded-sm bg-amber px-4 py-3 font-display text-sm uppercase tracking-wider text-void hover:bg-ember" href="/harmony/?mode=duet" target="_blank" rel="noopener noreferrer">Play Between</a>
+                <a className="font-display text-sm uppercase tracking-wider underline underline-offset-4" href="/harmony/rules">Between Rules</a>
+              </div></div>
+            </div>
+          </div>
+        ) : (
         <div className="mt-6 flex flex-col items-center justify-center gap-4 sm:flex-row">
           <CTAButton
             href={game.playHref} newTab ariaLabel="Play Harmony (opens in a new tab)"
@@ -105,6 +113,7 @@ export default function GameHomePage({ params }: { params: { slug: string } }) {
             </CTAButton>
           )}
         </div>
+        )}
       </Section>
     </>
   );

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Harmony Within · Solo Rules</title><meta property="og:image" content="https://bridgetenderstudio.com/harmony-logo.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://bridgetenderstudio.com/harmony-logo.png"><meta property="og:title" content="Harmony — Achieve Harmony"><meta property="og:description" content="How to play Harmony, a game of balance.">
+<!-- Site favicon (shared with the BridgeTender Studio app; absolute paths resolve from the site root). -->
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="/favicon-32x32.png?v=2" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon-16x16.png?v=2" sizes="16x16" type="image/png">
+<link rel="shortcut icon" href="/favicon.ico?v=2">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#25372f">
+<!-- Player-facing rulebook for Harmony build v15. Served at /harmony/rules; opened from the in-game  Rules link. -->
+<style>
+*{box-sizing:border-box}
+html{scroll-padding-top:5rem}
+body{margin:0;background:#f2f0e9;color:#25372f;font:17px/1.58 system-ui,sans-serif}
+nav{position:sticky;top:0;background:#25372f;color:white;z-index:1}
+nav div,header,main,footer{max-width:920px;margin:auto;padding:0 5%}
+nav div,header,footer{display:flex;align-items:center;justify-content:space-between;gap:1em}
+nav div{padding-block:14px;font:600 14px system-ui;letter-spacing:.04em}
+nav a{text-decoration:none}
+a{color:inherit;text-underline-offset:4px}
+a:hover{text-decoration:underline;color:#b28231}
+header{padding-block:18px;font-size:.88rem;flex-wrap:wrap;gap:.5em}
+section{background:white;padding:clamp(20px,5vw,62px);margin-bottom:26px;border-top:3px solid #be903e}
+small{color:#895e16;text-transform:uppercase;letter-spacing:.12em;font:bold 13px system-ui}
+h1,h2,h3{font:normal 2rem/1.12 Georgia,serif;margin:1.1em 0 .45em}
+h1,.title{font-size:clamp(36px,5vw,56px);margin:.16em 0 .3em}
+h3{font-size:1.6rem}
+p{margin:.7em 0}
+.intro{border-bottom:1px solid #d9d4bf;padding-bottom:1.3em;margin-bottom:1.45em}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4%;margin:18px 0}
+img{width:100%;height:auto;display:block}
+.special{float:left;width:clamp(56px,12%,90px);margin:0 1em .6em 0}
+h2,h3,table,.callout,section{clear:both}
+section{display:flow-root}
+.callout{border-left:4px solid #bd903b;background:#f7f5ef;padding:1em;margin:1.3em 0}
+table{width:100%;border-collapse:collapse;font-size:.91em;overflow-wrap:anywhere}
+td,th{text-align:left;vertical-align:top;padding:.65em .5em;border-bottom:1px solid #d9d4bf}
+th{background:#f7f5ef}
+.c{text-align:center}
+ul,ol{padding-left:1.3em}
+li{margin:.5em 0}
+footer{flex-wrap:wrap;justify-content:center;padding-block:1em 3em;font-size:.88em}
+@media(max-width:640px){main{padding:0}body{font-size:16px}table{font-size:.84em}td,th{padding:.55em .25em}nav div{font-size:12px}h2{font-size:1.65em}}
+@media print{@page{margin:16mm}nav,header,footer{display:none}body{background:white;font-size:10pt}main,section{margin:0;padding:0}section+section{break-before:page}section{border:none}h1,.title{font-size:28pt}h2,h3{font-size:16pt;break-after:avoid}tr,.cards,.callout{break-inside:avoid}.cards{max-width:145mm}.special{width:14mm}}
+@media screen{
+body{background:#191e21;color:#341e14;font:18px/1.6 Georgia,serif}
+nav,header,footer{background:#171b21;color:#ffedc5}
+nav div{font:15px Georgia,serif}
+header{justify-content:center;gap:1.5rem}
+main{padding:0;max-width:940px}
+section{background:linear-gradient(#faebce22,#faebce 100%) center top/100% 100% no-repeat,#faebce url('story/paper.webp') center top/cover no-repeat;border:0;margin:0;padding:clamp(24px,6vw,74px);box-shadow:inset 0 0 52px #85491024}
+h2,h3{color:#773315}h1,.title{color:#331b14;text-align:center}
+small{display:none}.intro{font-style:italic;text-align:center;font-size:1.25em;color:#492619;border-color:#b77a33}
+.callout{background:#ffffff50;border-color:#ae6c21}
+#begin{padding-top:0}.panorama{margin:0 calc(-1 * clamp(24px,6vw,74px)) 2em;height:clamp(240px,39vw,420px);background:linear-gradient(#0f1422bf,transparent 56%),url('story/bridge.webp') center 52%/cover;text-align:center;color:#ffeecb;padding-top:2em;box-sizing:border-box}
+.panorama b{display:block;font:clamp(44px,6vw,74px)/1 Georgia;letter-spacing:.03em;text-shadow:0 2px 12px #211512}
+.panorama span{font:13px Georgia;letter-spacing:.2em;text-transform:uppercase;text-shadow:0 1px 4px black}
+.paths{text-align:center}.paths button{color:#542911;background:transparent;border:1px solid #915424;border-radius:22px;padding:.6em 1em;margin:4px;font:inherit;cursor:pointer}.paths [aria-pressed=true]{color:#fff4d5;background:#572f1e}
+.cards img{border-radius:6%;box-shadow:0 4px 10px #31190735}
+section+section:before{content:"";display:block;height:clamp(140px,23vw,240px);background:var(--view) center 46%/cover;margin:calc(-1 * clamp(24px,6vw,74px)) calc(-1 * clamp(24px,6vw,74px)) 2em}
+#build{--view:url('story/field.webp')}#seal{--view:url('story/spring.webp')}#change{--view:url('story/north.webp')}#reference{--view:url('story/winter.webp')}
+@media(max-width:540px){body{font-size:16px}header{gap:.75em;font-size:.83em}nav div{font-size:13px}.paths button{font-size:15px}.intro{font-size:1.15em}.panorama{padding-top:1.2em}footer{font-size:.82em}}
+}@media print{.panorama,.paths button{display:none}}@media screen{
+#build:before,#change:before{height:auto}
+#build:before{aspect-ratio:100/47;background-position:center 18%}
+#change:before{aspect-ratio:100/31;background-position:center 41%}
+#begin table .c{width:5em;white-space:nowrap;overflow-wrap:normal}
+#begin table tr>:first-child{width:23%}
+#begin{padding-bottom:clamp(24px,4vw,48px)}
+@media(max-width:540px){#begin table .c{width:4em}#begin table tr>:first-child{width:29%}}
+}.mark{width:1.6em;height:2.24em;vertical-align:middle;border-radius:3px;margin:3px 2px} 
+
+@media screen{nav div{font-size:17px;flex-wrap:wrap}header{font-size:17px}@media(max-width:540px){nav div,header{font-size:15px;gap:.6em;justify-content:space-evenly}}}.river-demo{display:flex;gap:12px;justify-content:center;margin:1em auto}.river-demo img{width:25%;max-width:138px;border-radius:6%}.paths button{min-height:44px}#lesson{min-height:3em}.solo-links{justify-content:center;flex-wrap:wrap}section p{line-height:1.55}</style></head><link rel="stylesheet" href="modes.css"><link rel="stylesheet" href="/studio-nav.css?v=1"><body><script src="studio.js?v=2"></script>
+<nav><div><a href="solitaire.html">Play Within</a><a href="rules.html">Between · Duet rules</a><a href="One-Crossing.pdf?v=within">Print Solo PDF</a></div></nav>
+<header><a href="#begin">Begin</a><a href="#build">River</a><a href="#seal">Sets</a><a href="#change">Sky</a><a href="#reference">At dusk</a></header>
+<main>
+<section id="begin"><div class="panorama"><b class="mode-name" style="font-size:clamp(21px,5vw,49px)">HARMONY <em>Within</em></b><span>Solo</span></div>
+<h1>Achieve Harmony</h1><p class="intro">A quiet journey through the changing landscape of your own decisions.</p>
+<p>Three cards drift past. One is the last piece of your East set. Another is the season you’ve been waiting for. Which will you take, and which can you let go?</p>
+<p><b>Lock four different sets before the River runs dry.</b> Each needs a landscape of four terrain cards and a cap of four seasons. Your first landscape sets the pattern for the whole crossing.</p>
+<h2>Prepare the River</h2><p>Remove the two reference cards. Set aside two of the five Mountains. Shuffle the remaining 104 cards. Deal seven to yourself and three face up in a row. Place the deck on the left. The oldest River card sits on the right, beside a face-down pile for cards that go over the falls.</p>
+<p>If Sun, Moon or Storm appears during setup, set it aside and deal a replacement. Shuffle those events back into the remaining deck before you begin.</p></section>
+<section id="build"><h2>Take one card</h2><p>Choose any River card or draw blind from the deck. If you take from the River, slide cards to the right to close the gap and immediately deal a new card upstream on the left.</p>
+<div class="paths"><h3>Try a turn</h3><p>You need East River. West Road is waiting at the falls.</p>
+<div id="stream" class="river-demo"></div><button id="take">Take East River</button><button id="letgo" disabled>Release Summer</button><button id="reset">Reset</button><p id="lesson" aria-live="polite"></p></div>
+<h2>Choose one action</h2><p>Lay a landscape, reserve four seasons, cap an open set, clear a Fog with Wind, or release one card. Refill from the deck to seven. If you still hold eight, release one to reach seven.</p>
+<p><b>Release.</b> Put one card from your hand at the left of the River. Slide everything right. The oldest card goes over the falls, out of play. This happens even if you just filled a gap. You can take your release next turn.</p>
+<p>If you drew blind and did not release, deal a fresh card upstream after refilling your hand. The oldest drifts away. If you took a River card and did not release, the River has already moved.</p></section>
+<section id="seal"><h2>Choose your pattern</h2><p><b>By direction.</b> Lay Forest, Field, River and Road from one direction. Complete North, East, South and West.</p><p><b>By terrain.</b> Lay one terrain from all four directions. Complete Forest, Field, River and Road. Stay with the pattern you chose.</p>
+<p>A Mountain fills one missing place. Use at least one real terrain card in every landscape. Mountains stay where you place them.</p>
+<h2>Lock a landscape</h2><p>On a later turn, cap an open landscape with Spring, Summer, Autumn and Winter. You can also spend an action to reserve a complete season set before you need it. To use it, start a later action with no cards selected and choose an open set to cap from reserve.</p>
+<p>Each Equinox or Solstice fills <b>one</b> of its two pictured seasons. Spring Equinox covers Winter or Spring, Summer Solstice covers Spring or Summer, Autumn Equinox covers Summer or Autumn, and Winter Solstice covers Autumn or Winter.</p>
+<div class="cards"><img src="art/Spring.webp" alt="Spring" width="375" height="525"><img src="art/Autumn_Equinox.webp" alt="Autumn Equinox" width="375" height="525"><img src="art/Winter_Solstice.webp" alt="Winter Solstice" width="375" height="525"><img src="art/Winter.webp" alt="Winter" width="375" height="525"></div>
+<p class="callout">Here, Autumn Equinox takes Summer’s place and Winter Solstice takes Autumn’s. All four seasons are present.</p></section>
+<section id="change"><h2>Boons and banes</h2><p><b>Gathering Fog.</b> Fog can drift past in the River. Once in hand it stays there until cleared. Pair one Wind with one Fog as your action. Both go over the falls. From eight cards you drop to six, then draw one if available.</p>
+<p>When a sky event appears, set it aside and draw a replacement. Resolve events between turns in the order they appeared, then set them out of play.</p>
+<p><b>Sun · Illumination.</b> Clear all Fog currently in your hand and the River. Refill your hand, close gaps to the right and refill upstream.</p>
+<p><b>Moon · Renewal.</b> Send up to three cards from your hand over the falls, including Fog. Draw as many replacements as you can.</p>
+<p><b>Storm · Impermanence.</b> Your hand and the River wash away. Deal seven to yourself and three to the River if available. Your landscapes, caps and reserves endure.</p></section>
+<section id="reference"><h2>At dusk</h2><p>When the deck runs dry, keep taking from the River. Leave empty spaces upstream. Releases now go straight over the falls. Never reshuffle.</p><p>Finish your action even on the last River card. Lock your fourth set and you have achieved Harmony. Otherwise, finish any pending sky events. When the River is empty, your crossing ends.</p><p class="intro"><a href="solitaire.html">Play Harmony Within</a></p></section></main>
+<footer class="solo-links"><a href="/play/harmony">Both games</a><a href="mailto:hello@bridgetenderstudio.com">Tell us what you think</a></footer>
+<script>
+const states=[['Spring','East_River','West_Road'],['North_Field','Spring','West_Road'],['Summer','North_Field','Spring']]
+function step(i){
+ document.getElementById('stream').innerHTML=states[i].map(c=>'<img src="art/'+c+'.webp" alt="'+c.replace('_',' ')+'">').join('')
+ document.getElementById('lesson').textContent=['Upstream on the left. Downstream on the right.','Spring slides right. North Field enters from the deck.','Summer enters upstream. West Road goes over the falls.'][i]
+ document.getElementById('take').disabled=i!==0
+ document.getElementById('letgo').disabled=i!==1
+}
+document.getElementById('take').onclick=()=>step(1)
+document.getElementById('letgo').onclick=()=>step(2)
+document.getElementById('reset').onclick=()=>step(0)
+step(0)
+</script></body></html>

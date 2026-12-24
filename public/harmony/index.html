@@ -984,7 +984,9 @@ function titleScreen(){const m=document.getElementById("modal");
    have images — then show the title screen. Missing art is not an error. */
 preloadArt(()=>{if(typeof G!=="undefined"&&G)render();});
 paintMute();
-titleScreen();
+if(new URLSearchParams(location.search).get('mode')==='duet'){
+ document.title='Harmony Between · Duet';hideOverlay();newGame();
+}else titleScreen();
 </script>
 </body>
 </html>
