@@ -4,6 +4,10 @@
  */
 import { PLATFORM_NAME, ROUTES } from './constants';
 
+// Plain disclosure, wherever Harmony's art is shown.
+export const HARMONY_ART_NOTE =
+  'Harmony’s art is AI-made for now. It’s a placeholder until a human artist paints it.';
+
 export const HOME = {
   hero: {
     eyebrow: 'Independent Creative Workshop',
@@ -12,7 +16,8 @@ export const HOME = {
     statement: 'BridgeTender Studio helps ideas find form.',
     // The ember-lit phrase within the statement (kept in sync with `statement`).
     emphasis: 'find form.',
-    cta: { label: 'Explore Our Work', href: ROUTES.ourWork },
+    cta: { label: 'Play Harmony', href: ROUTES.harmony },
+    secondCta: { label: 'Explore Our Work', href: ROUTES.ourWork },
   },
 
   featured: {

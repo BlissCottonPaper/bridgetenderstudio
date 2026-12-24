@@ -7,7 +7,7 @@ import type { Project } from '@/lib/projects';
  * /our-work; projects are added in lib/projects.ts, never here.
  */
 export function ProjectCard({ project }: { project: Project }) {
-  const { name, tag, blurb, image, imageFit = 'cover', href, external, status, cta } = project;
+  const { name, tag, blurb, image, imageAlt, imageFit = 'cover', href, external, status, cta } = project;
 
   const arrow = external ? '↗' : '→';
   const linkProps = external
@@ -23,7 +23,7 @@ export function ProjectCard({ project }: { project: Project }) {
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={image}
-        alt={`${name} — ${tag}`}
+        alt={imageAlt ?? `${name} — ${tag}`}
         loading="lazy"
         className={`aspect-video w-full border-b border-stone bg-[#0c110d] ${
           imageFit === 'contain' ? 'object-contain' : 'object-cover object-top'

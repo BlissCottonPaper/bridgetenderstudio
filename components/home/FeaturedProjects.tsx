@@ -2,7 +2,7 @@ import { Section } from '@/components/Section';
 import { SectionHeading } from '@/components/SectionHeading';
 import { ProjectCard } from '@/components/ProjectCard';
 import { CTAButton } from '@/components/CTAButton';
-import { HOME } from '@/lib/copy';
+import { HOME, HARMONY_ART_NOTE } from '@/lib/copy';
 import { PROJECTS, FEATURED_SLUGS } from '@/lib/projects';
 
 export function FeaturedProjects() {
@@ -20,6 +20,7 @@ export function FeaturedProjects() {
           <ProjectCard key={slug} project={PROJECTS[slug]} />
         ))}
       </div>
+      <p className="mt-6 font-body text-lg italic text-parchment/80">{HARMONY_ART_NOTE}</p>
     </Section>
   );
 }

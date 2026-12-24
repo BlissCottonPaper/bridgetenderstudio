@@ -7,59 +7,49 @@ import { HOME } from '@/lib/copy';
  * opening statement. Warm, mysterious, handcrafted, inviting.
  */
 export function Hero() {
-  const { eyebrow, cta } = HOME.hero;
+  const { eyebrow, cta, secondCta } = HOME.hero;
 
   return (
-    <section className="relative isolate flex min-h-[88vh] items-center overflow-hidden">
+    <section className="relative isolate flex min-h-[92vh] items-end overflow-hidden">
       {/* Cinematic artwork */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src="/hero.png"
         alt="A lantern-lit bridge crossing into the mist"
-        className="absolute inset-0 -z-20 h-full w-full object-cover object-center"
+        className="absolute inset-0 -z-20 h-full w-full object-cover object-[57%_50%] brightness-[1.35]"
       />
-      {/* Legibility + mood: sink the edges into the void, keep a warm center glow. */}
+      {/* The picture stays bright on top; only the ground under the words is dark. */}
       <div
         className="absolute inset-0 -z-10"
         aria-hidden="true"
         style={{
           background:
-            'radial-gradient(120% 90% at 50% 45%, rgba(10,8,6,0.35), rgba(10,8,6,0.86) 78%, #0a0806 100%), linear-gradient(to bottom, rgba(10,8,6,0.55), transparent 30%, rgba(10,8,6,0.7))',
+            'linear-gradient(to bottom, rgba(10,8,6,0.1), transparent 25%, transparent 42%, rgba(10,8,6,0.72) 62%, rgba(10,8,6,0.9) 82%, #0a0806 100%)',
         }}
       />
-      {/* A lantern glow that breathes just above the fold. */}
-      <div
-        className="absolute left-1/2 top-[18%] -z-10 h-64 w-64 -translate-x-1/2 rounded-full bg-amber/10 blur-3xl animate-lantern-flicker"
-        aria-hidden="true"
-      />
 
-      <div className="mx-auto w-full max-w-3xl px-5 py-20 text-center sm:px-8">
+      <div className="mx-auto w-full max-w-4xl px-5 pb-12 pt-[46vh] text-center sm:px-8">
         <p className="animate-fade-up font-display text-[0.7rem] uppercase tracking-[0.4em] text-amber sm:text-xs">
           {eyebrow}
         </p>
 
-        <LanternRule short className="mx-auto mt-5" />
+        <LanternRule short className="mx-auto mt-3" />
 
-        <h1 className="mt-6 animate-fade-up font-body text-3xl font-medium leading-[1.2] tracking-wide text-parchment sm:text-4xl md:text-5xl">
+        <h1 className="mt-4 animate-fade-up font-body text-3xl font-medium leading-[1.2] tracking-wide text-parchment sm:text-4xl lg:text-[2.7rem]">
           BridgeTender Studio helps ideas <span className="text-ember">find form.</span>
         </h1>
-        <p className="mx-auto mt-5 max-w-xl font-body text-xl leading-snug text-parchment sm:text-2xl">
+        <p className="mx-auto mt-3 max-w-2xl font-body text-xl leading-snug text-parchment sm:text-2xl">
           We make handmade paper, tabletop games and digital tools for self-reflection.
         </p>
 
-        <div className="mt-11 flex animate-fade-up items-center justify-center">
-          <CTAButton href={cta.href} variant="primary" className="px-8 py-3.5 text-[0.95rem]">
+        <div className="mt-7 flex animate-fade-up flex-col items-center justify-center gap-4 sm:flex-row">
+          <CTAButton href={cta.href} variant="primary" className="px-10 py-3.5 text-[0.95rem]">
             {cta.label}
           </CTAButton>
+          <CTAButton href={secondCta.href} variant="secondary" className="bg-void/60 py-3.5">
+            {secondCta.label}
+          </CTAButton>
         </div>
-      </div>
-
-      {/* Quiet scroll cue */}
-      <div
-        className="pointer-events-none absolute bottom-7 left-1/2 -translate-x-1/2 text-parchment/45"
-        aria-hidden="true"
-      >
-        <span className="font-display text-[0.62rem] uppercase tracking-[0.35em]">Enter</span>
       </div>
     </section>
   );

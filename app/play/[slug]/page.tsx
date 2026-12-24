@@ -1,10 +1,10 @@
-import Script from 'next/script';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Section } from '@/components/Section';
 import { LanternRule } from '@/components/LanternRule';
 import { CTAButton } from '@/components/CTAButton';
+import { HarmonyPage } from '@/components/HarmonyPage';
 import { GAMES } from '@/lib/games';
 
 // Every game in the roster gets a statically generated home page.
@@ -30,6 +30,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
 export default function GameHomePage({ params }: { params: { slug: string } }) {
   const game = GAMES[params.slug];
   if (!game) notFound();
+  if (game.slug === 'harmony') return <HarmonyPage game={game} />;
 
   return (
     <>
@@ -64,7 +65,7 @@ export default function GameHomePage({ params }: { params: { slug: string } }) {
           </span>
         </div>
         {/* The key-art carries the title visually; keep an h1 for structure/SEO. */}
-        <h1 className={game.slug === 'harmony' ? 'mt-4 text-center font-display text-xl text-ember' : 'sr-only'}>{game.name}{game.slug === 'harmony' && <span className="ml-3 font-body text-lg italic text-parchment">Working title</span>}</h1>
+        <h1 className="sr-only">{game.name}</h1>
       </section>
 
       {/* The reading, then the threshold. */}
@@ -74,36 +75,9 @@ export default function GameHomePage({ params }: { params: { slug: string } }) {
           {game.description}
         </p>
 
-        {game.slug === 'harmony' ? (
-          <div className="mt-6 font-body text-xl text-ember">
-            Play free in your browser. The computer fills the other seats.
-            <p className="mt-5"><a href="/harmony/table" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">Play Harmony · Choose a table</a></p>
-            <p className="mt-2 text-lg"><a className="underline underline-offset-4" href="/harmony/table?mode=beside">Beside</a> with a companion · <a className="underline underline-offset-4" href="/harmony/table?mode=across">Across</a> in pairs · <a className="underline underline-offset-4" href="/harmony/table?mode=among">Among</a> with four players</p>
-            <div className="mt-6 grid gap-8 sm:grid-cols-2">
-              <div className="flex flex-col"><a className="group" href="/harmony/table?mode=within" target="_blank" rel="noopener noreferrer">
-                <span className="font-display text-lg tracking-wider group-hover:underline">HARMONY <em className="font-body text-3xl font-semibold text-parchment">Within</em></span>
-                <span className="my-2 block font-display text-sm tracking-widest">ONE PLAYER</span>
-                <span className="block italic text-parchment">A quiet journey through the changing landscape of your own decisions.</span>
-              </a>
-              <div className="mt-auto flex flex-wrap items-center justify-center gap-4 pt-5">
-                <a className="rounded-sm bg-amber px-4 py-3 font-display text-sm uppercase tracking-wider text-void hover:bg-ember" href="/harmony/table?mode=within" target="_blank" rel="noopener noreferrer">Play Within</a>
-                <a className="font-display text-sm uppercase tracking-wider underline underline-offset-4" href="/harmony/within.pdf">Within Rules</a>
-              </div></div>
-              <div className="flex flex-col"><a className="group" href="/harmony/table?mode=between" target="_blank" rel="noopener noreferrer">
-                <span className="font-display text-lg tracking-wider group-hover:underline">HARMONY <em className="font-body text-3xl font-semibold text-parchment">Between</em></span>
-                <span className="my-2 block font-display text-sm tracking-widest">TWO PLAYERS · VS COMPUTER</span>
-                <span className="block italic text-parchment">Two paths unfold beneath the same sky.</span>
-              </a>
-              <div className="mt-auto flex flex-wrap items-center justify-center gap-4 pt-5">
-                <a className="rounded-sm bg-amber px-4 py-3 font-display text-sm uppercase tracking-wider text-void hover:bg-ember" href="/harmony/table?mode=between" target="_blank" rel="noopener noreferrer">Play Between</a>
-                <a className="font-display text-sm uppercase tracking-wider underline underline-offset-4" href="/harmony/between.pdf">Between Rules</a>
-              </div></div>
-            </div>
-          </div>
-        ) : (
         <div className="mt-6 flex flex-col items-center justify-center gap-4 sm:flex-row">
           <CTAButton
-            href={game.playHref} newTab ariaLabel="Play Harmony (opens in a new tab)"
+            href={game.playHref}
             variant="primary"
             external
             className="px-10 py-4 text-base"
@@ -116,8 +90,6 @@ export default function GameHomePage({ params }: { params: { slug: string } }) {
             </CTAButton>
           )}
         </div>
-        )}
-        {game.slug === 'harmony' && <><div style={{scrollMarginTop:100}} id="harmony-signup" /><Script src="/harmony/signup.js" /></>}
       </Section>
     </>
   );

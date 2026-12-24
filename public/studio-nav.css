@@ -12,7 +12,7 @@
 #bt-links span{font-size:10px;letter-spacing:.12em;color:#e8a030;border:1px solid #825c20;border-radius:2px;padding:3px 6px}
 #bt-links a:hover,#bt-links [aria-current]{color:#f5c870}
 #bt-links .bt-action{margin-left:auto;background:#d2922c;color:#100c07;border-radius:2px;padding:12px 20px;letter-spacing:.12em}
-#bt-links .bt-action:hover{background:#f5c870}
+#bt-links .bt-action:hover,#bt-links .bt-action[aria-current]{background:#f5c870;color:#100c07}
 #bt-toggle{display:none;background:none;box-shadow:none;border:1px solid #715023;border-radius:3px;padding:10px 15px;color:#f5c870;cursor:pointer}
 @media(min-width:1340px){#bt-links a{font-size:16px}}
 @media(max-width:1179px){

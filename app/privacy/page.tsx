@@ -21,21 +21,21 @@ const sections: { h: string; p: string[] }[] = [
   {
     h: 'What we collect',
     p: [
-      'When you join the Lantern beta, we collect your email address and, if you choose to give it, a name or handle. When you contact us, we collect your email and the message you send.',
+      'When you join the Lantern waitlist, we collect your email address and, if you choose to give it, a name or handle. When you contact us, we collect your email and the message you send.',
       'We do not knowingly collect information from anyone under 13. Lantern is made for creators 13 and older.',
     ],
   },
   {
     h: 'Why we collect it',
     p: [
-      'We use your email to let you know about the Lantern beta — when doors open and when there is something real to share. We use contact messages only to reply to you.',
+      'We use your email to let you know about Lantern — when doors open and when there is something real to share. We use contact messages only to reply to you.',
     ],
   },
   {
     h: 'How it is stored',
     p: [
       'Your information is stored privately with our hosting provider, Cloudflare. Email addresses are never shown publicly and are never displayed to other people who sign up.',
-      'To keep signups free of spam and abuse, the Lantern beta form is protected by Cloudflare Turnstile.',
+      'To keep signups free of spam and abuse, the Lantern waitlist form is protected by Cloudflare Turnstile.',
     ],
   },
   {
@@ -45,7 +45,7 @@ const sections: { h: string; p: string[] }[] = [
   {
     h: 'Your choices',
     p: [
-      'You can leave the beta list at any time — every email we send includes a way to unsubscribe, and you can also write to us to be removed.',
+      'You can leave the waitlist at any time — every email we send includes a way to unsubscribe, and you can also write to us to be removed.',
     ],
   },
   {

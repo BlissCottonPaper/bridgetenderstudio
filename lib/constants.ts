@@ -19,6 +19,7 @@ export const ROUTES = {
   home: '/',
   ourWork: '/our-work',
   play: '/play',
+  harmony: '/play/harmony',
   lantern: '/lantern',
   workWithUs: '/work-with-us',
   theStudio: '/the-studio',
@@ -43,6 +44,8 @@ export const NAV_ITEMS: { label: string; href: string; beta?: boolean }[] = [
 
 // Nav call-to-action buttons.
 export const NAV_CTAS = {
+  // The button on Home and Our Work.
+  playHarmony: { label: 'Play Harmony', href: ROUTES.harmony },
   // Authentication placeholder now; Lantern login when available.
   signIn: { label: 'Sign In', href: ROUTES.signIn },
   // Lantern beta signup.

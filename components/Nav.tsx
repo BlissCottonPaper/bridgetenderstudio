@@ -12,6 +12,7 @@ function isActive(pathname: string, href: string) {
 export function Nav() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const action = pathname === '/' || pathname.startsWith(ROUTES.ourWork) ? NAV_CTAS.playHarmony : NAV_CTAS.getStarted;
 
   // Close the mobile menu on route change.
   useEffect(() => {
@@ -47,7 +48,7 @@ export function Nav() {
               {item.beta ? <>{PLATFORM_NAME}<span>Waitlist</span></> : item.label}
             </Link>
           ))}
-          {pathname.startsWith("/play/harmony") ? <a className="bt-action" href="#harmony-signup">Join the Harmony list</a> : <Link className="bt-action" href={NAV_CTAS.getStarted.href}>{NAV_CTAS.getStarted.label}</Link>}
+          {pathname.startsWith("/play/harmony") ? <a className="bt-action" href="#harmony-signup">Join the Harmony list</a> : <Link className="bt-action" href={action.href}>{action.label}</Link>}
         </div>
       </nav>
     </header>

@@ -10,6 +10,7 @@ export type Project = {
   tag: string;
   blurb: string;
   image: string;
+  imageAlt?: string;
   imageFit?: 'cover' | 'contain';
   href: string;
   external?: boolean;
@@ -36,7 +37,8 @@ export const PROJECTS: Record<string, Project> = {
     tag: 'Reflective Experience',
     blurb:
       'A reflective instrument that maps your core archetypes — a mirror for how you see, protect, choose, and become. Discover your archetypes.',
-    image: '/soulcraft-site.jpg',
+    image: '/soulcraft-ring.webp',
+    imageAlt: 'A ring of twelve colored lights around one white light',
     imageFit: 'cover',
     href: 'https://artofsoulcraft.com',
     external: true,
@@ -49,7 +51,8 @@ export const PROJECTS: Record<string, Project> = {
     tag: 'Paper & Print',
     blurb:
       'Handmade cotton paper and custom printing — deckled-edge stationery, wedding goods, and keepsakes, made in small batches and printed beautifully.',
-    image: '/bliss-site.jpg',
+    image: '/bliss-envelopes.webp',
+    imageAlt: 'Handmade cotton envelopes with deckled flaps, overlapping in many colors',
     imageFit: 'cover',
     href: 'https://blisscottonpaper.com',
     external: true,
@@ -71,8 +74,8 @@ export const PROJECTS: Record<string, Project> = {
   },
 };
 
-// Homepage Featured Projects (order matters): Bliss left, Harmony right.
-export const FEATURED_SLUGS = ['bliss', 'soulcraft', 'harmony'] as const;
+// Homepage Featured Projects (order matters): Harmony leads.
+export const FEATURED_SLUGS = ['harmony', 'bliss', 'soulcraft'] as const;
 
 // /our-work full roster (added to over time).
-export const OUR_WORK_SLUGS = ['bliss', 'soulcraft', 'harmony', 'wyldroot'] as const;
+export const OUR_WORK_SLUGS = ['harmony', 'bliss', 'soulcraft', 'wyldroot'] as const;

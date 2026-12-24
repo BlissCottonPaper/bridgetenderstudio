@@ -3,7 +3,9 @@ import { Section } from '@/components/Section';
 import { SectionHeading } from '@/components/SectionHeading';
 import { ProjectCard } from '@/components/ProjectCard';
 import { PROJECTS, OUR_WORK_SLUGS } from '@/lib/projects';
-import { OUR_WORK } from '@/lib/copy';
+import { CTAButton } from '@/components/CTAButton';
+import { NAV_CTAS } from '@/lib/constants';
+import { OUR_WORK, HARMONY_ART_NOTE } from '@/lib/copy';
 
 export const metadata: Metadata = {
   title: 'Our Work',
@@ -18,12 +20,16 @@ export default function OurWorkPage() {
       <p className="mt-6 max-w-2xl font-body text-lg leading-relaxed text-parchment/80">
         {OUR_WORK.intro}
       </p>
+      <CTAButton href={NAV_CTAS.playHarmony.href} className="mt-8 px-8 py-3.5">
+        {NAV_CTAS.playHarmony.label}
+      </CTAButton>
 
       <div className="mt-14 grid gap-6 sm:grid-cols-2">
         {OUR_WORK_SLUGS.map((slug) => (
           <ProjectCard key={slug} project={PROJECTS[slug]} />
         ))}
       </div>
+      <p className="mt-6 font-body text-lg italic text-parchment/80">{HARMONY_ART_NOTE}</p>
     </Section>
   );
 }
