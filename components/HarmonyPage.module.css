@@ -5,8 +5,8 @@
 .back{display:inline-block;font-size:15px;letter-spacing:.06em;color:#f6d694;padding:4px 0}
 .back:hover{color:#fff4da;text-decoration:underline}
 
-.top{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:34px;margin:8px 0 20px}
-.top img{width:300px;height:auto;border-radius:6px;border:1px solid #d1ac68;box-shadow:0 14px 26px #0006}
+.top{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:32px;margin:6px 0 18px}
+.top img{width:264px;height:auto;border-radius:6px;border:1px solid #d1ac68;box-shadow:0 14px 26px #0006}
 .top h1{font:400 13px Georgia,serif;letter-spacing:.18em;text-transform:uppercase;color:#f6d694}
 .lead{font-size:clamp(23px,2.7vw,31px);font-style:italic;line-height:1.25;margin-top:10px;text-wrap:balance;text-shadow:0 2px 12px #281c0c}
 .free{font-size:18px;line-height:1.4;margin-top:10px}

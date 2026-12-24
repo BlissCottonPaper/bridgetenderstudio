@@ -38,8 +38,8 @@ export function Hero() {
         <h1 className="mt-4 animate-fade-up font-body text-3xl font-medium leading-[1.2] tracking-wide text-parchment sm:text-4xl lg:text-[2.7rem]">
           BridgeTender Studio helps ideas <span className="text-ember">find form.</span>
         </h1>
-        <p className="mx-auto mt-3 max-w-2xl font-body text-xl leading-snug text-parchment sm:text-2xl">
-          We make handmade paper, tabletop games and digital tools for self-reflection.
+        <p className="mx-auto mt-3 max-w-3xl text-balance font-body text-xl leading-snug text-parchment sm:text-2xl">
+          We make handmade paper, tabletop games and digital tools for self‑reflection.
         </p>
 
         <div className="mt-7 flex animate-fade-up flex-col items-center justify-center gap-4 sm:flex-row">
