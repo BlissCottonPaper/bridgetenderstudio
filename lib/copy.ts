@@ -143,13 +143,13 @@ export const STUDIO = {
 export const LANTERN = {
   eyebrow: 'The Platform',
   name: PLATFORM_NAME,
-  subtitle: 'A digital makerspace for developing playable ideas.',
+  subtitle: 'A tabletop design tool in development. Join the waitlist for future access.',
   vision: [
-    'Sit down with an insightful collaborator. Describe what you want to make in plain language — and watch it become playable.',
-    'No code, no deployment, no databases to wrangle. That machinery stays behind the curtain. Lantern begins with tabletop games, and grows from there.',
+    'Our goal is to help you describe a game in your own words and turn it into a prototype you can play.',
+    'We’re starting with tabletop games. The builder is not open to visitors yet.',
   ],
   companion:
-    'A design companion stays with you the whole way — asking the right questions, and turning your answers into something you can hold and play.',
+    'We envision a design companion that stays with you the whole way — asking the right questions, and turning your answers into something you can hold and play.',
   ageNote: 'Lantern is made for creators 13 and older.',
   signup: {
     heading: 'Join the Waitlist',

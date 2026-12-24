@@ -82,7 +82,7 @@ export function Nav() {
                     <span className="inline-flex items-center gap-1.5">
                       {PLATFORM_NAME}
                       <span className="rounded-sm border border-amber/50 px-1.5 py-0.5 text-[0.55rem] tracking-[0.2em] text-amber">
-                        BETA
+                        WAITLIST
                       </span>
                     </span>
                   ) : (
@@ -135,7 +135,7 @@ export function Nav() {
                     active ? 'text-ember' : 'text-parchment/85'
                   }`}
                 >
-                  {item.beta ? `${PLATFORM_NAME} (Beta)` : item.label}
+                  {item.beta ? `${PLATFORM_NAME} (Waitlist)` : item.label}
                 </Link>
               </li>
             );

@@ -1,7 +1,25 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>One Crossing · Harmony Solitaire</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#fff3d5;background:#132a28;font:17px/1.4 Georgia,serif;text-align:center}main{max-width:960px;margin:auto;padding:0 12px 42px}header{background:linear-gradient(#101e20aa,#11232255,#132a28),url(story/north.webp) center 40%/cover;padding:12px 0 22px}nav{display:flex;justify-content:space-between;align-items:center;max-width:930px;margin:auto;padding:0 12px}a{color:inherit}button,summary{font:inherit;cursor:pointer}button{background:#f3ddb2;color:#382313;padding:8px 15px;border:1px solid #c99b58;border-radius:24px;margin:3px}button:hover,button:focus-visible{outline:2px solid #fff3d5;outline-offset:2px}h1{font-weight:400;font-size:clamp(32px,5vw,54px);margin:10px 0 0}small,h2{color:#edcc90;letter-spacing:.13em;text-transform:uppercase;font:normal 13px Georgia;letter-spacing:.12em}h2{margin:15px 0 8px}p{margin:6px auto 12px;max-width:62ch}.row{display:flex;justify-content:center;gap:5px;flex-wrap:wrap}.card,.slot{width:clamp(64px,11vw,105px);aspect-ratio:5/7;padding:0;margin:0;display:block;border-radius:7px;background:#ffffff08;border:1px solid #ffffff40;overflow:hidden}.card img{width:100%;height:100%;display:block}.picked{outline:3px solid #ffcc74;transform:translateY(-5px)}.river{gap:18px;background:linear-gradient(90deg,transparent,#39615f,transparent);padding:10px}.river .card,.river .slot{width:clamp(75px,15vw,114px)}.mat{border-top:1px solid #d9bd8044;padding:8px 0;margin-top:14px}details{background:#f6e6c9;color:#422c21;text-align:left;padding:14px;margin:14px auto;max-width:680px;border-radius:8px}summary{text-align:center}.note{color:#efd29e;font-style:italic}.locked{color:#f0c77f}#prompt{padding:10px 0}nav button{background:#14242488;color:inherit;font-size:14px} @media(max-width:550px){body{font-size:15px}.card{width:20vw}nav{font-size:14px}.row{gap:6px}.river{gap:15px}}
-</style><header><nav><a href="./">Harmony · Modes</a><a href="One-Crossing.pdf">Print rules</a><button onclick="if(confirm('Leave this crossing and start again?'))location.reload()">New game</button></nav><h1>One Crossing</h1><i>Harmony · Solitaire</i></header>
+
+main{max-width:1390px}
+header{background-position:center 35%;min-height:clamp(190px,21vw,370px);display:flex;flex-direction:column;justify-content:space-between;background-size:min(100vw,1750px) auto;background-repeat:no-repeat;text-shadow:0 2px 5px #101818}
+nav{width:100%;max-width:1200px;background:#10252385;padding:4px 12px;border-radius:20px}
+h1{margin-top:auto;line-height:1.1}
+.hand .card,.river .card,.river .slot{width:clamp(106px,10.5vw,162px);border-radius:9px}
+.hand{gap:clamp(5px,.6vw,11px)}
+.river{gap:clamp(9px,1.5vw,23px);flex-wrap:nowrap}
+.card.pile{background:#352718 url(art/Back.webp) center/cover;position:relative;box-shadow:-2px 2px #d7c095,-4px 4px #59452d,-6px 6px #c3a36a;margin-right:clamp(4px,1.6vw,22px)}
+.pile span{position:absolute;bottom:0;left:0;right:0;background:#142521ed;color:#ffebbf;padding:5px 0;font:16px Georgia}
+.pile:disabled{opacity:.72;cursor:default}
+@media(max-width:910px){.hand .card,.river .card,.river .slot{width:min(21vw,136px)}.river{padding-inline:0}.pile span{font-size:14px}}
+@media(max-width:420px){.hand .card,.river .card,.river .slot{width:calc((100vw - 62px)/4)}nav{font-size:13px;padding:3px 6px}nav button{padding:6px}.river{gap:7px}}
+@media(max-height:800px) and (min-width:911px){.hand .card,.river .card,.river .slot{width:min(10.5vw,16vh,162px);min-width:96px}header{min-height:175px;background-size:auto 1140px;background-position:center 35%}}
+header{background-size:cover;background-position:center 36%;min-height:clamp(170px,20vw,430px);padding-bottom:12px}nav{background:none}
+@media(min-width:911px){main{max-width:1550px}.hand .card,.river .card,.river .slot{width:min(11.45vw,180px)}}
+@media(max-width:600px){header{background-position:center 34%}}
+@media(min-width:1500px){header{align-items:flex-start;padding-left:12vw;justify-content:center}header h1{margin-top:0}}
+</style><nav><a href="/">Studio</a><a href="./" onclick="return confirm('Leave this crossing to choose another mode?')">Play modes</a><a href="One-Crossing.pdf">Print rules</a><button onclick="if(confirm('Leave this crossing and start again?'))location.reload()">New game</button></nav><header><h1>One Crossing</h1><i>Harmony · Solitaire</i></header>
 <main><div id="game"></div><details><summary>How to play · Boons and banes</summary><article id="guide">
 <p><b>Achieve Harmony.</b> Lock four different sets before the river runs dry. Gather all four terrains in each direction, or all four directions in each terrain. Your first set decides the pattern.</p>
 <p><b>Prepare.</b> Shuffle 106 playing cards. Deal seven and lay three face up. The oldest is on the right. Set aside any sky events revealed during setup and shuffle them back into the deck.</p>
@@ -11,4 +29,4 @@
 <p><b>Fog and Wind.</b> Taking Fog from the river covers an open Mountain of your choice if possible. Draw a replacement and still act. Wind clears one Fog. A fogged set cannot be capped or swapped. Fog drawn blind can be discarded.</p>
 <p><b>Boons and banes.</b> Resolve sky cards between turns in draw order. Only Storm interrupts the river. Sun illuminates three paths. Keep one of up to three cards, return the others beneath the deck and take a bonus action. Moon renews. Replace up to three cards. Storm teaches impermanence. Discard your hand and every card in the river. Draw seven, then deal a fresh river of three. Your sets and reserves endure.</p>
 <p><b>At dusk.</b> Draw only what remains. If the river empties, the crossing ends. Finish pending sky events and the final action. Four locked sets win immediately.</p>
-</article><a href="rules.html">Illustrated guide to sets</a></details></main><script src="crossing.js"></script></html>
+</article><a href="rules.html">Illustrated guide to sets</a></details></main><script src="crossing.js?v=river2"></script></html>

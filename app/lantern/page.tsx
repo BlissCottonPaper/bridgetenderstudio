@@ -5,9 +5,9 @@ import { BetaSignup } from '@/components/BetaSignup';
 import { LANTERN } from '@/lib/copy';
 
 export const metadata: Metadata = {
-  title: 'Lantern (Beta)',
+  title: 'Lantern Waitlist',
   description:
-    'Lantern is a digital makerspace for developing playable ideas. Describe what you want to make in plain language and watch it become playable — beginning with tabletop games.',
+    'Join the waitlist for Lantern, a tabletop game design tool in development at BridgeTender Studio.',
 };
 
 export default function LanternPage() {
@@ -20,7 +20,7 @@ export default function LanternPage() {
             {LANTERN.eyebrow}
           </p>
           <span className="rounded-sm border border-amber/50 px-2 py-0.5 font-display text-[0.6rem] uppercase tracking-[0.2em] text-amber">
-            Beta
+            Coming soon
           </span>
         </div>
         <h1 className="font-display text-5xl font-semibold tracking-wide text-ember sm:text-6xl">

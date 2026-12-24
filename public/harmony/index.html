@@ -137,7 +137,7 @@
 .studio{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 20px;padding:12px;font-size:14px}.studio a{color:#f4dfb4;text-underline-offset:3px}</style>
 </head>
 <body>
-<header>
+<header><a class="ruleslink" href="/">Studio</a><a class="ruleslink" href="solitaire.html" onclick="return confirm('Leave this game for Solitaire?')">Solitaire</a>
   <h1>HARMONY</h1><span class="tag">A Game of Balance</span><span class="turnc" id="turnCount" style="display:none;">Turn 1</span>
   <span class="score">You <b id="pScore">0</b> / <span id="target">4</span> &nbsp;·&nbsp;
     Opponent <b id="aScore">0</b> / <span id="target2">4</span></span>
@@ -974,7 +974,7 @@ function titleScreen(){const m=document.getElementById("modal");
   m.innerHTML="<h2 style='font-size:36px;letter-spacing:5px;margin:0;'>HARMONY</h2>"
     +"<p style='font-style:italic;margin:2px 0 0;color:#6a5c3a;'>A Game of Balance</p>"
     +"<p style='max-width:400px;margin:16px auto;font-size:14px;line-height:1.55;'>Play free. Choose your mode. No account needed.<br><br>All four sets must be the same kind. Build one set for each direction, or one for each terrain. Lock each set with all four seasons.</p>"
-    +"<button class='primary' onclick='initAudio();hideOverlay();newGame();'>Two-player (vs computer)</button><button class='primary' style='margin:6px' onclick='location.href=&quot;solitaire.html&quot;'>Solitaire</button>";
+    +"<button class='primary' onclick='initAudio();hideOverlay();newGame();'>Two-player (vs computer)</button><button class='primary' style='margin:6px' onclick='location.href=&quot;solitaire.html&quot;'>Solitaire</button><p><a href='/' style='color:#654319'>Back to BridgeTender</a></p>";
   showOverlay(true);}
 /* Probe the art folder first so the very first render already knows which cards
    have images — then show the title screen. Missing art is not an error. */

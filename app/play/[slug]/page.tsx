@@ -75,12 +75,12 @@ export default function GameHomePage({ params }: { params: { slug: string } }) {
 
         {game.slug === 'harmony' && (
           <p className="mt-6 font-body text-xl text-ember">
-            Play free in your browser. One player against the computer. No account needed.
+            Play free in your browser. Choose Solitaire or play against the computer. No account needed.
           </p>
         )}
         <div className="mt-6 flex flex-col items-center justify-center gap-4 sm:flex-row">
           <CTAButton
-            href={game.playHref}
+            href={game.playHref} newTab ariaLabel="Play Harmony (opens in a new tab)"
             variant="primary"
             external
             className="px-10 py-4 text-base"

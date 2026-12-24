@@ -20,7 +20,7 @@ export function LanternFeature() {
               {eyebrow}
             </p>
             <span className="rounded-sm border border-amber/50 px-2 py-0.5 font-display text-[0.6rem] uppercase tracking-[0.2em] text-amber">
-              Beta
+              Coming soon
             </span>
           </div>
 
