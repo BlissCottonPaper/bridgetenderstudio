@@ -14,7 +14,7 @@ const CORE: Table[] = [
 const VARIATIONS: Table[] = [
   { mode: 'Beside', art: 'cairn', kind: 'Co-op', players: 'Two players, together' },
   { mode: 'Across', art: 'bridge', kind: '2v2', players: 'Four players, partners' },
-  { mode: 'Among', art: 'field', kind: 'Free for all', players: 'Four players, competitive' },
+  { mode: 'Among', art: 'field', kind: 'Free for all', players: 'Three or four players' },
 ];
 
 function TableCard({ table }: { table: Table }) {
