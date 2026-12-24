@@ -29,7 +29,7 @@ export function Hero() {
       />
 
       <div className="mx-auto w-full max-w-4xl px-5 pb-12 pt-[46vh] text-center sm:px-8">
-        <p className="animate-fade-up font-display text-[0.7rem] uppercase tracking-[0.4em] text-amber sm:text-xs">
+        <p className="animate-fade-up font-display text-[0.7rem] uppercase tracking-[0.3em] text-ember [text-shadow:0_0_8px_#0a0806,0_0_16px_#0a0806] sm:text-xs sm:tracking-[0.4em]">
           {eyebrow}
         </p>
 
