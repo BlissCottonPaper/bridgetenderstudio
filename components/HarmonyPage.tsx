@@ -54,17 +54,11 @@ export function HarmonyPage({ game }: { game: Game }) {
         </Link>
 
         <header className={s.top}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={game.image} alt="Harmony, a game of balance" width={1536} height={1024} />
-          <div>
-            <h1>
-              <span className="sr-only">Harmony, </span>Working title
-            </h1>
-            <p className={s.lead}>A quiet card game of landscapes, seasons and balance.</p>
-            <p className={s.free}>
-              Play free in your browser. The computer fills the other seats.
-            </p>
-          </div>
+          <h1>
+            {game.name} <small>Working title</small>
+          </h1>
+          <p className={s.lead}>A quiet card game of landscapes, seasons and balance.</p>
+          <p className={s.free}>Play free in your browser. The computer fills the other seats.</p>
         </header>
 
         <section aria-label="Choose your table">
