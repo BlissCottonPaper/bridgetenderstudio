@@ -24,7 +24,7 @@ export default function TheStudioPage() {
           className="pointer-events-none absolute left-1/2 top-0 -z-10 h-72 w-72 -translate-x-1/2 rounded-full bg-amber/10 blur-3xl animate-lantern-flicker"
         />
         <div className="mx-auto max-w-4xl px-5 py-24 text-center sm:px-8 sm:py-28">
-          <p className="font-display text-xs uppercase tracking-[0.4em] text-amber">{eyebrow}</p>
+          <h1 className="font-display text-xs uppercase tracking-[0.4em] text-amber">{eyebrow}</h1>
           <LanternRule short className="mx-auto my-8" />
           <p className="font-myth text-3xl italic leading-[1.28] text-parchment sm:text-4xl md:text-[2.75rem]">
             {identity}

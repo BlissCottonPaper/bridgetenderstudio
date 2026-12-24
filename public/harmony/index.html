@@ -145,7 +145,7 @@
 @media print{#studio-menu{display:none}}
 @media screen{#studio-menu,#studio-menu button{font-size:15px}#studio-menu .brand{font-size:19px}#studio-links{gap:clamp(1px,calc(5vw - 51px),16px)}@media(max-width:1110px){#studio-links a{letter-spacing:.04em;padding-inline:4px}}header .ruleslink,header .soundbtn{font-size:15px}}</style>
 </head>
-<body><script src="studio.js"></script>
+<body><script src="studio.js"></script><script src="victory.js"></script>
 <header><a class="ruleslink" href="solitaire.html" onclick="return confirm('Leave this game for Solitaire?')">Solitaire</a>
   <h1>HARMONY</h1><span class="tag">A Game of Balance</span><span class="turnc" id="turnCount" style="display:none;">Turn 1</span>
   <span class="score">You <b id="pScore">0</b> / <span id="target">4</span> &nbsp;·&nbsp;
@@ -895,7 +895,7 @@ function endTurn(){
 function checkWin(){const p=G.player.sets.filter(s=>s.locked).length,a=G.ai.sets.filter(s=>s.locked).length;
   if(p>=TARGET||a>=TARGET){if(G.sun){G.draw.unshift(...G.sun.returned);G.sun=null;}retireEvents([...G.eventSpent,...G.eventQueue]);G.eventSpent=[];G.eventQueue=[];G.eventNext=null;G.over=true;sfx(p>=TARGET?"win":"lose");const m=document.getElementById("modal");
     m.innerHTML="<h2>"+(p>=TARGET?"🌿 You have achieved Harmony.":"The opponent achieved Harmony first.")+"</h2><p>Final: You "+p+" · Opponent "+a+"</p><button class='primary' onclick='hideOverlay();newGame()'>Play Again</button>";
-    showOverlay(true);render();return true;}return false;}
+    showOverlay(true);render();if(p>=TARGET)celebrateHarmony(m.querySelector("h2"));return true;}return false;}
 
 /* ---------- SIMPLE AI ---------- */
 function aiTurn(){if(G.over||G.eventBusy||G.turn!=="ai")return;

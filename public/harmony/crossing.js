@@ -126,6 +126,7 @@ function render(){
  }).join('')+'</div>'+(bundles.length?'<div class="map">'+bundles.map((a,i)=>'<div class="space">Season reserve '+(i+1)+strip(a)+'</div>').join('')+'</div>':'')+(!sets.length?'<p class="note">Gather four terrains in one direction or one terrain in all four directions.</p>':'')+'</section>'
  }
  document.querySelector('#game').innerHTML='<h2>Upstream　 →　 Downstream</h2>'+row(river,'river')+'<small>Blind draw · rightmost drifts</small><div id="prompt" aria-live="polite">'+(sky.includes(phase)?'<div class="row">'+card(phase)+'</div>':'')+'<p>'+msg+'</p>'+(last?'<p class="'+(phase==='Sun'?'sun-result':'note')+'">'+last+'</p>':'')+actionBar()+(['end','win'].includes(phase)?'<button onclick="location.reload()">Cross again</button>':'')+'</div>'+row(hand,'hand')+board()+(sunResult&&phase!=='Sun'?'<details><summary>What did Sun do?</summary><p>'+sunResult+'</p></details>':'')
+ if(phase==='win')celebrateHarmony(document.querySelector('#prompt p'))
  const shift=drift
  drift=null
  if(!shift||matchMedia('(prefers-reduced-motion: reduce)').matches)return
