@@ -36,7 +36,7 @@ export const NAV_ITEMS: { label: string; href: string; beta?: boolean }[] = [
   { label: 'Home', href: ROUTES.home },
   { label: 'Our Work', href: ROUTES.ourWork },
   { label: 'Play', href: ROUTES.play },
-  { label: `${PLATFORM_NAME} (Beta)`, href: ROUTES.lantern, beta: true },
+  { label: `${PLATFORM_NAME} (Waitlist)`, href: ROUTES.lantern, beta: true },
   { label: 'Work With Us', href: ROUTES.workWithUs },
   { label: 'The Studio', href: ROUTES.theStudio },
 ];

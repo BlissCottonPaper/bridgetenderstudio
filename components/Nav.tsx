@@ -44,7 +44,7 @@ export function Nav() {
     <header className="sticky top-0 z-50 border-b border-stone/70 bg-void/85 backdrop-blur-md">
       <nav
         aria-label="Primary"
-        className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4 sm:px-8"
+        className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-4 sm:px-5 xl:px-8"
       >
         {/* Wordmark */}
         <Link
@@ -60,13 +60,13 @@ export function Nav() {
             height={64}
             className="h-8 w-8 rounded transition-transform group-hover:scale-105"
           />
-          <span className="text-base font-semibold tracking-[0.14em] sm:text-lg">
+          <span className="text-base font-semibold tracking-[0.14em] xl:text-lg">
             BridgeTender
           </span>
         </Link>
 
         {/* Desktop links */}
-        <ul className="hidden items-center gap-6 xl:flex">
+        <ul className="hidden items-center gap-3 xl:gap-5 lg:flex">
           {NAV_ITEMS.map((item) => {
             const active = isActive(pathname, item.href);
             return (
@@ -74,7 +74,7 @@ export function Nav() {
                 <Link
                   href={item.href}
                   aria-current={active ? 'page' : undefined}
-                  className={`relative font-display text-[0.82rem] uppercase tracking-[0.16em] transition-colors ${
+                  className={`relative font-display text-[0.72rem] xl:text-[0.82rem] uppercase tracking-[0.08em] xl:tracking-[0.13em] whitespace-nowrap transition-colors ${
                     active ? 'text-ember' : 'text-parchment/80 hover:text-ember'
                   }`}
                 >
@@ -95,7 +95,7 @@ export function Nav() {
         </ul>
 
         {/* Desktop CTAs */}
-        <div className="hidden items-center gap-3 xl:flex">
+        <div className="hidden items-center gap-3 min-[1150px]:flex">
           <CTAButton href={NAV_CTAS.getStarted.href} variant="primary" className="px-5 py-2.5">
             {NAV_CTAS.getStarted.label}
           </CTAButton>
@@ -108,7 +108,7 @@ export function Nav() {
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? 'Close menu' : 'Open menu'}
-          className="flex items-center gap-2 rounded-sm border border-stone px-3 py-2 text-amber transition-colors hover:border-amber/60 xl:hidden"
+          className="flex items-center gap-2 rounded-sm border border-stone px-3 py-2 text-amber transition-colors hover:border-amber/60 lg:hidden"
         >
           <LanternGlyph className="h-5 w-5" />
           <span className="font-display text-[0.7rem] uppercase tracking-[0.2em]">
@@ -121,7 +121,7 @@ export function Nav() {
       <div
         id="mobile-menu"
         hidden={!open}
-        className="border-t border-stone/70 bg-void/95 px-5 pb-8 pt-2 xl:hidden"
+        className="border-t border-stone/70 bg-void/95 px-5 pb-8 pt-2 lg:hidden"
       >
         <ul className="flex flex-col">
           {NAV_ITEMS.map((item) => {
