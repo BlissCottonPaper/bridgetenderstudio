@@ -2,7 +2,7 @@ const dirs=['North','East','South','West'],lands=['Forest','Field','River','Road
 const repeat=(n,a)=>Array.from({length:n},()=>a).flat()
 function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 let deck=shuffle([...repeat(3,dirs.flatMap(x=>lands.map(y=>x+'_'+y))),...repeat(10,seasons),...wild,...repeat(5,M),...repeat(3,['Fog','Wind'])])
-let hand=deck.splice(0,7),river=deck.splice(0,3),sets=[],reserve=0,bundles=[],events=[],phase='pick',sel=[],drift=null,tookRiver=false,last='',moves=[]
+let hand=deck.splice(0,7),river=deck.splice(0,3),sets=[],reserve=0,bundles=[],events=[],phase='pick',sel=[],drift=null,tookRiver=false,last='',sunResult='',moves=[]
 deck.push(...sky)
 shuffle(deck)
 function draw(){while(deck.length){let c=deck.pop();if(!sky.includes(c))return c;events.push(c)}return null}
@@ -20,12 +20,15 @@ function between(){
  sel=[]
  if(events.length){let e=events.shift();phase=e
  if(e==='Sun'){
- const n=[...hand,...river].filter(c=>c==='Fog').length
+ const held=hand.filter(c=>c==='Fog').length, visible=river.filter(c=>c==='Fog').length
  hand=hand.filter(c=>c!=='Fog')
  river=river.map(c=>c==='Fog'?null:c)
- last=n?'Sun cleared '+n+' Fog.':'The sky was already clear.'
+ const kept=hand.length, left=river.filter(Boolean).length
  fill()
  replenishRiver()
+ const describe=(n,where,cards)=>n?'Sun cleared '+n+' Fog from '+where+'. '+(cards.length?'Added '+cards.map(pretty).join(', ')+'.':'No cards were left to replace it.'):''
+ sunResult=held+visible?[describe(held,'your hand',hand.slice(kept)),describe(visible,'the river',river.filter(Boolean).slice(0,3-left))].filter(Boolean).join(' '):'The sky was already clear. No Fog in your hand or the river, so nothing changed.'
+ last=sunResult
  drift=null
  }
  return}
@@ -122,7 +125,7 @@ function render(){
  return '<div class="space '+(s.lock?'locked':'open')+'"><strong>'+name+' · '+(s.lock?'Locked':'Open')+'</strong>'+strip(s.all.map(c=>s.gaps.includes(c)?M:c))+(s.gaps.length?'<div>Mountain for '+s.gaps.map(pretty).join(', ')+'</div>':'')+(s.cap?strip(s.cap):'<i>Needs four seasons</i>')+'</div>'
  }).join('')+'</div>'+(bundles.length?'<div class="map">'+bundles.map((a,i)=>'<div class="space">Season reserve '+(i+1)+strip(a)+'</div>').join('')+'</div>':'')+(!sets.length?'<p class="note">Gather four terrains in one direction or one terrain in all four directions.</p>':'')+'</section>'
  }
- document.querySelector('#game').innerHTML='<h2>Upstream　 →　 Downstream</h2>'+row(river,'river')+'<small>Blind draw · rightmost drifts</small><div id="prompt" aria-live="polite">'+(sky.includes(phase)?'<div class="row">'+card(phase)+'</div>':'')+'<p>'+msg+'</p>'+(last?'<p class="note">'+last+'</p>':'')+actionBar()+(['end','win'].includes(phase)?'<button onclick="location.reload()">Cross again</button>':'')+'</div>'+row(hand,'hand')+board()
+ document.querySelector('#game').innerHTML='<h2>Upstream　 →　 Downstream</h2>'+row(river,'river')+'<small>Blind draw · rightmost drifts</small><div id="prompt" aria-live="polite">'+(sky.includes(phase)?'<div class="row">'+card(phase)+'</div>':'')+'<p>'+msg+'</p>'+(last?'<p class="'+(phase==='Sun'?'sun-result':'note')+'">'+last+'</p>':'')+actionBar()+(['end','win'].includes(phase)?'<button onclick="location.reload()">Cross again</button>':'')+'</div>'+row(hand,'hand')+board()+(sunResult&&phase!=='Sun'?'<details><summary>What did Sun do?</summary><p>'+sunResult+'</p></details>':'')
  const shift=drift
  drift=null
  if(!shift||matchMedia('(prefers-reduced-motion: reduce)').matches)return
