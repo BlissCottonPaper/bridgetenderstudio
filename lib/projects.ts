@@ -37,8 +37,8 @@ export const PROJECTS: Record<string, Project> = {
     tag: 'Reflective Experience',
     blurb:
       'A reflective instrument that maps your core archetypes — a mirror for how you see, protect, choose, and become. Discover your archetypes.',
-    image: '/soulcraft-ring.webp',
-    imageAlt: 'A ring of twelve colored lights around one white light',
+    image: '/soulcraft-mandala.webp',
+    imageAlt: 'The Art of Soulcraft home page: a ring of twelve colored lights over the words Your Mandala, a guide to your core archetypes',
     imageFit: 'cover',
     href: 'https://artofsoulcraft.com',
     external: true,
