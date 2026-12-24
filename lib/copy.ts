@@ -75,12 +75,13 @@ export const WORK_WITH_US = {
   eyebrow: 'Work With Us',
   title: 'Build something with BridgeTender',
   intro:
-    "We partner with people and teams to shape ideas into things worth playing, learning from, and keeping. Tell us what you're making — we'll help it find its way across.",
+    "We partner with people and teams to shape ideas into websites, games and learning worth keeping. Tell us what you're making, and we'll help it find its way across.",
   // Order set by Marc, Dec 24. To rename the first card, change its name here only.
   services: [
     {
       name: 'Creative Partnerships',
-      body: 'Websites, online shops and brands, designed and built with you.',
+      highlight: 'Websites',
+      body: ', online shops and brands, designed and built with you.',
       example: { lead: 'See', label: 'Bliss Cotton Paper', href: 'https://blisscottonpaper.com' },
     },
     {
@@ -95,7 +96,7 @@ export const WORK_WITH_US = {
       name: 'Educational Systems',
       body: 'Learning that plays. Experiences that teach by doing, designed for real understanding.',
     },
-  ] as { name: string; body: string; example?: { lead: string; label: string; href: string } }[],
+  ] as { name: string; highlight?: string; body: string; example?: { lead: string; label: string; href: string } }[],
   contact: {
     title: 'Have something in mind?',
     body: 'Tell us what you want to make. We read every note, and we answer.',
