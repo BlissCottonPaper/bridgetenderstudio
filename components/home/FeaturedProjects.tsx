@@ -15,7 +15,7 @@ export function FeaturedProjects() {
         </CTAButton>
       </div>
 
-      <div className="mt-12 grid gap-6 md:grid-cols-3">
+      <div className="mt-12 grid gap-6 sm:grid-cols-2">
         {FEATURED_SLUGS.map((slug) => (
           <ProjectCard key={slug} project={PROJECTS[slug]} />
         ))}

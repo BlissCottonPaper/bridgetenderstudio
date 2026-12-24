@@ -51,8 +51,8 @@ export const PROJECTS: Record<string, Project> = {
     tag: 'Paper & Print',
     blurb:
       'Handmade cotton paper and custom printing — deckled-edge stationery, wedding goods, and keepsakes, made in small batches and printed beautifully.',
-    image: '/bliss-heirloom.webp',
-    imageAlt: 'A stack of white handmade cotton paper with deckled edges',
+    image: '/bliss-home.webp',
+    imageAlt: 'The Bliss Cotton Paper home page, showing its Heirloom and Signature papers',
     imageFit: 'cover',
     href: 'https://blisscottonpaper.com',
     external: true,
@@ -74,8 +74,8 @@ export const PROJECTS: Record<string, Project> = {
   },
 };
 
-// Homepage Featured Projects (order matters): Harmony leads.
-export const FEATURED_SLUGS = ['harmony', 'bliss', 'soulcraft'] as const;
+// Homepage Featured Projects, two by two (order matters): Bliss and Harmony on top.
+export const FEATURED_SLUGS = ['bliss', 'harmony', 'soulcraft', 'wyldroot'] as const;
 
 // /our-work full roster (added to over time).
-export const OUR_WORK_SLUGS = ['harmony', 'bliss', 'soulcraft', 'wyldroot'] as const;
+export const OUR_WORK_SLUGS = ['bliss', 'harmony', 'soulcraft', 'wyldroot'] as const;
