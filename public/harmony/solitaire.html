@@ -19,14 +19,31 @@ header{background-size:cover;background-position:center 36%;min-height:clamp(170
 @media(min-width:911px){main{max-width:1550px}.hand .card,.river .card,.river .slot{width:min(11.45vw,180px)}}
 @media(max-width:600px){header{background-position:center 34%}}
 @media(min-width:1500px){header{align-items:flex-start;padding-left:12vw;justify-content:center}header h1{margin-top:0}}
-</style><nav><a href="/">Studio</a><a href="./" onclick="return confirm('Leave this crossing to choose another mode?')">Play modes</a><a href="One-Crossing.pdf">Print rules</a><button onclick="if(confirm('Leave this crossing and start again?'))location.reload()">New game</button></nav><header><h1>One Crossing</h1><i>Harmony · Solitaire</i></header>
+
+.river{position:relative;overflow:clip;padding-bottom:36px;align-items:flex-start}
+.stock{position:relative;flex-shrink:0}
+.stock small{position:absolute;top:calc(100% + 12px);left:0;width:calc(100% - clamp(4px,1.6vw,22px));white-space:nowrap}
+.stock button{display:block;margin-block:0}
+.drifting{position:absolute;pointer-events:none;border-radius:9px}
+.river+small{display:block;margin:-24px 0 9px 25%;position:relative}
+@media(max-width:500px){.stock small,.river+small{font-size:11px;letter-spacing:.06em}}
+
+#studio-menu{position:relative;z-index:10000;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:0 3%;background:#100e0a;border-bottom:1px solid #87653a;text-transform:uppercase;letter-spacing:.1em;font:13px Georgia}
+#studio-menu a,#studio-menu button{display:block;padding:15px 7px;color:#efd5a1;text-decoration:none;letter-spacing:.1em}
+#studio-menu .brand{font-size:17px;color:#f8bf54;font-weight:bold}
+#studio-menu a:hover,#studio-menu a[aria-current]{color:#ffbf4a;text-decoration:underline}
+#studio-links{display:flex;align-items:center;gap:1vw}
+#studio-menu button{display:none;background:none;border:0;margin:0}
+@media(max-width:1030px){#studio-menu button{display:block}#studio-links{display:none;width:100%}#studio-menu button[aria-expanded=true]+#studio-links{display:block}}
+@media print{#studio-menu{display:none}}
+</style><body><script src="studio.js"></script><nav><a href="/play/harmony">Harmony</a><a href="./" onclick="return confirm('Leave this crossing to choose another mode?')">Two-player</a><a href="One-Crossing.pdf?v=current3">Print rules</a><button onclick="if(confirm('Leave this crossing and start again?'))location.reload()">New game</button></nav><header><h1>One Crossing</h1><i>Solitaire · Gathering Fog</i></header>
 <main><div id="game"></div><details><summary>How to play · Boons and banes</summary><article id="guide">
 <p><b>Achieve Harmony.</b> Lock four different sets before the river runs dry. Gather all four terrains in each direction, or all four directions in each terrain. Your first set decides the pattern.</p>
 <p><b>Prepare.</b> Shuffle 106 playing cards. Deal seven and lay three face up. The oldest is on the right. Set aside any sky events revealed during setup and shuffle them back into the deck.</p>
 <p><b>Choose.</b> Take one river card or draw blind. Leave a gap where you took a card. After your action, the rightmost card leaves and everything shifts one space right. Deal one card on the left. A new card stays for three turns unless taken or swept away by Storm. Never reshuffle.</p>
 <p><b>Act once.</b> Select four cards to lay terrain or reserve four seasons. A Mountain fills a gap alongside at least one real terrain. Swap the exact terrain for an open, clear Mountain, then discard one. Or discard a card to pass.</p>
 <p><b>Lock.</b> On a later action, cap a clear set with Spring, Summer, Autumn and Winter from your hand or a reserve. Each equinox or solstice stands for either season beside it. Refill to seven or release any excess.</p>
-<p><b>Fog and Wind.</b> Taking Fog from the river covers an open Mountain of your choice if possible. Draw a replacement and still act. Wind clears one Fog. A fogged set cannot be capped or swapped. Fog drawn blind can be discarded.</p>
-<p><b>Boons and banes.</b> Resolve sky cards between turns in draw order. Only Storm interrupts the river. Sun illuminates three paths. Keep one of up to three cards, return the others beneath the deck and take a bonus action. Moon renews. Replace up to three cards. Storm teaches impermanence. Discard your hand and every card in the river. Draw seven, then deal a fresh river of three. Your sets and reserves endure.</p>
-<p><b>At dusk.</b> Draw only what remains. If the river empties, the crossing ends. Finish pending sky events and the final action. Four locked sets win immediately.</p>
-</article><a href="rules.html">Illustrated guide to sets</a></details></main><script src="crossing.js?v=river2"></script></html>
+<p><b>Gathering Fog.</b> Fog can drift past. Every Fog you take or draw occupies one space in your hand. You cannot discard it freely. Select a Wind and a Fog to release both as your action, then refill to seven.</p>
+<p><b>Boons and banes.</b> Resolve sky events between turns in draw order. Sun immediately clears all Fog from your hand and river. Refill your hand. Leave gaps until the current advances. Moon lets you exchange up to three cards, including Fog. Storm washes away hand and river. Deal seven and a fresh river of three. Sets and reserves endure.</p>
+<p><b>At dusk.</b> Draw only what remains. If Sun empties the river, advance the current once if possible. Finish pending sky events and the final action. Four locked sets win immediately.</p>
+</article><a href="rules.html">Illustrated guide to sets</a></details></main><script src="crossing.js?v=current3"></script></html>

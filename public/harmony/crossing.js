@@ -2,17 +2,24 @@ const dirs=['North','East','South','West'],lands=['Forest','Field','River','Road
 const repeat=(n,a)=>Array.from({length:n},()=>a).flat()
 function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 let deck=shuffle([...repeat(3,dirs.flatMap(x=>lands.map(y=>x+'_'+y))),...repeat(10,seasons),...wild,...repeat(5,M),...repeat(3,['Fog','Wind'])])
-let hand=deck.splice(0,7),river=deck.splice(0,3),sets=[],reserve=0,events=[],phase='pick',sel=[],bonus=false,offers=[],last='',moves=[]
+let hand=deck.splice(0,7),river=deck.splice(0,3),sets=[],reserve=0,events=[],phase='pick',sel=[],drift=null,last='',moves=[]
 deck.push(...sky)
 shuffle(deck)
 function draw(){while(deck.length){let c=deck.pop();if(!sky.includes(c))return c;events.push(c)}return null}
 function fill(){while(hand.length<7){let c=draw();if(!c)break;hand.push(c)}}
 function between(){
- sel=[];bonus=false
+ sel=[]
  if(events.length){let e=events.shift();phase=e
- if(e==='Sun')offers=[draw(),draw(),draw()].filter(Boolean)
+ if(e==='Sun'){
+ const n=[...hand,...river].filter(c=>c==='Fog').length
+ hand=hand.filter(c=>c!=='Fog')
+ river=river.map(c=>c==='Fog'?null:c)
+ last=n?'Sun cleared '+n+' Fog.':'The sky was already clear.'
+ fill()
+ }
  return}
  
+ if(!river.some(Boolean)&&deck.length){river[0]=draw();return between()}
  phase=river.some(Boolean)?'pick':'end'
 }
 function finish(){
@@ -20,17 +27,15 @@ function finish(){
  if(sets.filter(s=>s.lock).length===4){phase='win';return}
  if(hand.length>7){phase='release';return}
  fill()
- if(!bonus)river=[draw(),river[0],river[1]]
+ drift={out:river[2]}
+ river=[draw(),river[0],river[1]]
  between()
 }
 function take(i){
  last=''
  let c=i<0?draw():river[i]
  if(i>=0)river[i]=null
- if(c==='Fog'&&i>=0){
- if(sets.some(s=>!s.lock&&!s.fog&&s.gaps.length)){phase='fog';return}
- c=draw();last='Fog passes. No open Mountain.'
- }
+ if(c==='Fog')last='Fog gathers. Select a Wind and a Fog to release both.'
  if(c)hand.push(c)
  phase='act'
 }
@@ -46,19 +51,17 @@ function options(){
  river.forEach((c,i)=>{if(c)add('river'+i,()=>take(i))})
  if(deck.some(c=>!sky.includes(c)))add('Draw unseen',()=>take(-1))
  }else if(phase==='Sun'){
- offers.forEach((c,i)=>add('sun'+i,()=>{hand.push(c);deck.unshift(...offers.filter((_,j)=>j!==i));offers=[];bonus=true;phase='act'}))
- if(!offers.length)add('Take a bonus action',()=>{bonus=true;phase='act'})
+ add('Continue',()=>{last='';between()})
  }else if(phase==='Moon')add(sel.length?'Renew '+sel.length:'Keep my hand',()=>{remove();fill();between()})
  else if(phase==='Storm')add('Draw seven and renew the river',()=>{hand=[];river=[null,null,null];fill();river=[draw(),draw(),draw()];last='Storm washed away your hand and the river.';between()})
- else if(phase==='fog')sets.forEach(s=>{if(!s.lock&&!s.fog&&s.gaps.length)add('Fog · '+s.name,()=>{s.fog=true;let c=draw();if(c)hand.push(c);phase='act'})})
- else if(phase==='release'){if(sel.length===1)action('Release',()=>{})}
+ else if(phase==='release'){if(sel.length===1&&chosen[0]!=='Fog')action('Release',()=>{})}
  else if(phase==='act'){
- if(!hand.length)add('Pass',finish)
- if(sel.length===1)action('Discard '+pretty(chosen[0]),()=>{})
+ if(hand.every(c=>c==='Fog'))add('Pass',finish)
+ if(chosen.length===2&&chosen.includes('Fog')&&chosen.includes('Wind'))action('Release Fog with Wind',()=>{})
+ if(sel.length===1&&chosen[0]!=='Fog')action('Discard '+pretty(chosen[0]),()=>{})
  let seasonal=chosen.length===4&&fits(chosen)
  if(seasonal&&reserve+sets.filter(s=>s.lock).length<4)action('Reserve seasons',()=>reserve++)
  for(let s of sets.filter(s=>!s.lock)){
- if(s.fog){if(chosen.length===1&&chosen[0]==='Wind')action('Clear '+s.name,()=>s.fog=false);continue}
  if(!sel.length&&reserve)action('Cap '+s.name+' from reserve',()=>{reserve--;s.lock=true})
  if(seasonal&&reserve+sets.filter(t=>t.lock).length<4)action('Cap '+s.name,()=>s.lock=true)
  if(chosen.length===1&&s.gaps.includes(chosen[0]))action('Reclaim Mountain · '+s.name,()=>{s.gaps.splice(s.gaps.indexOf(chosen[0]),1);hand.push(M)})
@@ -66,7 +69,7 @@ function options(){
  let real=chosen.filter(c=>c!==M)
  if(chosen.length===4&&real.length&&new Set(real).size===real.length)for(let axis of [0,1]){
  let name=real[0].split('_')[axis],all=(axis?dirs:lands).map(x=>axis?x+'_'+name:name+'_'+x)
- if((axis?lands:dirs).includes(name)&&(!sets.length||sets[0].axis===axis)&&!sets.some(s=>s.name===name)&&real.every(c=>all.includes(c)))action('Lay '+name,()=>sets.push({axis,name,gaps:all.filter(c=>!real.includes(c)),fog:false,lock:false}))
+ if((axis?lands:dirs).includes(name)&&(!sets.length||sets[0].axis===axis)&&!sets.some(s=>s.name===name)&&real.every(c=>all.includes(c)))action('Lay '+name,()=>sets.push({axis,name,gaps:all.filter(c=>!real.includes(c)),lock:false}))
  }
  }
  return moves
@@ -80,10 +83,28 @@ function render(){
  options()
  let card=(c,click='',on=false)=>!c?'<span class="slot"></span>':'<'+(click?'button onclick="'+click+'"':'span')+' class="card '+(on?'picked':'')+'" '+(click?'aria-pressed="'+on+'"':'')+'><img src="art/'+c+'.webp" alt="'+pretty(c)+'"></'+(click?'button':'span')+'>'
  const blind=moves.findIndex(m=>m.label==='Draw unseen')
- const pile='<button class="card pile" aria-label="Draw unseen, '+deck.length+' left" '+(blind<0?'disabled':'onclick="go('+blind+')"')+'><span>'+deck.length+' left</span></button>'
- let row=(a,k)=>'<div class="row '+k+'">'+(k==='river'?pile:'')+a.map((c,i)=>{let n=moves.findIndex(m=>m.label===k+i);return card(c,k==='hand'&&['Moon','release','act'].includes(phase)?'select('+i+')':n<0?'':'go('+n+')',k==='hand'&&sel.includes(i))}).join('')+'</div>'
- let msg={pick:'Choose a river card or draw from the face-down deck.',act:(bonus?'Sun · Bonus action. ':'')+(sel.length?sel.map(i=>pretty(hand[i])).join(' · ')+(sel.length>1&&!moves.length?' — choose a different combination.':''):'Choose four cards to build, or one to play or discard.'),fog:'Fog settles. Choose an open Mountain.',release:'Choose one card to release.',Sun:'Sun illuminates. Choose a path for a bonus action.',Moon:'Moon renews. Choose up to three cards to cycle.',Storm:'Storm · Your hand and the river wash away. Sets and reserves endure.',win:'You have achieved Harmony.',end:'The river has run dry. Your crossing is complete.'}[phase]
- document.querySelector('#game').innerHTML='<h2>Upstream　 →　 Downstream</h2>'+row(river,'river')+'<small>Rightmost drifts away</small><div id="prompt" aria-live="polite">'+(sky.includes(phase)?'<div class="row">'+card(phase)+'</div>':'')+'<p>'+msg+'</p>'+(last?'<p class="note">'+last+'</p>':'')+(phase==='Sun'?row(offers,'sun'):'')+moves.map((m,i)=>i===blind||/^(river|sun)\d/.test(m.label)?'':'<button onclick="go('+i+')">'+m.label+'</button>').join('')+(sel.length?'<button onclick="sel=[];render()">Reset selection</button>':'')+(['end','win'].includes(phase)?'<button onclick="location.reload()">Cross again</button>':'')+'</div>'+row(hand,'hand')+'<div class="mat"><h2>'+sets.filter(s=>s.lock).length+' of 4 locked · '+reserve+' reserves</h2>'+(sets.length?sets.map(s=>'<p class="'+(s.lock?'locked':'')+'">'+s.name+' · '+(s.lock?'Locked':s.fog?'Fog':'Open')+(s.gaps.length?' · Mountain for '+s.gaps.map(pretty).join(', '):'')+'</p>').join(''):'<p class="note">Gather four terrains in one direction or one terrain in four directions.</p>')+'</div>'
+ const pile='<button class="card pile" aria-label="Draw unseen, '+deck.length+' left" '+(blind<0?'disabled':'onclick="go('+blind+')"')+'></button>'
+ let row=(a,k)=>'<div class="row '+k+'">'+(k==='river'?'<div class="stock">'+pile+'<small>'+deck.length+' left</small></div>':'')+a.map((c,i)=>{let n=moves.findIndex(m=>m.label===k+i);return card(c,k==='hand'&&['Moon','release','act'].includes(phase)?'select('+i+')':n<0?'':'go('+n+')',k==='hand'&&sel.includes(i))}).join('')+'</div>'
+ let msg={pick:blind<0?'Choose a remaining river card.':'Choose a river card or draw from the face-down deck.',act:sel.length===1&&hand[sel[0]]==='Fog'?'Fog stays until Wind, Sun, Moon or Storm releases it.':(sel.length?sel.map(i=>pretty(hand[i])).join(' · ')+(sel.length>1&&!moves.length?' — choose a different combination.':''):'Choose four cards to build, or one to play or discard.'),release:'Choose one card to release.',Sun:'Sun · Illumination',Moon:'Moon renews. Choose up to three cards to cycle.',Storm:'Storm · Your hand and the river wash away. Sets and reserves endure.',win:'You have achieved Harmony.',end:'The river has run dry. Your crossing is complete.'}[phase]
+ document.querySelector('#game').innerHTML='<h2>Upstream　 →　 Downstream</h2>'+row(river,'river')+'<small>Rightmost drifts away</small><div id="prompt" aria-live="polite">'+(sky.includes(phase)?'<div class="row">'+card(phase)+'</div>':'')+'<p>'+msg+'</p>'+(last?'<p class="note">'+last+'</p>':'')+moves.map((m,i)=>i===blind||/^(river|sun)\d/.test(m.label)?'':'<button onclick="go('+i+')">'+m.label+'</button>').join('')+(sel.length?'<button onclick="sel=[];render()">Reset selection</button>':'')+(['end','win'].includes(phase)?'<button onclick="location.reload()">Cross again</button>':'')+'</div>'+row(hand,'hand')+'<div class="mat"><h2>'+sets.filter(s=>s.lock).length+' of 4 locked · '+reserve+' reserves</h2>'+(sets.length?sets.map(s=>'<p class="'+(s.lock?'locked':'')+'">'+s.name+' · '+(s.lock?'Locked':'Open')+(s.gaps.length?' · Mountain for '+s.gaps.map(pretty).join(', '):'')+'</p>').join(''):'<p class="note">Gather four terrains in one direction or one terrain in four directions.</p>')+'</div>'
+ const shift=drift
+ drift=null
+ if(!shift||matchMedia('(prefers-reduced-motion: reduce)').matches)return
+ const track=document.querySelector('.river')
+ const [,a,b,c]=track.children
+ const step=b.offsetLeft-a.offsetLeft
+ const timing={duration:520,easing:'cubic-bezier(.24,.65,.3,1)'}
+ for(const item of [b,c])if(item.querySelector('img'))item.animate([{transform:'translateX(-'+step+'px)'},{transform:'translateX(0)'}],timing)
+ if(a.querySelector('img'))a.animate([{opacity:0,transform:'translateX(-12px)'},{opacity:1,transform:'translateX(0)'}],timing)
+ if(shift.out){
+ const ghost=document.createElement('img')
+ ghost.src='art/'+shift.out+'.webp'
+ ghost.alt=''
+ ghost.className='drifting'
+ Object.assign(ghost.style,{left:c.offsetLeft+'px',top:c.offsetTop+'px',width:c.offsetWidth+'px',height:c.offsetHeight+'px'})
+ track.appendChild(ghost)
+ ghost.animate([{opacity:1},{transform:'translateX('+step*.55+'px)',opacity:0}],{duration:430,easing:'ease-out',fill:'forwards'}).onfinish=()=>ghost.remove()
+ }
 }
 if(typeof document!=='undefined')render()
 
