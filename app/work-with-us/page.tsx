@@ -32,7 +32,6 @@ export default function WorkWithUsPage() {
             />
             <h2 className="font-display text-xl font-semibold tracking-wide text-ember">{s.name}</h2>
             <p className="mt-3 font-body text-lg leading-relaxed text-parchment/85">
-              {s.highlight && <strong className="font-semibold text-parchment">{s.highlight}</strong>}
               {s.body}
               {s.example && (
                 <>

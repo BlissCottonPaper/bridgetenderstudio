@@ -80,8 +80,7 @@ export const WORK_WITH_US = {
   services: [
     {
       name: 'Creative Partnerships',
-      highlight: 'Websites',
-      body: ', online shops and brands, designed and built with you.',
+      body: 'Bring us a business, a brand or a world to build. We shape it with you, from the story to the website.',
       example: { lead: 'See', label: 'Bliss Cotton Paper', href: 'https://blisscottonpaper.com' },
     },
     {
@@ -96,7 +95,7 @@ export const WORK_WITH_US = {
       name: 'Educational Systems',
       body: 'Learning that plays. Experiences that teach by doing, designed for real understanding.',
     },
-  ] as { name: string; highlight?: string; body: string; example?: { lead: string; label: string; href: string } }[],
+  ] as { name: string; body: string; example?: { lead: string; label: string; href: string } }[],
   contact: {
     title: 'Have something in mind?',
     body: 'Tell us what you want to make. We read every note, and we answer.',
