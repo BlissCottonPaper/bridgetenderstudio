@@ -1,0 +1,15 @@
+@font-face{font-family:HarmonyItalic;src:url(cormorant-garamond-latin-600-italic.woff2) format("woff2");font-weight:600;font-style:italic;font-display:swap}
+.mode-name{font:600 clamp(27px,4vw,48px)/1.12 StudioCinzel,Georgia,serif;letter-spacing:.045em;color:#ffda88}
+.mode-name em{font:italic 600 1.24em/1 HarmonyItalic,Georgia,serif;letter-spacing:0;color:#fff4da}
+header h1.mode-name{font-size:clamp(24px,5.9vw,44px);color:#ffda88}
+header h1.mode-name.compact{font-size:19px}
+header .mode-kind,.mode-option small{display:block;font:600 13px/1.5 StudioCinzel,Georgia,serif;letter-spacing:.21em;color:#ffe2a0;margin:5px 0}
+header .mode-line{font:italic 600 clamp(18px,2vw,22px)/1.14 HarmonyItalic,Georgia,serif;max-width:33em;color:#fff7e7;margin:0 auto;text-wrap:balance;padding:0 12px}
+@media(min-width:1500px){header .mode-line{margin:0;padding:0;max-width:18em;text-align:left}}
+#overlay .modal:has(.mode-option){max-height:92dvh;overflow:auto;box-sizing:border-box;width:min(94vw,590px);padding:18px}
+#modal .mode-option{display:block;width:100%;margin:10px auto;padding:13px 5px;text-align:center;white-space:normal;border:1px solid #aa8849;border-radius:9px;background:linear-gradient(115deg,#173631,#22312b);color:#fff1d6;font:16px/1.25 Georgia,serif;text-wrap:balance}
+#modal .mode-option:hover,#modal .mode-option:focus-visible{background:#284c40;box-shadow:0 0 0 2px #c49a47}
+.mode-option .mode-name{display:block;font-size:clamp(20px,5vw,28px)}
+.mode-option small{font-size:12px;margin:4px 0}
+@media(max-width:380px){#modal .mode-option{font-size:14px}.mode-option .mode-name{font-size:18px}}
+@media(max-width:1499px){header:has(.mode-line){min-height:clamp(230px,22vw,350px);background-position:center 40%;justify-content:flex-end}}

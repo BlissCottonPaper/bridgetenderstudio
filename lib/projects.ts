@@ -23,7 +23,7 @@ export const PROJECTS: Record<string, Project> = {
     name: 'Harmony',
     tag: 'Tabletop Game',
     blurb:
-      'Play Solitaire or face the computer for free. No account needed. Gather the four terrains across the four directions, complete patterns of harmony, and seal them with the turning of the year.',
+      'Play Harmony Within solo or face the computer in Harmony Between for free. No account needed. Gather the four terrains across the four directions, complete patterns of harmony, and seal them with the turning of the year.',
     image: '/harmony-logo.png',
     imageFit: 'cover',
     href: '/play/harmony',

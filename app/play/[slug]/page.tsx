@@ -75,7 +75,19 @@ export default function GameHomePage({ params }: { params: { slug: string } }) {
 
         {game.slug === 'harmony' && (
           <p className="mt-6 font-body text-xl text-ember">
-            Play free in your browser. Choose Solitaire or play against the computer. No account needed.
+            Play free in your browser. No account needed.
+            <span className="mt-6 grid gap-6 sm:grid-cols-2">
+              <a className="group" href="/harmony/solitaire" target="_blank" rel="noopener noreferrer">
+                <span className="font-display text-lg tracking-wider group-hover:underline">HARMONY <em className="font-body text-3xl font-semibold text-parchment">Within</em></span>
+                <span className="my-2 block font-display text-sm tracking-widest">SOLO</span>
+                <span className="block italic text-parchment">A quiet journey through the changing landscape of your own decisions.</span>
+              </a>
+              <a className="group" href="/harmony/" target="_blank" rel="noopener noreferrer">
+                <span className="font-display text-lg tracking-wider group-hover:underline">HARMONY <em className="font-body text-3xl font-semibold text-parchment">Between</em></span>
+                <span className="my-2 block font-display text-sm tracking-widest">DUET · VS COMPUTER</span>
+                <span className="block italic text-parchment">Two paths unfold beneath the same sky.</span>
+              </a>
+            </span>
           </p>
         )}
         <div className="mt-6 flex flex-col items-center justify-center gap-4 sm:flex-row">
