@@ -25,6 +25,14 @@ function celebrateHarmony(title){
   }
 }
 
+// Clears the glow so the next game can earn its own.
+function dimHarmony(title){
+  document.getElementById('lantern-light')?.remove()
+  if(!title||!title.dataset.lit)return
+  delete title.dataset.lit
+  title.removeAttribute('style')
+}
+
 function snowfall(title){
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
  title.style.cssText='border-block:1px solid #aac7ce77;padding:12px 0;font-size:clamp(20px,3vw,30px);color:#e2f2f6'
