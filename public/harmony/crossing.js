@@ -2,11 +2,20 @@ const dirs=['North','East','South','West'],lands=['Forest','Field','River','Road
 const repeat=(n,a)=>Array.from({length:n},()=>a).flat()
 function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 let deck=shuffle([...repeat(3,dirs.flatMap(x=>lands.map(y=>x+'_'+y))),...repeat(10,seasons),...wild,...repeat(5,M),...repeat(3,['Fog','Wind'])])
-let hand=deck.splice(0,7),river=deck.splice(0,3),sets=[],reserve=0,bundles=[],events=[],phase='pick',sel=[],drift=null,last='',moves=[]
+let hand=deck.splice(0,7),river=deck.splice(0,3),sets=[],reserve=0,bundles=[],events=[],phase='pick',sel=[],drift=null,tookRiver=false,last='',moves=[]
 deck.push(...sky)
 shuffle(deck)
 function draw(){while(deck.length){let c=deck.pop();if(!sky.includes(c))return c;events.push(c)}return null}
 function fill(){while(hand.length<7){let c=draw();if(!c)break;hand.push(c)}}
+function replenishRiver(){
+ const remaining=river.filter(Boolean)
+ while(remaining.length<3){
+  const card=draw()
+  if(!card)break
+  remaining.unshift(card)
+ }
+ river=[...Array(3-remaining.length).fill(null),...remaining]
+}
 function between(){
  sel=[]
  if(events.length){let e=events.shift();phase=e
@@ -16,10 +25,12 @@ function between(){
  river=river.map(c=>c==='Fog'?null:c)
  last=n?'Sun cleared '+n+' Fog.':'The sky was already clear.'
  fill()
+ replenishRiver()
+ drift=null
  }
  return}
  
- if(!river.some(Boolean)&&deck.length){river[0]=draw();return between()}
+
  phase=river.some(Boolean)?'pick':'end'
 }
 function finish(){
@@ -27,14 +38,22 @@ function finish(){
  if(sets.filter(s=>s.lock).length===4){phase='win';return}
  if(hand.length>7){phase='release';return}
  fill()
- drift={out:river[2]}
- river=[draw(),river[0],river[1]]
+ if(!tookRiver){
+  drift={out:river[2],through:2}
+  river=[draw(),river[0],river[1]]
+ }
+ tookRiver=false
  between()
 }
 function take(i){
  last=''
  let c=i<0?draw():river[i]
- if(i>=0)river[i]=null
+ tookRiver=i>=0
+ if(tookRiver){
+  river.splice(i,1)
+  river.unshift(draw())
+  drift={through:i}
+ }
  if(c==='Fog')last='Fog gathers. Select a Wind and a Fog to release both.'
  if(c)hand.push(c)
  phase='act'
@@ -103,7 +122,7 @@ function render(){
  return '<div class="space '+(s.lock?'locked':'open')+'"><strong>'+name+' · '+(s.lock?'Locked':'Open')+'</strong>'+strip(s.all.map(c=>s.gaps.includes(c)?M:c))+(s.gaps.length?'<div>Mountain for '+s.gaps.map(pretty).join(', ')+'</div>':'')+(s.cap?strip(s.cap):'<i>Needs four seasons</i>')+'</div>'
  }).join('')+'</div>'+(bundles.length?'<div class="map">'+bundles.map((a,i)=>'<div class="space">Season reserve '+(i+1)+strip(a)+'</div>').join('')+'</div>':'')+(!sets.length?'<p class="note">Gather four terrains in one direction or one terrain in all four directions.</p>':'')+'</section>'
  }
- document.querySelector('#game').innerHTML='<h2>Upstream　 →　 Downstream</h2>'+row(river,'river')+'<small>Rightmost drifts away</small><div id="prompt" aria-live="polite">'+(sky.includes(phase)?'<div class="row">'+card(phase)+'</div>':'')+'<p>'+msg+'</p>'+(last?'<p class="note">'+last+'</p>':'')+actionBar()+(['end','win'].includes(phase)?'<button onclick="location.reload()">Cross again</button>':'')+'</div>'+row(hand,'hand')+board()
+ document.querySelector('#game').innerHTML='<h2>Upstream　 →　 Downstream</h2>'+row(river,'river')+'<small>Blind draw · rightmost drifts</small><div id="prompt" aria-live="polite">'+(sky.includes(phase)?'<div class="row">'+card(phase)+'</div>':'')+'<p>'+msg+'</p>'+(last?'<p class="note">'+last+'</p>':'')+actionBar()+(['end','win'].includes(phase)?'<button onclick="location.reload()">Cross again</button>':'')+'</div>'+row(hand,'hand')+board()
  const shift=drift
  drift=null
  if(!shift||matchMedia('(prefers-reduced-motion: reduce)').matches)return
@@ -111,7 +130,7 @@ function render(){
  const [,a,b,c]=track.children
  const step=b.offsetLeft-a.offsetLeft
  const timing={duration:520,easing:'cubic-bezier(.24,.65,.3,1)'}
- for(const item of [b,c])if(item.querySelector('img'))item.animate([{transform:'translateX(-'+step+'px)'},{transform:'translateX(0)'}],timing)
+ for(const item of [b,c].slice(0,shift.through))if(item.querySelector('img'))item.animate([{transform:'translateX(-'+step+'px)'},{transform:'translateX(0)'}],timing)
  if(a.querySelector('img'))a.animate([{opacity:0,transform:'translateX(-12px)'},{opacity:1,transform:'translateX(0)'}],timing)
  if(shift.out){
  const ghost=document.createElement('img')
