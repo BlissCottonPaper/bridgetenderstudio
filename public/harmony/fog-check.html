@@ -13,7 +13,7 @@ fetch('/harmony/table.html').then(r=>r.text()).then(h=>{
   if(!hit)continue
   start(m);clear();dlg.onclose=null;dlg.oncancel=null;if(dlg.open)dlg.close();dlg.className='';Math.random=prng(seed);G=mk();r=G.next()
   for(let i=0;i<k;i++)r=G.next(pick(r.value))
-  v=r.value;Math.random=real;document.title='seed '+seed+' steps '+k;render();return}
+  v=r.value;paused=0;Math.random=real;document.title='seed '+seed+' steps '+k;render();return}
  document.title='no seed'
  })()
  <\/script></html>`)
