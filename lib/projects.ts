@@ -67,10 +67,10 @@ export const PROJECTS: Record<string, Project> = {
       'Forage the ancient forest as the herbalist of Eldermere, gathering what heals in a wood that never maps the same way twice.',
     image: '/wyldroot-logo.png',
     imageFit: 'cover',
-    href: 'https://instagram.com/wyldrootgame',
+    href: 'https://www.instagram.com/bridgetenderstudio/',
     external: true,
     status: 'In Development',
-    cta: 'Follow Wyldroot',
+    cta: 'Follow BridgeTender Studio',
   },
 };
 
