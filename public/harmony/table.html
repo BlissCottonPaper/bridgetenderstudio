@@ -96,7 +96,7 @@ function* game(m,show=()=>{},N=4){
  }}}
  for(let j=0;j<7;j++)for(let p=0;p<N;p++)H[p].push(draw(p))
  pile.push(draw(0));yield* skyPhase()
- while(win===null&&stall<300){
+ while(win===null&&stall<(m?300:120)){
  let p=turn++%N;stall++;let top=pile.at(-1),v=view(p),a=[]
  if(deck.length||pile.length>1)a.push({label:'Draw unseen',n:8})
  if(top)a.push({label:'Take '+cardName(top),n:v.h.includes(top)?0:value(top,v)+(options({...v,h:[...v.h,top]}).filter(x=>x.n>0).length>options(v).filter(x=>x.n>0).length?40:0),take:true})
@@ -366,7 +366,7 @@ const books=["<h2>Harmony <i>Within</i></h2><p><b>One player · Lock four sets b
 $('#rules').onclick=()=>{popup('<article style="text-align:left">'+books[mode>=3?0:1]+'</article>');dlg.scrollTop=0}
 function step(i){clear();selected=-1;let r=G.next(i);v=r.value;done=r.done;if(done){hand=v.h;records.unshift(modes[mode]+' · '+result()+' · '+v.turn+' turns · '+Math.round((Date.now()-time)/1000)+' seconds')}render()}
 function won(){return v.win!==null&&side(v.win,v.m)===0}
-function result(){return v.win===null?'Table stalled':(mode===2?(v.win%2?'Rivals win':'Your team wins'):v.win?seat[v.win]+' wins':'You have achieved Harmony.')}
+function result(){return v.win===null?'It’s a draw. No one can finish.':(mode===2?(v.win%2?'Rivals win':'Your team wins'):v.win?seat[v.win]+' wins':'You have achieved Harmony.')}
 function fan(n){return '<div class=fan>'+Array.from({length:n},(_,i)=>'<div style="display:contents;--r:'+((i-(n-1)/2)*4)+'deg;--y:'+Math.abs(i-(n-1)/2)*1.8+'px">'+pic('Back')+'</div>').join('')+'</div>'}
 function inspect(j,focus=null){
  let g=side(j,v.m),friendly=g===0,all=v.B.filter(b=>side(b.p,v.m)===g),own=all.filter(b=>b.p===j),saved=v.R[g],locked=all.filter(b=>b.lock).length

@@ -10,6 +10,7 @@ fetch(q.get('live')?'https://bridgetenderstudio.com/harmony/table':'/harmony/tab
   const mk=()=>game(m===2,h=>hand=h,m===0?2:m===1?seats:4),pick=v=>v.choices.length?v.choices.indexOf(bot(v)):undefined
   Math.random=prng(seed);let g=mk(),r=g.next(),k=0,hit=0
   while(!r.done&&k<3000){let v=r.value;if(v.p===0&&v.msg==='One action'&&('${q.get('foe')}'==='1'?v.choices.some(x=>x.n===61)&&v.choices.some(x=>x.n===-1):v.choices.some(x=>x.n===-1)&&('${wind}'==='1')===v.h.includes('Wind')&&v.choices[pick(v)].n<90)){hit=1;break}r=g.next(pick(v));k++}
+  if('${q.get('draw')}'==='1'){let last=0;hit=0;k=0;Math.random=prng(seed);g=mk();r=g.next();while(!r.done){if(r.value.p===0&&r.value.msg==='One action')last=k;r=g.next(pick(r.value));k++}hit=r.value.win===null;k=last}
   if(!hit)continue
   start(m);clear();dlg.onclose=null;dlg.oncancel=null;if(dlg.open)dlg.close();dlg.className='';Math.random=prng(seed);G=mk();r=G.next()
   for(let i=0;i<k;i++)r=G.next(pick(r.value))
