@@ -88,7 +88,7 @@ export function HarmonyPage({ game }: { game: Game }) {
         </section>
 
         <div style={{ scrollMarginTop: 100 }} id="harmony-signup" />
-        <Script src="/harmony/signup.js" />
+        <Script src="/harmony/signup.js?v=kickstarter1" />
       </div>
     </div>
   );
