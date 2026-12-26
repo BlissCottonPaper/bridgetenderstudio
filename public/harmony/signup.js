@@ -38,6 +38,7 @@ root.innerHTML=`<style>
 </style><section><h2>Be first to know when Harmony is printed</h2>
 <form><label style="position:absolute;left:-9999px" aria-hidden="true">Leave blank<input name="website" autocomplete="off" tabindex="-1"></label><label>Email<input name="email" type="email" required maxlength="254" autocomplete="email"></label>
 <label>First name (optional)<input name="first" autocomplete="given-name" maxlength="70"></label>
+<label class="tick"><input name="kickstarter" type="checkbox">Tell me when it's on Kickstarter</label>
 <label class="tick"><input name="test" type="checkbox">I'd like to playtest Harmony</label>
 <fieldset id="details" disabled hidden><legend>About your playtest</legend>
 <label>Country<input name="country" autocomplete="country-name" required maxlength="80"></label>
@@ -63,7 +64,7 @@ f.onsubmit=async e=>{
  try{let r=await fetch('/api/harmony-signup',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(obj)})
  if(r.status===429){err.textContent='Too many requests. Please try again in an hour.';b.disabled=false;return}
  if(!r.ok||!(await r.json()).ok)throw Error()
- f.hidden=true;root.querySelector('[role=status]').textContent=obj.test?"Thank you. We'll write when the next playtest opens.":"Thank you. We'll write when there's Harmony news."
+ f.hidden=true;root.querySelector('[role=status]').textContent='Thank you. '+(obj.test?"We'll write when the next playtest opens"+(obj.kickstarter?", and when Harmony is on Kickstarter.":"."):obj.kickstarter?"We'll write when Harmony is on Kickstarter.":"We'll write when there's Harmony news.")
  }catch{err.textContent='We could not save your signup. Please check your details and try again.';b.disabled=false}
 }
 }
