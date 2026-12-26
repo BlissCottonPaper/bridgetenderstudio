@@ -96,7 +96,7 @@ function* game(m,show=()=>{},N=4){
  }}}
  for(let j=0;j<7;j++)for(let p=0;p<N;p++)H[p].push(draw(p))
  pile.push(draw(0));yield* skyPhase()
- while(win===null&&stall<(m?300:120)){
+ while(win===null&&stall<(m||N>3?300:120)){
  let p=turn++%N;stall++;let top=pile.at(-1),v=view(p),a=[]
  if(deck.length||pile.length>1)a.push({label:'Draw unseen',n:8})
  if(top)a.push({label:'Take '+cardName(top),n:v.h.includes(top)?0:value(top,v)+(options({...v,h:[...v.h,top]}).filter(x=>x.n>0).length>options(v).filter(x=>x.n>0).length?40:0),take:true})
